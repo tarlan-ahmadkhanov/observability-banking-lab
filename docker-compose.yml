@@ -1,0 +1,29 @@
+name: observability-banking-lab
+
+services:
+  postgres:
+    image: postgres:18.7
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?задайте в .env}
+      POSTGRES_USER: ${POSTGRES_USER:?задайте в .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте в .env}
+    ports:
+      # Только localhost: база не должна быть видна из сети
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      # Начиная с PostgreSQL 18 том монтируется в /var/lib/postgresql, а не в .../data
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      # -h 127.0.0.1: временный сервер при первой инициализации не слушает TCP,
+      # поэтому контейнер не станет healthy раньше времени
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    # Фиксированные лимиты, чтобы прогоны нагрузки были сравнимы
+    cpus: 2
+    mem_limit: 2g
+
+volumes:
+  postgres-data:

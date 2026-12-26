@@ -17,7 +17,8 @@
 | Зависимости | `data-jdbc`, `webmvc`, драйвер PostgreSQL, тестовые стартеры |
 | Не хватает зависимостей | Actuator, Validation, Flyway, Testcontainers |
 | `application.yaml` | только имя приложения, datasource не настроен |
-| Docker Compose, Dockerfile, схема БД, Gatling | нет |
+| Docker Compose | PostgreSQL 18.7 на `localhost:5432`, 2 CPU, 2 ГиБ |
+| Dockerfile, схема БД, Gatling | нет |
 | Git-репозиторий | инициализирован, ветка `main` |
 | Инструменты на ноутбуке | JDK 21, Maven 3.9.15, Docker 28.5.1, Compose 2.40.0 |
 | Ресурсы | 11 CPU, 36 ГБ RAM; Docker выделено 11 CPU и около 11,7 ГиБ |
@@ -49,8 +50,8 @@
 **Готово, когда:** решения записаны, есть исходный коммит.
 
 ### Шаг 1. PostgreSQL в Docker Compose
-- [ ] `docker-compose.yml`: фиксированная версия образа, volume, healthcheck, лимиты CPU и памяти.
-- [ ] `.env.example` с локальными учётными данными; `.env` добавить в `.gitignore`.
+- [x] `docker-compose.yml`: фиксированная версия образа, volume, healthcheck, лимиты CPU и памяти.
+- [x] `.env.example` с локальными учётными данными; `.env` добавить в `.gitignore`.
 
 **Проверка:** `docker compose up -d`, контейнер `healthy`, подключение через `psql`.
 

@@ -15,4 +15,16 @@ Java 21, Spring Boot 4.2.1, Maven, PostgreSQL, Docker Compose, Gatling.
 
 ## Запуск
 
-Нужны JDK 21 и Docker. Инструкция появится после настройки PostgreSQL и подключения к нему приложения (шаги 1–2 плана).
+Нужны JDK 21 и Docker. Пока запускается только база данных; подключение приложения — шаг 2 плана.
+
+```bash
+cp .env.example .env          # один раз, затем задайте пароль
+docker compose up -d --wait   # запустить PostgreSQL и дождаться healthy
+docker compose ps             # состояние
+docker compose exec postgres psql -U banking -d banking
+docker compose down           # остановить, данные сохраняются
+```
+
+PostgreSQL доступен на `localhost:5432`. Если порт занят другим проектом, измените `POSTGRES_PORT` в `.env`. `docker compose down -v` удаляет и том с данными.
+
+Учётные данные из `.env` применяются только при первой инициализации тома.
