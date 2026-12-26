@@ -14,6 +14,10 @@ spring:
       # Фиксированный пул: одна из главных переменных будущих экспериментов
       maximum-pool-size: 10
       minimum-idle: 10
+  mvc:
+    problemdetails:
+      # Ошибки в формате RFC 9457
+      enabled: true
   threads:
     virtual:
       enabled: false

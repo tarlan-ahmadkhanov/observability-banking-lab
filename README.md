@@ -2,7 +2,7 @@
 
 Локальная лаборатория для практики Observability и Performance Engineering: небольшой банковский backend (модульный монолит), PostgreSQL и нагрузка из Gatling.
 
-**Статус:** Этап 1, подготовка. Бизнес-функции ещё не реализованы.
+**Статус:** Этап 1. Работает чтение счетов и истории; платежи ещё не реализованы.
 
 ## Документы
 
@@ -21,6 +21,14 @@ Java 21, Spring Boot 4.2.1, Maven, PostgreSQL, Docker Compose, Gatling.
 ./mvnw spring-boot:run                       # приложение на порту 8080, нужна запущенная БД
 curl http://localhost:8080/actuator/health   # состояние приложения и БД
 ./mvnw test                                  # тесты, поднимают свой PostgreSQL через Testcontainers
+```
+
+API для чтения (идентификаторы счетов в тестовых данных: 1–10000):
+
+```bash
+curl http://localhost:8080/api/v1/accounts/1001
+curl http://localhost:8080/api/v1/accounts/1001/balance
+curl "http://localhost:8080/api/v1/accounts/1001/transactions?page=0&size=20"   # size от 1 до 100
 ```
 
 Тестовые данные (10 000 счетов, 500 000 платежей, 1 000 000 транзакций):
