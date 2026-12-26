@@ -2,7 +2,7 @@
 
 Локальная лаборатория для практики Observability и Performance Engineering: небольшой банковский backend (модульный монолит), PostgreSQL и нагрузка из Gatling.
 
-**Статус:** Этап 1. Работают чтение и идемпотентные платежи. Далее — контейнеризация приложения и нагрузка.
+**Статус:** Этап 1. Работают чтение и идемпотентные платежи. Приложение и база запускаются в Docker Compose. Далее — нагрузка.
 
 ## Документы
 
@@ -15,13 +15,31 @@ Java 21, Spring Boot 4.2.1, Maven, PostgreSQL, Docker Compose, Gatling.
 
 ## Запуск
 
-Нужны JDK 21 и Docker. Команды выполняются из корня репозитория: приложение читает `.env` из каталога запуска.
+Команды выполняются из корня репозитория. Нужен Docker; для разработки и тестов — ещё JDK 21.
 
 ```bash
-./mvnw spring-boot:run                       # приложение на порту 8080, нужна запущенная БД
-curl http://localhost:8080/actuator/health   # состояние приложения и БД
-./mvnw test                                  # тесты, поднимают свой PostgreSQL через Testcontainers
+cp .env.example .env                        # один раз, затем задайте пароль
+docker compose up -d --build --wait         # база и приложение в контейнерах
+curl http://localhost:8080/actuator/health  # состояние приложения и БД
+docker compose logs -f app                  # логи приложения
+docker compose down                         # остановить, данные сохраняются
 ```
+
+Разработка без контейнера приложения (порт 8080 должен быть свободен):
+
+```bash
+docker compose stop app
+docker compose up -d --wait postgres
+./mvnw spring-boot:run   # приложение читает .env из каталога запуска
+./mvnw test              # тесты поднимают свой PostgreSQL через Testcontainers
+```
+
+| Контейнер | Лимиты | Порт |
+| --- | --- | --- |
+| `app` | 2 CPU, 1 ГиБ, heap 512 МБ, G1 | `localhost:8080` (`APP_PORT`) |
+| `postgres` | 2 CPU, 2 ГиБ | `localhost:5432` (`POSTGRES_PORT`) |
+
+Консоль БД: `docker compose exec postgres psql -U banking -d banking`. `docker compose down -v` удаляет и том с данными. Учётные данные из `.env` применяются только при первой инициализации тома.
 
 API для чтения (идентификаторы счетов в тестовых данных: 1–10000):
 
@@ -50,17 +68,3 @@ docker compose exec -T postgres psql -U banking -d banking -v ON_ERROR_STOP=1 < 
 ```
 
 Перед `reset-data.sh` схема должна существовать: хотя бы раз запустите приложение. Запускайте сброс перед каждым нагрузочным прогоном.
-
-База данных:
-
-```bash
-cp .env.example .env          # один раз, затем задайте пароль
-docker compose up -d --wait   # запустить PostgreSQL и дождаться healthy
-docker compose ps             # состояние
-docker compose exec postgres psql -U banking -d banking
-docker compose down           # остановить, данные сохраняются
-```
-
-PostgreSQL доступен на `localhost:5432`. Если порт занят другим проектом, измените `POSTGRES_PORT` в `.env`. `docker compose down -v` удаляет и том с данными.
-
-Учётные данные из `.env` применяются только при первой инициализации тома.

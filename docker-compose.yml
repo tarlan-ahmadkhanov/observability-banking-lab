@@ -25,5 +25,31 @@ services:
     cpus: 2
     mem_limit: 2g
 
+  app:
+    build: .
+    environment:
+      # Внутри сети Compose база доступна по имени сервиса и на своём порту 5432;
+      # POSTGRES_PORT из .env задаёт только порт на ноутбуке
+      DB_HOST: postgres
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:?задайте в .env}
+      POSTGRES_USER: ${POSTGRES_USER:?задайте в .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте в .env}
+      # Фиксированный heap и явный сборщик: при памяти меньше 1,8 ГиБ JVM иначе выберет SerialGC
+      JAVA_TOOL_OPTIONS: "-Xms512m -Xmx512m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/actuator/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+    cpus: 2
+    mem_limit: 1g
+
 volumes:
   postgres-data:
