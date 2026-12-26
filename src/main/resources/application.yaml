@@ -1,3 +1,25 @@
 spring:
   application:
     name: observability-banking-lab
+  config:
+    # Те же переменные, что использует Docker Compose.
+    # Файл ищется в каталоге запуска и не обязателен
+    import: "optional:file:.env[.properties]"
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:banking}
+    username: ${POSTGRES_USER:banking}
+    password: ${POSTGRES_PASSWORD:}
+    hikari:
+      pool-name: banking-pool
+      # Фиксированный пул: одна из главных переменных будущих экспериментов
+      maximum-pool-size: 10
+      minimum-idle: 10
+  threads:
+    virtual:
+      enabled: false
+
+management:
+  endpoint:
+    health:
+      # Показывать компоненты (в том числе db). Подходит только для локальной лаборатории
+      show-details: always

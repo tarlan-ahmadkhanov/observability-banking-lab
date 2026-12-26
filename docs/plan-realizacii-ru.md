@@ -14,11 +14,11 @@
 | Что | Состояние |
 | --- | --- |
 | Каркас Spring Boot 4.2.1, Java 21, Maven | есть, в корне репозитория |
-| Зависимости | `data-jdbc`, `webmvc`, драйвер PostgreSQL, тестовые стартеры |
-| Не хватает зависимостей | Actuator, Validation, Flyway, Testcontainers |
-| `application.yaml` | только имя приложения, datasource не настроен |
+| Зависимости | `jdbc`, `webmvc`, `validation`, `actuator`, `flyway`, Testcontainers |
+| `application.yaml` | datasource из `.env`, пул HikariCP 10 соединений |
 | Docker Compose | PostgreSQL 18.7 на `localhost:5432`, 2 CPU, 2 ГиБ |
-| Dockerfile, схема БД, Gatling | нет |
+| Схема БД | миграция `V1__schema.sql` |
+| Dockerfile, Gatling | нет |
 | Git-репозиторий | инициализирован, ветка `main` |
 | Инструменты на ноутбуке | JDK 21, Maven 3.9.15, Docker 28.5.1, Compose 2.40.0 |
 | Ресурсы | 11 CPU, 36 ГБ RAM; Docker выделено 11 CPU и около 11,7 ГиБ |
@@ -56,14 +56,14 @@
 **Проверка:** `docker compose up -d`, контейнер `healthy`, подключение через `psql`.
 
 ### Шаг 2. Подключение приложения и схема БД
-- [ ] Зависимости Flyway, Actuator, Validation, Testcontainers.
-- [ ] Настройки datasource и HikariCP с явным `maximum-pool-size`.
-- [ ] Миграция `V1__schema.sql`:
+- [x] Зависимости Flyway, Actuator, Validation, Testcontainers.
+- [x] Настройки datasource и HikariCP с явным `maximum-pool-size`.
+- [x] Миграция `V1__schema.sql`:
   - `accounts`: `balance NUMERIC(19,2) CHECK (balance >= 0)`, `currency`, `status`, `created_at`;
   - `payments`: дополнительно к требованиям `currency` (нужна для FR-05) и `request_hash`; `CHECK (amount > 0)`, `CHECK (source_account_id <> destination_account_id)`, уникальность ключа по Р7;
   - `transactions`: `type` только `DEBIT`/`CREDIT`, уникальность `(payment_id, type)`;
   - индексы, для истории — `(account_id, created_at DESC, id DESC)`.
-- [ ] Интеграционный тест контекста на Testcontainers.
+- [x] Интеграционный тест контекста на Testcontainers.
 
 **Проверка:** `./mvnw test` проходит, `/actuator/health` показывает `UP` и состояние БД (FR-07).
 

@@ -15,7 +15,15 @@ Java 21, Spring Boot 4.2.1, Maven, PostgreSQL, Docker Compose, Gatling.
 
 ## Запуск
 
-Нужны JDK 21 и Docker. Пока запускается только база данных; подключение приложения — шаг 2 плана.
+Нужны JDK 21 и Docker. Команды выполняются из корня репозитория: приложение читает `.env` из каталога запуска.
+
+```bash
+./mvnw spring-boot:run                       # приложение на порту 8080, нужна запущенная БД
+curl http://localhost:8080/actuator/health   # состояние приложения и БД
+./mvnw test                                  # тесты, поднимают свой PostgreSQL через Testcontainers
+```
+
+База данных:
 
 ```bash
 cp .env.example .env          # один раз, затем задайте пароль
