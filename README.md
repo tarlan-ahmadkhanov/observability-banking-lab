@@ -2,7 +2,7 @@
 
 Локальная лаборатория для практики Observability и Performance Engineering: небольшой банковский backend (модульный монолит), PostgreSQL и нагрузка из Gatling.
 
-**Статус:** Этап 1. Работают чтение и идемпотентные платежи. Приложение и база запускаются в Docker Compose. Далее — нагрузка.
+**Статус:** Этап 1. Работают чтение и идемпотентные платежи. Приложение и база запускаются в Docker Compose, сценарии Gatling готовы. Далее — baseline.
 
 ## Документы
 
@@ -68,3 +68,25 @@ docker compose exec -T postgres psql -U banking -d banking -v ON_ERROR_STOP=1 < 
 ```
 
 Перед `reset-data.sh` схема должна существовать: хотя бы раз запустите приложение. Запускайте сброс перед каждым нагрузочным прогоном.
+
+## Нагрузка (Gatling)
+
+Нужны запущенные контейнеры и JDK 21. Перед прогоном сбросьте данные: `./db/reset-data.sh`.
+
+```bash
+./mvnw -f gatling/pom.xml gatling:test -Dgatling.simulationClass=banking.MixedSimulation \
+  -Drps=50 -DrampSeconds=30 -DdurationSeconds=300
+```
+
+Сценарии: `banking.ReadSimulation` (только чтение), `banking.PaymentSimulation` (только переводы), `banking.MixedSimulation` (80/20).
+
+| Параметр | По умолчанию | Значение |
+| --- | --- | --- |
+| `baseUrl` | `http://localhost:8080` | адрес приложения |
+| `rps` | 50 | целевые запросы в секунду (открытая модель) |
+| `rampSeconds` | 30 | разгон от 1 до `rps` |
+| `durationSeconds` | 300 | длительность после разгона |
+| `writeShare` | 0 / 100 / 20 по сценарию | доля переводов, % |
+| `seed` | 1 | повторяет типы запросов, счета и суммы |
+
+Отчёт: `gatling/target/gatling/<прогон>/index.html`. Любой неуспешный запрос проваливает прогон. Средний RPS в отчёте ниже `rps`, потому что включает разгон.
