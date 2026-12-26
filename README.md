@@ -23,6 +23,15 @@ curl http://localhost:8080/actuator/health   # состояние приложе
 ./mvnw test                                  # тесты, поднимают свой PostgreSQL через Testcontainers
 ```
 
+Тестовые данные (10 000 счетов, 500 000 платежей, 1 000 000 транзакций):
+
+```bash
+./db/reset-data.sh   # УДАЛЯЕТ все данные лаборатории и создаёт их заново, около 20 секунд
+docker compose exec -T postgres psql -U banking -d banking -v ON_ERROR_STOP=1 < db/verify.sql   # проверить инварианты
+```
+
+Перед `reset-data.sh` схема должна существовать: хотя бы раз запустите приложение. Запускайте сброс перед каждым нагрузочным прогоном.
+
 База данных:
 
 ```bash
