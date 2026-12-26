@@ -2,7 +2,7 @@
 
 Локальная лаборатория для практики Observability и Performance Engineering: небольшой банковский backend (модульный монолит), PostgreSQL и нагрузка из Gatling.
 
-**Статус:** Этап 1. Работает чтение счетов и истории; платежи ещё не реализованы.
+**Статус:** Этап 1. Работают чтение и платежи; повторы по Idempotency-Key ещё не обрабатываются (шаг 6).
 
 ## Документы
 
@@ -29,6 +29,15 @@ API для чтения (идентификаторы счетов в тесто
 curl http://localhost:8080/api/v1/accounts/1001
 curl http://localhost:8080/api/v1/accounts/1001/balance
 curl "http://localhost:8080/api/v1/accounts/1001/transactions?page=0&size=20"   # size от 1 до 100
+```
+
+Платежи:
+
+```bash
+curl -X POST http://localhost:8080/api/v1/payments \
+  -H "Content-Type: application/json" -H "Idempotency-Key: $(uuidgen)" \
+  -d '{"sourceAccountId":1001,"destinationAccountId":1002,"amount":100.00,"currency":"EUR"}'
+curl http://localhost:8080/api/v1/payments/<paymentId>
 ```
 
 Тестовые данные (10 000 счетов, 500 000 платежей, 1 000 000 транзакций):

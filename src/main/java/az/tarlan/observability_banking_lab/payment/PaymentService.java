@@ -1,0 +1,93 @@
+package az.tarlan.observability_banking_lab.payment;
+
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.UUID;
+
+import az.tarlan.observability_banking_lab.account.Account;
+import az.tarlan.observability_banking_lab.account.AccountNotFoundException;
+import az.tarlan.observability_banking_lab.account.AccountRepository;
+import az.tarlan.observability_banking_lab.transaction.TransactionRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+class PaymentService {
+
+	private final AccountRepository accounts;
+
+	private final PaymentRepository payments;
+
+	private final TransactionRepository transactions;
+
+	PaymentService(AccountRepository accounts, PaymentRepository payments, TransactionRepository transactions) {
+		this.accounts = accounts;
+		this.payments = payments;
+		this.transactions = transactions;
+	}
+
+	/** Всё или ничего: любое исключение откатывает балансы, платёж и записи. */
+	@Transactional
+	Payment transfer(PaymentRequest request, String idempotencyKey) {
+		long sourceId = request.sourceAccountId();
+		long destinationId = request.destinationAccountId();
+		if (sourceId == destinationId) {
+			throw PaymentException.sameAccount();
+		}
+		BigDecimal amount = request.amount().setScale(2);
+
+		// Проверки ниже выполняются под блокировкой, баланс не изменится до конца транзакции
+		List<Account> locked = accounts.lockByIds(sourceId, destinationId);
+		Account source = find(locked, sourceId);
+		Account destination = find(locked, destinationId);
+		requireUsable(source, request.currency());
+		requireUsable(destination, request.currency());
+		if (source.balance().compareTo(amount) < 0) {
+			throw PaymentException.rejected("Недостаточно средств на счёте " + sourceId);
+		}
+
+		accounts.addToBalance(sourceId, amount.negate());
+		accounts.addToBalance(destinationId, amount);
+		Payment payment = payments.insertCompleted(sourceId, destinationId, amount, request.currency(),
+				idempotencyKey, hash(sourceId, destinationId, amount, request.currency()));
+		transactions.recordPayment(payment.paymentId(), sourceId, destinationId, amount);
+		return payment;
+	}
+
+	Payment get(UUID id) {
+		return payments.findById(id).orElseThrow(() -> PaymentException.notFound(id));
+	}
+
+	private static Account find(List<Account> accounts, long id) {
+		return accounts.stream()
+				.filter(account -> account.id() == id)
+				.findFirst()
+				.orElseThrow(() -> new AccountNotFoundException(id));
+	}
+
+	private static void requireUsable(Account account, String currency) {
+		if (!"ACTIVE".equals(account.status())) {
+			throw PaymentException.rejected("Счёт " + account.id() + " заблокирован");
+		}
+		if (!account.currency().equals(currency)) {
+			throw PaymentException.rejected("Валюта счёта " + account.id() + " — " + account.currency());
+		}
+	}
+
+	/** Отпечаток содержимого запроса; сумма уже приведена к двум знакам. */
+	private static String hash(long sourceId, long destinationId, BigDecimal amount, String currency) {
+		String canonical = sourceId + "|" + destinationId + "|" + amount.toPlainString() + "|" + currency;
+		try {
+			byte[] digest = MessageDigest.getInstance("SHA-256").digest(canonical.getBytes(StandardCharsets.UTF_8));
+			return HexFormat.of().formatHex(digest);
+		}
+		catch (NoSuchAlgorithmException ex) {
+			throw new IllegalStateException(ex);
+		}
+	}
+
+}
