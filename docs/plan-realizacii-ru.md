@@ -17,8 +17,8 @@
 | Зависимости | `data-jdbc`, `webmvc`, драйвер PostgreSQL, тестовые стартеры |
 | Не хватает зависимостей | Actuator, Validation, Flyway, Testcontainers |
 | `application.yaml` | только имя приложения, datasource не настроен |
-| Docker Compose, Dockerfile, схема БД, Gatling, README | нет |
-| Git-репозиторий | не инициализирован |
+| Docker Compose, Dockerfile, схема БД, Gatling | нет |
+| Git-репозиторий | инициализирован, ветка `main` |
 | Инструменты на ноутбуке | JDK 21, Maven 3.9.15, Docker 28.5.1, Compose 2.40.0 |
 | Ресурсы | 11 CPU, 36 ГБ RAM; Docker выделено 11 CPU и около 11,7 ГиБ |
 
@@ -43,8 +43,8 @@
 
 ### Шаг 0. Согласование и подготовка
 - [x] Подтвердить решения Р1–Р12.
-- [ ] `git init`, первый коммит.
-- [ ] Добавить `README.md`.
+- [x] `git init`, первый коммит.
+- [x] Добавить `README.md`.
 
 **Готово, когда:** решения записаны, есть исходный коммит.
 
