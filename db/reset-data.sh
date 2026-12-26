@@ -11,5 +11,8 @@ run_sql() {
 		sh -c 'exec psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" -v ON_ERROR_STOP=1' < "$1"
 }
 
-run_sql "$root/db/seed.sql"
+# --verify-only: только проверить инварианты, данные не трогать
+if [ "${1:-}" != "--verify-only" ]; then
+	run_sql "$root/db/seed.sql"
+fi
 run_sql "$root/db/verify.sql"

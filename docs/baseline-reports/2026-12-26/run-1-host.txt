@@ -1,0 +1,2 @@
+16:23  up 7 days, 11:28, 1 user, load averages: 2.28 4.16 3.83
+16:29  up 7 days, 11:33, 1 user, load averages: 4.95 4.11 3.85

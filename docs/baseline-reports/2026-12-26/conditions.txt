@@ -1,0 +1,17 @@
+Sat Dec 26 16:19:48 +04 2026
+simulation=banking.MixedSimulation rps=50 rampSeconds=30 durationSeconds=300 warmupSeconds=120 runs=3
+Apple M3 Pro
+11
+38654705664
+Now drawing from 'AC Power'
+ -InternalBattery-0 (id=29229155)	72%; AC attached; not charging present: true
+16:19  up 7 days, 11:24, 1 user, load averages: 8.84 5.81 4.13
+docker 28.5.1
+docker VM: cpus=11 mem=12529414144
+containers:
+observability-banking-lab-app-1 observability-banking-lab-app
+observability-banking-lab-postgres-1 postgres:18.7
+buildx_buildkit_festive_cohen0 de10faf919fc
+buildx_buildkit_multiarch0 de10faf919fc
+buildx_buildkit_great_lovelace0 ddd1ca44b21e
+git: d6018de 2 uncommitted
