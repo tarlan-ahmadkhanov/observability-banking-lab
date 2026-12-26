@@ -6,6 +6,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 import az.tarlan.observability_banking_lab.account.Account;
@@ -13,6 +14,7 @@ import az.tarlan.observability_banking_lab.account.AccountNotFoundException;
 import az.tarlan.observability_banking_lab.account.AccountRepository;
 import az.tarlan.observability_banking_lab.transaction.TransactionRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -30,9 +32,15 @@ class PaymentService {
 		this.transactions = transactions;
 	}
 
-	/** Всё или ничего: любое исключение откатывает балансы, платёж и записи. */
-	@Transactional
-	Payment transfer(PaymentRequest request, String idempotencyKey) {
+	/**
+	 * Всё или ничего: любое исключение откатывает балансы, платёж и записи.
+	 * <p>
+	 * Идемпотентность опирается на READ COMMITTED: ключ действует в пределах счёта отправителя,
+	 * поэтому одновременный дубль ждёт блокировку этого счёта и после неё видит уже
+	 * зафиксированный платёж. Уникальное ограничение в БД — страховка.
+	 */
+	@Transactional(isolation = Isolation.READ_COMMITTED)
+	TransferResult transfer(PaymentRequest request, String idempotencyKey) {
 		long sourceId = request.sourceAccountId();
 		long destinationId = request.destinationAccountId();
 		if (sourceId == destinationId) {
@@ -40,8 +48,18 @@ class PaymentService {
 		}
 		BigDecimal amount = request.amount().setScale(2);
 
-		// Проверки ниже выполняются под блокировкой, баланс не изменится до конца транзакции
+		String requestHash = hash(sourceId, destinationId, amount, request.currency());
+
+		// Всё ниже выполняется под блокировкой, баланс не изменится до конца транзакции
 		List<Account> locked = accounts.lockByIds(sourceId, destinationId);
+		// Раньше проверок счетов: повтор получает прежний результат, даже если средства уже кончились
+		Optional<StoredPayment> previous = payments.findByIdempotencyKey(sourceId, idempotencyKey);
+		if (previous.isPresent()) {
+			if (!previous.get().requestHash().equals(requestHash)) {
+				throw PaymentException.rejected("Idempotency-Key уже использован с другим запросом");
+			}
+			return new TransferResult(previous.get().payment(), true);
+		}
 		Account source = find(locked, sourceId);
 		Account destination = find(locked, destinationId);
 		requireUsable(source, request.currency());
@@ -53,9 +71,9 @@ class PaymentService {
 		accounts.addToBalance(sourceId, amount.negate());
 		accounts.addToBalance(destinationId, amount);
 		Payment payment = payments.insertCompleted(sourceId, destinationId, amount, request.currency(),
-				idempotencyKey, hash(sourceId, destinationId, amount, request.currency()));
+				idempotencyKey, requestHash);
 		transactions.recordPayment(payment.paymentId(), sourceId, destinationId, amount);
-		return payment;
+		return new TransferResult(payment, false);
 	}
 
 	Payment get(UUID id) {

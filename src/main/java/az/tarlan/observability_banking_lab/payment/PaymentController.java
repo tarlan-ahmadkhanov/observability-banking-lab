@@ -29,7 +29,11 @@ class PaymentController {
 	@PostMapping
 	ResponseEntity<Payment> create(@RequestHeader("Idempotency-Key") @NotBlank @Size(max = 255) String idempotencyKey,
 			@RequestBody @Valid PaymentRequest request) {
-		Payment payment = payments.transfer(request, idempotencyKey);
+		TransferResult result = payments.transfer(request, idempotencyKey);
+		Payment payment = result.payment();
+		if (result.replayed()) {
+			return ResponseEntity.ok(payment);
+		}
 		return ResponseEntity.created(URI.create("/api/v1/payments/" + payment.paymentId())).body(payment);
 	}
 

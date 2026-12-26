@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.util.Optional;
 import java.util.UUID;
 
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.jdbc.core.SimplePropertyRowMapper;
 import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Repository;
 
@@ -12,6 +14,8 @@ class PaymentRepository {
 
 	private static final String COLUMNS = """
 			id AS payment_id, status, amount, currency, source_account_id, destination_account_id, created_at""";
+
+	private static final RowMapper<Payment> PAYMENT = new SimplePropertyRowMapper<>(Payment.class);
 
 	private final JdbcClient jdbc;
 
@@ -34,6 +38,16 @@ class PaymentRepository {
 				.param("hash", requestHash)
 				.query(Payment.class)
 				.single();
+	}
+
+	Optional<StoredPayment> findByIdempotencyKey(long sourceAccountId, String idempotencyKey) {
+		return jdbc.sql("SELECT request_hash, " + COLUMNS + """
+				 FROM payments
+				WHERE source_account_id = :source AND idempotency_key = :key""")
+				.param("source", sourceAccountId)
+				.param("key", idempotencyKey)
+				.query((rs, rowNum) -> new StoredPayment(PAYMENT.mapRow(rs, rowNum), rs.getString("request_hash")))
+				.optional();
 	}
 
 	Optional<Payment> findById(UUID id) {
