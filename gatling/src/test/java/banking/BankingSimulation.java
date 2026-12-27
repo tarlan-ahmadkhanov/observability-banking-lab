@@ -45,6 +45,8 @@ public abstract class BankingSimulation extends Simulation {
 		int durationSeconds = Integer.getInteger("durationSeconds", 300);
 		int writeShare = Integer.getInteger("writeShare", defaultWriteShare);
 		long seed = Long.getLong("seed", 1L);
+		// Больше 0 нужно только при включённых искусственных ошибках (FAULT_RATE)
+		double maxFailedPercent = Double.parseDouble(System.getProperty("maxFailedPercent", "0"));
 		if (writeShare < 0 || writeShare > 100) {
 			throw new IllegalArgumentException("writeShare должен быть от 0 до 100: " + writeShare);
 		}
@@ -87,8 +89,8 @@ public abstract class BankingSimulation extends Simulation {
 				rampUsersPerSec(1).to(rps).during(Duration.ofSeconds(rampSeconds)),
 				constantUsersPerSec(rps).during(Duration.ofSeconds(durationSeconds))))
 				.protocols(protocol)
-				// Прогон с ошибками считается неуспешным
-				.assertions(global().failedRequests().count().is(0L));
+				// Прогон с большей долей ошибок считается неуспешным
+				.assertions(global().failedRequests().percent().lte(maxFailedPercent));
 	}
 
 	/** Чтение: 25% счёт, 35% баланс, 30% история, 10% платёж. */

@@ -1,5 +1,6 @@
 package az.tarlan.observability_banking_lab.account;
 
+import az.tarlan.observability_banking_lab.config.FaultInjector;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -11,12 +12,16 @@ class AccountController {
 
 	private final AccountRepository accounts;
 
-	AccountController(AccountRepository accounts) {
+	private final FaultInjector faults;
+
+	AccountController(AccountRepository accounts, FaultInjector faults) {
 		this.accounts = accounts;
+		this.faults = faults;
 	}
 
 	@GetMapping
 	Account account(@PathVariable long id) {
+		faults.maybeFail();
 		return accounts.findById(id).orElseThrow(() -> new AccountNotFoundException(id));
 	}
 

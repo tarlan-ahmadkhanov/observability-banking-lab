@@ -7,6 +7,7 @@ import jakarta.validation.constraints.Min;
 
 import az.tarlan.observability_banking_lab.account.AccountNotFoundException;
 import az.tarlan.observability_banking_lab.account.AccountRepository;
+import az.tarlan.observability_banking_lab.config.FaultInjector;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -19,7 +20,11 @@ class TransactionController {
 
 	private final TransactionRepository transactions;
 
-	TransactionController(AccountRepository accounts, TransactionRepository transactions) {
+	private final FaultInjector faults;
+
+	TransactionController(AccountRepository accounts, TransactionRepository transactions,
+			FaultInjector faults) {
+		this.faults = faults;
 		this.accounts = accounts;
 		this.transactions = transactions;
 	}
@@ -28,6 +33,7 @@ class TransactionController {
 	TransactionPage history(@PathVariable long id,
 			@RequestParam(defaultValue = "0") @Min(0) int page,
 			@RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
+		faults.maybeFail();
 		if (!accounts.existsById(id)) {
 			throw new AccountNotFoundException(id);
 		}

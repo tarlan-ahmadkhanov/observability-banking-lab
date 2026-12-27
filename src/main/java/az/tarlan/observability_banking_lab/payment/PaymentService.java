@@ -12,6 +12,7 @@ import java.util.UUID;
 import az.tarlan.observability_banking_lab.account.Account;
 import az.tarlan.observability_banking_lab.account.AccountNotFoundException;
 import az.tarlan.observability_banking_lab.account.AccountRepository;
+import az.tarlan.observability_banking_lab.config.FaultInjector;
 import az.tarlan.observability_banking_lab.transaction.TransactionRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Isolation;
@@ -26,10 +27,14 @@ class PaymentService {
 
 	private final TransactionRepository transactions;
 
-	PaymentService(AccountRepository accounts, PaymentRepository payments, TransactionRepository transactions) {
+	private final FaultInjector faults;
+
+	PaymentService(AccountRepository accounts, PaymentRepository payments, TransactionRepository transactions,
+			FaultInjector faults) {
 		this.accounts = accounts;
 		this.payments = payments;
 		this.transactions = transactions;
+		this.faults = faults;
 	}
 
 	/**
@@ -73,10 +78,13 @@ class PaymentService {
 		Payment payment = payments.insertCompleted(sourceId, destinationId, amount, request.currency(),
 				idempotencyKey, requestHash);
 		transactions.recordPayment(payment.paymentId(), sourceId, destinationId, amount);
+		// В конце транзакции: ошибка откатывает уже сделанные изменения
+		faults.maybeFail();
 		return new TransferResult(payment, false);
 	}
 
 	Payment get(UUID id) {
+		faults.maybeFail();
 		return payments.findById(id).orElseThrow(() -> PaymentException.notFound(id));
 	}
 
