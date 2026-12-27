@@ -76,7 +76,18 @@ curl http://localhost:8080/actuator/prometheus
 curl -s http://localhost:8080/actuator/prometheus | grep -E '^(payments_total|hikaricp_connections)'
 ```
 
-`payments_total{result=...}` — запросы на платёж по результату. Запросы, не прошедшие валидацию (400), в нём не учитываются: они видны в `http_server_requests_seconds_count`. Prometheus и Grafana — следующие шаги [этапа 2](docs/plan-etap-2-ru.md).
+`payments_total{result=...}` — запросы на платёж по результату. Запросы, не прошедшие валидацию (400), в нём не учитываются: они видны в `http_server_requests_seconds_count`.
+
+### Prometheus
+
+Запускается только с profile `metrics`, интерфейс: http://localhost:9090 (состояние сбора — на странице Status → Target health).
+
+```bash
+docker compose --profile metrics up -d --build --wait
+docker compose --profile metrics down
+```
+
+`down` без `--profile metrics` не остановит Prometheus. История метрик хранится 15 дней в томе `prometheus-data`. Grafana — следующие шаги [этапа 2](docs/plan-etap-2-ru.md).
 
 ## Нагрузка (Gatling)
 

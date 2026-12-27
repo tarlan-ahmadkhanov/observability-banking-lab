@@ -42,7 +42,7 @@ Prometheus сам забирает метрики у приложения. Пр�
 **Проверка:** `curl /actuator/prometheus` показывает HTTP, JVM, HikariCP, Tomcat и `payments`. Разбираем формат и типы: counter, gauge, histogram.
 
 ### Шаг 2. Prometheus (М6, М8, М9)
-- [ ] `observability/prometheus/prometheus.yml`, сервис в Compose.
+- [x] `observability/prometheus/prometheus.yml`, сервис в Compose.
 
 **Проверка:** target в состоянии `UP`.
 

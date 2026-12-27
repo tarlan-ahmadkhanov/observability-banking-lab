@@ -1,0 +1,10 @@
+# Сбор метрик раз в 5 секунд: прогоны нагрузки короткие, при редком сборе всплески не видны
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: banking-app
+    metrics_path: /actuator/prometheus
+    static_configs:
+      # Имя сервиса и порт внутри сети Compose
+      - targets: ["app:8080"]
