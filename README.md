@@ -87,7 +87,17 @@ docker compose --profile metrics up -d --build --wait
 docker compose --profile metrics down
 ```
 
-`down` без `--profile metrics` не остановит Prometheus. История метрик хранится 15 дней в томе `prometheus-data`. Примеры запросов — в [promql-ru.md](docs/promql-ru.md). Grafana — следующие шаги [этапа 2](docs/plan-etap-2-ru.md).
+`down` без `--profile metrics` не остановит Prometheus. История метрик хранится 15 дней в томе `prometheus-data`. Примеры запросов — в [promql-ru.md](docs/promql-ru.md). 
+
+### Grafana
+
+Поднимается тем же profile `metrics`: http://localhost:3000. Дашборды в папке Lab открываются без входа только на чтение:
+
+- [RED: запросы, ошибки, задержка](http://localhost:3000/d/red)
+- [JVM](http://localhost:3000/d/jvm)
+- [Пулы и платежи](http://localhost:3000/d/pools)
+
+Data source и дашборды берутся из `observability/grafana/`; правки в интерфейсе не сохраняются. Для редактирования и Explore войдите как `admin`, пароль — `GRAFANA_ADMIN_PASSWORD` из `.env` (без него `admin`).
 
 ## Нагрузка (Gatling)
 

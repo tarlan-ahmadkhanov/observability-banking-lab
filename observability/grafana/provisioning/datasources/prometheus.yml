@@ -1,0 +1,12 @@
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    # Постоянный uid: на него ссылаются дашборды
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    jsonData:
+      # Интервал сбора из prometheus.yml; от него зависит $__rate_interval
+      timeInterval: 5s

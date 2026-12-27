@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: lab
+    type: file
+    folder: Lab
+    # Источник правды — файлы: правки в интерфейсе не сохраняются
+    allowUiUpdates: false
+    options:
+      path: /var/lib/grafana/dashboards
