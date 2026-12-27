@@ -139,9 +139,7 @@ class PaymentApiTests {
 		doThrow(new IllegalStateException("сбой")).when(transactions)
 				.recordPayment(any(), anyLong(), anyLong(), any());
 
-		org.assertj.core.api.Assertions
-				.assertThatThrownBy(() -> pay(source, destination, "1.00", "EUR"))
-				.hasRootCauseMessage("сбой");
+		pay(source, destination, "1.00", "EUR").andExpect(status().isInternalServerError());
 
 		assertUnchanged(source, destination);
 	}

@@ -1,7 +1,6 @@
 package az.tarlan.observability_banking_lab.payment;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.doThrow;
@@ -74,8 +73,7 @@ class PaymentMetricsTests {
 		doThrow(new IllegalStateException("сбой")).when(transactions)
 				.recordPayment(any(), anyLong(), anyLong(), any());
 
-		assertThatThrownBy(() -> pay(UUID.randomUUID().toString(), source, destination, "1.00"))
-				.hasRootCauseMessage("сбой");
+		pay(UUID.randomUUID().toString(), source, destination, "1.00").andExpect(status().isInternalServerError());
 
 		assertThat(count("completed")).isEqualTo(completed);
 		assertThat(count("error")).isEqualTo(errors + 1);

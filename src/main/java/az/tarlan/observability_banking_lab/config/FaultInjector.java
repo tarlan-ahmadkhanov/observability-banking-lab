@@ -41,7 +41,10 @@ public class FaultInjector {
 		ThreadLocalRandom random = ThreadLocalRandom.current();
 		if (random.nextDouble() < rate) {
 			HttpStatus status = STATUSES.get(random.nextInt(STATUSES.size()));
-			log.warn("Искусственная ошибка: status={}", status.value());
+			// Как настоящие: серверные ошибки — ERROR, клиентские — WARN
+			(status.is5xxServerError() ? log.atError() : log.atWarn())
+					.addKeyValue("status", status.value())
+					.log("Искусственная ошибка");
 			throw new ResponseStatusException(status, "Искусственная ошибка лаборатории");
 		}
 	}

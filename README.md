@@ -112,7 +112,17 @@ curl -i -H 'X-Request-ID: my-test-1' http://localhost:8080/api/v1/accounts/1
 docker compose logs app | grep my-test-1
 ```
 
-Пока на сам запрос записей почти нет: лог запросов и платежей — следующий шаг [этапа 3](docs/plan-etap-3-ru.md).
+Что пишется:
+
+| Запись | Уровень | Поля |
+| --- | --- | --- |
+| Запрос обработан (кроме `/actuator/**`) | INFO | `method`, `route`, `status`, `durationMs` |
+| Платёж выполнен / повторён | INFO | ID счетов, `paymentId` |
+| Платёж отклонён / не выполнен | WARN | ID счетов, `reason` |
+| Непредвиденная ошибка | ERROR | стек |
+| Искусственная ошибка | WARN (4xx), ERROR (5xx) | `status` |
+
+Суммы, балансы, тела запросов и `Idempotency-Key` не пишутся. Сбор в Loki — следующие шаги [этапа 3](docs/plan-etap-3-ru.md).
 
 ## Искусственные ошибки
 
