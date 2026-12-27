@@ -69,6 +69,15 @@ docker compose exec -T postgres psql -U banking -d banking -v ON_ERROR_STOP=1 < 
 
 Перед `reset-data.sh` схема должна существовать: хотя бы раз запустите приложение. Запускайте сброс перед каждым нагрузочным прогоном.
 
+## Метрики
+
+```bash
+curl http://localhost:8080/actuator/prometheus
+curl -s http://localhost:8080/actuator/prometheus | grep -E '^(payments_total|hikaricp_connections)'
+```
+
+`payments_total{result=...}` — запросы на платёж по результату. Запросы, не прошедшие валидацию (400), в нём не учитываются: они видны в `http_server_requests_seconds_count`. Prometheus и Grafana — следующие шаги [этапа 2](docs/plan-etap-2-ru.md).
+
 ## Нагрузка (Gatling)
 
 Нужны запущенные контейнеры и JDK 21. Перед прогоном сбросьте данные: `./db/reset-data.sh`.

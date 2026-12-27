@@ -22,7 +22,22 @@ spring:
     virtual:
       enabled: false
 
+server:
+  tomcat:
+    mbeanregistry:
+      # Без этого нет метрик потоков Tomcat
+      enabled: true
+
 management:
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    distribution:
+      # Гистограммы времени ответа: перцентили считает Prometheus
+      percentiles-histogram:
+        http.server.requests: true
   endpoint:
     health:
       # Показывать компоненты (в том числе db). Подходит только для локальной лаборатории

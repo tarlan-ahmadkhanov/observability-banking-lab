@@ -56,7 +56,7 @@ class PaymentService {
 		Optional<StoredPayment> previous = payments.findByIdempotencyKey(sourceId, idempotencyKey);
 		if (previous.isPresent()) {
 			if (!previous.get().requestHash().equals(requestHash)) {
-				throw PaymentException.rejected("Idempotency-Key уже использован с другим запросом");
+				throw PaymentException.rejected(PaymentOutcome.KEY_CONFLICT, "Idempotency-Key уже использован с другим запросом");
 			}
 			return new TransferResult(previous.get().payment(), true);
 		}
@@ -65,7 +65,7 @@ class PaymentService {
 		requireUsable(source, request.currency());
 		requireUsable(destination, request.currency());
 		if (source.balance().compareTo(amount) < 0) {
-			throw PaymentException.rejected("Недостаточно средств на счёте " + sourceId);
+			throw PaymentException.rejected(PaymentOutcome.INSUFFICIENT_FUNDS, "Недостаточно средств на счёте " + sourceId);
 		}
 
 		accounts.addToBalance(sourceId, amount.negate());
@@ -89,10 +89,10 @@ class PaymentService {
 
 	private static void requireUsable(Account account, String currency) {
 		if (!"ACTIVE".equals(account.status())) {
-			throw PaymentException.rejected("Счёт " + account.id() + " заблокирован");
+			throw PaymentException.rejected(PaymentOutcome.ACCOUNT_BLOCKED, "Счёт " + account.id() + " заблокирован");
 		}
 		if (!account.currency().equals(currency)) {
-			throw PaymentException.rejected("Валюта счёта " + account.id() + " — " + account.currency());
+			throw PaymentException.rejected(PaymentOutcome.CURRENCY_MISMATCH, "Валюта счёта " + account.id() + " — " + account.currency());
 		}
 	}
 
