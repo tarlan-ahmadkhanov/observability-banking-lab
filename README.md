@@ -103,6 +103,17 @@ Data source и дашборды берутся из `observability/grafana/`; п
 
 Задаётся переменной `DB_POOL_SIZE` (по умолчанию 10), например `DB_POOL_SIZE=2 docker compose up -d --wait app`. Результаты сравнения — в [experiment-pool-ru.md](docs/experiment-pool-ru.md).
 
+## Логи
+
+В контейнере приложение пишет JSON (формат ECS), при запуске через `mvnw` — обычный текст. У каждого запроса есть `requestId`: он берётся из заголовка `X-Request-ID` или создаётся, и возвращается в ответе.
+
+```bash
+curl -i -H 'X-Request-ID: my-test-1' http://localhost:8080/api/v1/accounts/1
+docker compose logs app | grep my-test-1
+```
+
+Пока на сам запрос записей почти нет: лог запросов и платежей — следующий шаг [этапа 3](docs/plan-etap-3-ru.md).
+
 ## Искусственные ошибки
 
 Чтобы на дашбордах были ошибки, задайте в `.env` долю запросов и пересоздайте приложение:
