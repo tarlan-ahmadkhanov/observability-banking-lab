@@ -87,7 +87,7 @@ docker compose --profile metrics up -d --build --wait
 docker compose --profile metrics down
 ```
 
-`down` без `--profile metrics` не остановит Prometheus. История метрик хранится 15 дней в томе `prometheus-data`. Grafana — следующие шаги [этапа 2](docs/plan-etap-2-ru.md).
+`down` без `--profile metrics` не остановит Prometheus. История метрик хранится 15 дней в томе `prometheus-data`. Примеры запросов — в [promql-ru.md](docs/promql-ru.md). Grafana — следующие шаги [этапа 2](docs/plan-etap-2-ru.md).
 
 ## Нагрузка (Gatling)
 

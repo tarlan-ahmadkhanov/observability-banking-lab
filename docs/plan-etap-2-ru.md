@@ -47,7 +47,7 @@ Prometheus сам забирает метрики у приложения. Пр�
 **Проверка:** target в состоянии `UP`.
 
 ### Шаг 3. PromQL
-- [ ] `rate`, `sum by`, `histogram_quantile` на живой нагрузке.
+- [x] `rate`, `sum by`, `histogram_quantile` на живой нагрузке.
 
 **Проверка:** RPS и доля ошибок из Prometheus сходятся с отчётом Gatling того же прогона.
 
