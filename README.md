@@ -99,6 +99,10 @@ docker compose --profile metrics down
 
 Data source и дашборды берутся из `observability/grafana/`; правки в интерфейсе не сохраняются. Для редактирования и Explore войдите как `admin`, пароль — `GRAFANA_ADMIN_PASSWORD` из `.env` (без него `admin`).
 
+## Размер пула соединений
+
+Задаётся переменной `DB_POOL_SIZE` (по умолчанию 10), например `DB_POOL_SIZE=2 docker compose up -d --wait app`. Результаты сравнения — в [experiment-pool-ru.md](docs/experiment-pool-ru.md).
+
 ## Искусственные ошибки
 
 Чтобы на дашбордах были ошибки, задайте в `.env` долю запросов и пересоздайте приложение:

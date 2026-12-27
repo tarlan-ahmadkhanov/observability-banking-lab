@@ -39,6 +39,8 @@ services:
       JAVA_TOOL_OPTIONS: "-Xms512m -Xmx512m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
       # Доля запросов с искусственной ошибкой (0.025 = 2,5%); 0 — выключено
       APP_FAULTS_RATE: ${FAULT_RATE:-0}
+      # Размер пула соединений с БД, переменная экспериментов
+      DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
     ports:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
     depends_on:
