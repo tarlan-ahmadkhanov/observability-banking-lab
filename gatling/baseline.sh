@@ -66,7 +66,7 @@ while [ "$run" -le "$RUNS" ]; do
 	(
 		while :; do
 			docker stats --no-stream --format '{{.Name}};{{.CPUPerc}};{{.MemUsage}}' \
-				observability-banking-lab-app-1 observability-banking-lab-postgres-1
+				$(docker ps --filter name=observability-banking-lab- --format '{{.Names}}')
 			sleep 3
 		done
 	) >"$out/run-$run-stats.csv" &
