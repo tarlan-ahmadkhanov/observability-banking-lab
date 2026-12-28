@@ -57,8 +57,8 @@ postgres ──stderr────┘
 **Проверка:** отправляем успешный и отклонённый платёж и находим обе истории по `requestId`.
 
 ### Шаг 3. Loki (Л7, Л9, Л10)
-- [ ] Конфигурация в `observability/loki/`, data source в `observability/grafana/`.
-- [ ] Data source Loki настраивается файлом (provisioning), а не вручную.
+- [x] Конфигурация в `observability/loki/`, data source в `observability/grafana/`.
+- [x] Data source Loki настраивается файлом (provisioning), а не вручную.
 
 **Проверка:** `docker compose --profile logs up -d --wait`, Grafana открывается на `localhost:3000`, Loki готов.
 

@@ -79,9 +79,23 @@ services:
     cpus: 0.5
     mem_limit: 512m
 
+  loki:
+    image: grafana/loki:3.7.11
+    # Запускается только с --profile logs
+    profiles: ["logs"]
+    command: ["-config.file=/etc/loki/loki.yml"]
+    volumes:
+      - ./observability/loki/loki.yml:/etc/loki/loki.yml:ro
+      - loki-data:/loki
+    ports:
+      - "127.0.0.1:${LOKI_PORT:-3100}:3100"
+    # Healthcheck нет: в образе только сам Loki, без shell и curl. Готовность — GET /ready
+    cpus: 1
+    mem_limit: 1g
+
   grafana:
     image: grafana/grafana:13.4.1
-    profiles: ["metrics"]
+    profiles: ["metrics", "logs"]
     environment:
       # Дашборды открываются без входа только на чтение; порт виден лишь с этого ноутбука
       GF_AUTH_ANONYMOUS_ENABLED: "true"
@@ -98,9 +112,14 @@ services:
       - ./observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
     ports:
       - "127.0.0.1:${GRAFANA_PORT:-3000}:3000"
+    # required: false — Grafana поднимается с любым из profile, без второго источника данных
     depends_on:
       prometheus:
         condition: service_healthy
+        required: false
+      loki:
+        condition: service_started
+        required: false
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/health"]
       interval: 5s
@@ -113,3 +132,4 @@ services:
 volumes:
   postgres-data:
   prometheus-data:
+  loki-data:

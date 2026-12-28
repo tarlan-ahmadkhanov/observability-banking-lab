@@ -122,7 +122,19 @@ docker compose logs app | grep my-test-1
 | Непредвиденная ошибка | ERROR | стек |
 | Искусственная ошибка | WARN (4xx), ERROR (5xx) | `status` |
 
-Суммы, балансы, тела запросов и `Idempotency-Key` не пишутся. Сбор в Loki — следующие шаги [этапа 3](docs/plan-etap-3-ru.md).
+Суммы, балансы, тела запросов и `Idempotency-Key` не пишутся.
+
+### Loki
+
+Loki и Grafana поднимаются с profile `logs`; вместе с метриками — оба profile:
+
+```bash
+docker compose --profile metrics --profile logs up -d --build --wait
+docker compose --profile metrics --profile logs down
+curl http://localhost:3100/ready
+```
+
+Healthcheck у Loki нет (в образе нет shell и `curl`), поэтому `--wait` не ждёт его готовности: `/ready` отвечает `ready` примерно через 15 секунд после старта. Логи хранятся 7 дней в томе `loki-data`. Пока в Loki ничего не поступает: сбор (Alloy) — следующий шаг [этапа 3](docs/plan-etap-3-ru.md). Explore в Grafana доступен после входа как `admin`.
 
 ## Искусственные ошибки
 
