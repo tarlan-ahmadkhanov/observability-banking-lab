@@ -1,0 +1,26 @@
+Mon Dec 28 21:50:17 +04 2026
+simulation=banking.MixedSimulation rps=50 rampSeconds=30 durationSeconds=300 warmupSeconds=120 runs=3
+Apple M3 Pro
+11
+38654705664
+Now drawing from 'Battery Power'
+ -InternalBattery-0 (id=29229155)	50%; discharging; 4:44 remaining present: true
+21:50  up 9 days, 16:55, 1 user, load averages: 2.47 2.62 2.94
+docker 28.5.1
+docker VM: cpus=11 mem=12529414144
+containers:
+observability-banking-lab-app-1 observability-banking-lab-app
+observability-banking-lab-node-exporter-1 quay.io/prometheus/node-exporter:v1.13.1
+observability-banking-lab-cadvisor-1 ghcr.io/google/cadvisor:0.62.0
+observability-banking-lab-postgres-exporter-1 quay.io/prometheuscommunity/postgres-exporter:v0.21.1
+observability-banking-lab-postgres-1 postgres:18.7
+observability-banking-lab-grafana-1 grafana/grafana:13.4.1
+observability-banking-lab-otel-collector-1 otel/opentelemetry-collector-contrib:0.167.0
+observability-banking-lab-tempo-1 grafana/tempo:3.1.2
+observability-banking-lab-alloy-1 grafana/alloy:v1.23.0
+observability-banking-lab-loki-1 grafana/loki:3.7.11
+observability-banking-lab-prometheus-1 prom/prometheus:v3.17.0
+buildx_buildkit_festive_cohen0 de10faf919fc
+buildx_buildkit_multiarch0 de10faf919fc
+buildx_buildkit_great_lovelace0 ddd1ca44b21e
+git: afc06e1 0 uncommitted
