@@ -63,8 +63,8 @@ postgres ──stderr────┘
 **Проверка:** `docker compose --profile logs up -d --wait`, Grafana открывается на `localhost:3000`, Loki готов.
 
 ### Шаг 4. Alloy (Л6, Л8)
-- [ ] `observability/alloy/config.alloy`: поиск контейнеров проекта, разбор JSON, метки, отправка в Loki.
-- [ ] Логи PostgreSQL собираются как обычный текст.
+- [x] `observability/alloy/config.alloy`: поиск контейнеров проекта, разбор JSON, метки, отправка в Loki.
+- [x] Логи PostgreSQL собираются как обычный текст.
 
 **Проверка:** в Grafana видны логи `app` и `postgres`; контейнеры других проектов не попали.
 

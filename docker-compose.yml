@@ -93,6 +93,29 @@ services:
     cpus: 1
     mem_limit: 1g
 
+  alloy:
+    image: grafana/alloy:v1.23.0
+    profiles: ["logs"]
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - --disable-reporting
+      - /etc/alloy/config.alloy
+    volumes:
+      - ./observability/alloy/config.alloy:/etc/alloy/config.alloy:ro
+      # Позиции чтения, чтобы после перезапуска не отправлять всё заново
+      - alloy-data:/var/lib/alloy/data
+      # ВНИМАНИЕ: сокет даёт полный доступ к Docker на этой машине; только для локальной лаборатории
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "127.0.0.1:${ALLOY_PORT:-12345}:12345"
+    depends_on:
+      loki:
+        condition: service_started
+    cpus: 0.5
+    mem_limit: 256m
+
   grafana:
     image: grafana/grafana:13.4.1
     profiles: ["metrics", "logs"]
@@ -133,3 +156,4 @@ volumes:
   postgres-data:
   prometheus-data:
   loki-data:
+  alloy-data:

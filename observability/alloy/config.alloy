@@ -1,0 +1,58 @@
+// Сбор логов контейнеров этой лаборатории и отправка в Loki
+
+// Только контейнеры проекта: фильтр применяет сам Docker
+discovery.docker "lab" {
+	host             = "unix:///var/run/docker.sock"
+	refresh_interval = "5s"
+
+	filter {
+		name   = "label"
+		values = ["com.docker.compose.project=observability-banking-lab"]
+	}
+}
+
+discovery.relabel "lab" {
+	targets = discovery.docker.lab.targets
+
+	// Из них только приложение и база
+	rule {
+		source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+		regex         = "app|postgres"
+		action        = "keep"
+	}
+
+	rule {
+		source_labels = ["__meta_docker_container_label_com_docker_compose_service"]
+		target_label  = "service"
+	}
+}
+
+loki.source.docker "lab" {
+	host       = "unix:///var/run/docker.sock"
+	targets    = discovery.relabel.lab.output
+	forward_to = [loki.process.lab.receiver]
+}
+
+loki.process "lab" {
+	forward_to = [loki.write.lab.receiver]
+
+	// JSON пишет только приложение. Из записи берётся один level:
+	// requestId и ID остаются в тексте, метки с ними раздули бы индекс
+	stage.match {
+		selector = "{service=\"app\"}"
+
+		stage.json {
+			expressions = {level = "log.level"}
+		}
+
+		stage.labels {
+			values = {level = ""}
+		}
+	}
+}
+
+loki.write "lab" {
+	endpoint {
+		url = "http://loki:3100/loki/api/v1/push"
+	}
+}

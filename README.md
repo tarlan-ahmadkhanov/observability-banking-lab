@@ -134,7 +134,20 @@ docker compose --profile metrics --profile logs down
 curl http://localhost:3100/ready
 ```
 
-Healthcheck у Loki нет (в образе нет shell и `curl`), поэтому `--wait` не ждёт его готовности: `/ready` отвечает `ready` примерно через 15 секунд после старта. Логи хранятся 7 дней в томе `loki-data`. Пока в Loki ничего не поступает: сбор (Alloy) — следующий шаг [этапа 3](docs/plan-etap-3-ru.md). Explore в Grafana доступен после входа как `admin`.
+Healthcheck у Loki нет (в образе нет shell и `curl`), поэтому `--wait` не ждёт его готовности: `/ready` отвечает `ready` примерно через 15 секунд после старта. Логи хранятся 7 дней в томе `loki-data`. 
+
+Логи собирает Alloy (состояние: http://localhost:12345) — только контейнеры `app` и `postgres` этого проекта. Для этого ему смонтирован `/var/run/docker.sock`, что даёт полный доступ к Docker на машине: такая настройка годится только локально.
+
+Искать — в Grafana, Explore (вход как `admin`), data source Loki:
+
+```logql
+{service="app"}
+{service="app", level="ERROR"}
+{service="app"} |= "my-test-1" | json
+{service="postgres"}
+```
+
+Метки — `service` и `level` (Loki сам добавляет `service_name`); `requestId` и остальные поля достаются через `| json`.
 
 ## Искусственные ошибки
 
