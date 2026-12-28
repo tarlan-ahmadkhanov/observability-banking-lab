@@ -96,6 +96,7 @@ docker compose --profile metrics down
 - [RED: запросы, ошибки, задержка](http://localhost:3000/d/red)
 - [JVM](http://localhost:3000/d/jvm)
 - [Пулы и платежи](http://localhost:3000/d/pools)
+- [PostgreSQL](http://localhost:3000/d/postgres), [Контейнеры](http://localhost:3000/d/containers), [VM Docker](http://localhost:3000/d/vm) — данные появляются с profile `infra`
 
 Data source и дашборды берутся из `observability/grafana/`; правки в интерфейсе не сохраняются. Для редактирования и Explore войдите как `admin`, пароль — `GRAFANA_ADMIN_PASSWORD` из `.env` (без него `admin`).
 
