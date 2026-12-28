@@ -17,8 +17,8 @@ WARMUP=${WARMUP:-120}
 SIMULATION=${SIMULATION:-banking.MixedSimulation}
 
 cd "$(dirname "$0")/.."
-# Baseline всегда без искусственных ошибок, даже если они включены в .env
-export FAULT_RATE=0
+# Baseline всегда без искусственных неисправностей, даже если они включены в .env
+export FAULT_RATE=0 FAULT_DB_READ_DELAY_MS=0 FAULT_DB_TRANSFER_DELAY_MS=0 FAULT_APP_DELAY_MS=0
 out=gatling/target/baseline/$(date +%Y%m%d-%H%M%S)
 mkdir -p "$out"
 

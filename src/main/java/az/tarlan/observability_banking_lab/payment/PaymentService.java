@@ -55,6 +55,8 @@ class PaymentService {
 
 		String requestHash = hash(sourceId, destinationId, amount, request.currency());
 
+		// До блокировки: медленный запрос занимает соединение, но не задерживает чужие переводы
+		faults.slowTransfer();
 		// Всё ниже выполняется под блокировкой, баланс не изменится до конца транзакции
 		List<Account> locked = accounts.lockByIds(sourceId, destinationId);
 		// Раньше проверок счетов: повтор получает прежний результат, даже если средства уже кончились
@@ -85,6 +87,7 @@ class PaymentService {
 
 	Payment get(UUID id) {
 		faults.maybeFail();
+		faults.slowRead();
 		return payments.findById(id).orElseThrow(() -> PaymentException.notFound(id));
 	}
 

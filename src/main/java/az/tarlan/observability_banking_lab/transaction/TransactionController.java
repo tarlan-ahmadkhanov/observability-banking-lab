@@ -34,6 +34,7 @@ class TransactionController {
 			@RequestParam(defaultValue = "0") @Min(0) int page,
 			@RequestParam(defaultValue = "20") @Min(1) @Max(100) int size) {
 		faults.maybeFail();
+		faults.slowRead();
 		if (!accounts.existsById(id)) {
 			throw new AccountNotFoundException(id);
 		}

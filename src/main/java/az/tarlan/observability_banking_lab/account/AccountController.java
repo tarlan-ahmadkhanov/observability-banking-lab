@@ -22,6 +22,7 @@ class AccountController {
 	@GetMapping
 	Account account(@PathVariable long id) {
 		faults.maybeFail();
+		faults.slowRead();
 		return accounts.findById(id).orElseThrow(() -> new AccountNotFoundException(id));
 	}
 

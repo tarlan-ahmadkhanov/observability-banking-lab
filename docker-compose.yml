@@ -47,6 +47,10 @@ services:
       JAVA_TOOL_OPTIONS: "-javaagent:/app/opentelemetry-javaagent.jar -Xms512m -Xmx512m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
       # Доля запросов с искусственной ошибкой (0.025 = 2,5%); 0 — выключено
       APP_FAULTS_RATE: ${FAULT_RATE:-0}
+      # Задержки в миллисекундах; имена без разделителей внутри слов — так их сопоставляет Spring
+      APP_FAULTS_DBREADDELAYMS: ${FAULT_DB_READ_DELAY_MS:-0}
+      APP_FAULTS_DBTRANSFERDELAYMS: ${FAULT_DB_TRANSFER_DELAY_MS:-0}
+      APP_FAULTS_APPDELAYMS: ${FAULT_APP_DELAY_MS:-0}
       # Размер пула соединений с БД, переменная экспериментов
       DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
       # Логи по одной JSON-записи на строку; баннер убран, он не JSON

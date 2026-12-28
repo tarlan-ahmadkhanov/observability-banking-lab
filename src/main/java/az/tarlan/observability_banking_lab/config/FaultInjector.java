@@ -7,12 +7,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Component;
 import org.springframework.web.server.ResponseStatusException;
 
 /**
- * Искусственные ошибки для лаборатории: чтобы на дашбордах и в логах было что разбирать.
- * По умолчанию выключены, доля задаётся свойством {@code app.faults.rate} (0.025 = 2,5%).
+ * Искусственные неисправности лаборатории: ошибки и задержки. По умолчанию все выключены,
+ * каждая включается своим свойством: {@code app.faults.rate} (0.025 = 2,5% ошибок),
+ * {@code app.faults.db-read-delay-ms} и {@code app.faults.db-transfer-delay-ms} (медленный SQL).
+ * Задержка самого приложения — в {@link AppDelayConfig}.
  */
 @Component
 public class FaultInjector {
@@ -26,7 +29,19 @@ public class FaultInjector {
 
 	private final double rate;
 
-	FaultInjector(@Value("${app.faults.rate:0}") double rate) {
+	private final JdbcClient jdbc;
+
+	private final int readDelayMs;
+
+	private final int transferDelayMs;
+
+	FaultInjector(@Value("${app.faults.rate:0}") double rate,
+			@Value("${app.faults.db-read-delay-ms:0}") int readDelayMs,
+			@Value("${app.faults.db-transfer-delay-ms:0}") int transferDelayMs,
+			JdbcClient jdbc) {
+		this.jdbc = jdbc;
+		this.readDelayMs = checkDelay("app.faults.db-read-delay-ms", readDelayMs);
+		this.transferDelayMs = checkDelay("app.faults.db-transfer-delay-ms", transferDelayMs);
 		if (rate < 0 || rate > 1) {
 			throw new IllegalArgumentException("app.faults.rate должен быть от 0 до 1: " + rate);
 		}
@@ -34,6 +49,32 @@ public class FaultInjector {
 		if (rate > 0) {
 			log.warn("Включены искусственные ошибки, доля запросов: {}", rate);
 		}
+	}
+
+	/** Медленный запрос на чтение: занимает соединение из пула на заданное время. */
+	public void slowRead() {
+		sleepInDatabase(readDelayMs);
+	}
+
+	/** Медленный запрос внутри транзакции перевода; вызывается до блокировки счетов. */
+	public void slowTransfer() {
+		sleepInDatabase(transferDelayMs);
+	}
+
+	private void sleepInDatabase(int ms) {
+		if (ms > 0) {
+			jdbc.sql("SELECT pg_sleep(:seconds)").param("seconds", ms / 1000.0).query((rs, row) -> row).single();
+		}
+	}
+
+	static int checkDelay(String property, int ms) {
+		if (ms < 0 || ms > 10_000) {
+			throw new IllegalArgumentException(property + " должен быть от 0 до 10000: " + ms);
+		}
+		if (ms > 0) {
+			log.warn("Включена искусственная задержка {}: {} мс", property, ms);
+		}
+		return ms;
 	}
 
 	/** С заданной вероятностью прерывает запрос случайной ошибкой 4xx или 5xx. */
