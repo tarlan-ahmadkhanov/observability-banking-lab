@@ -15,6 +15,9 @@ scrape_configs:
       - targets: ["postgres-exporter:9187"]
 
   - job_name: cadvisor
+    # cAdvisor сам ставит время замера, и без этого удалённый контейнер ещё 5 минут
+    # виден рядом с новым, удваивая суммы по сервису
+    track_timestamps_staleness: true
     static_configs:
       - targets: ["cadvisor:8080"]
     metric_relabel_configs:
