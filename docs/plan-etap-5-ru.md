@@ -47,7 +47,7 @@ Docker Desktop запускает контейнеры внутри виртуа
 - [x] Подтвердить решения И1–И10.
 
 ### Шаг 1. PostgreSQL (И3–И6)
-- [ ] Пользователь мониторинга, `postgres_exporter`, `pg_stat_statements`, сбор в Prometheus.
+- [x] Пользователь мониторинга, `postgres_exporter`, `pg_stat_statements`, сбор в Prometheus.
 
 **Проверка:** target `UP`; видны соединения, транзакции, блокировки и время запросов; пользователь мониторинга не может читать `accounts`.
 

@@ -3,6 +3,14 @@ name: observability-banking-lab
 services:
   postgres:
     image: postgres:18.7
+    # pg_stat_statements собирает время запросов (PG_PRELOAD= в .env выключает);
+    # log_lock_waits пишет в лог ожидания блокировок дольше deadlock_timeout (1 с)
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=${PG_PRELOAD-pg_stat_statements}
+      - -c
+      - log_lock_waits=on
     environment:
       POSTGRES_DB: ${POSTGRES_DB:?задайте в .env}
       POSTGRES_USER: ${POSTGRES_USER:?задайте в .env}
@@ -71,10 +79,49 @@ services:
     cpus: 2
     mem_limit: 1g
 
+  # Одноразовая настройка базы для мониторинга: выполняет SQL и завершается
+  postgres-monitoring-init:
+    image: postgres:18.7
+    profiles: ["infra"]
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${POSTGRES_DB:?задайте в .env}
+      PGUSER: ${POSTGRES_USER:?задайте в .env}
+      PGPASSWORD: ${POSTGRES_PASSWORD:?задайте в .env}
+      MONITORING_PASSWORD: ${MONITORING_PASSWORD:-}
+    volumes:
+      - ./observability/postgres-exporter/init.sql:/init.sql:ro
+    entrypoint:
+      - sh
+      - -c
+      - '[ -n "$$MONITORING_PASSWORD" ] || { echo "задайте MONITORING_PASSWORD в .env"; exit 1; }; exec psql -q -f /init.sql'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres-exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
+    profiles: ["infra"]
+    command:
+      - --collector.stat_statements
+      - --collector.stat_statements.include_query
+      # Собственные запросы exporter в статистику не берём
+      - --collector.stat_statements.exclude_users=monitoring
+      - --datasource.uri=postgres:5432/${POSTGRES_DB:?задайте в .env}?sslmode=disable
+      - --collector.long_running_transactions
+    environment:
+      DATA_SOURCE_USER: monitoring
+      DATA_SOURCE_PASS: ${MONITORING_PASSWORD:-}
+    depends_on:
+      postgres-monitoring-init:
+        condition: service_completed_successfully
+    cpus: 0.25
+    mem_limit: 128m
+
   prometheus:
     image: prom/prometheus:v3.17.0
     # Запускается только с --profile metrics: без него лаборатория работает как раньше
-    profiles: ["metrics"]
+    profiles: ["metrics", "infra"]
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
@@ -156,7 +203,7 @@ services:
 
   grafana:
     image: grafana/grafana:13.4.1
-    profiles: ["metrics", "logs", "traces"]
+    profiles: ["metrics", "logs", "traces", "infra"]
     environment:
       # Дашборды открываются без входа только на чтение; порт виден лишь с этого ноутбука
       GF_AUTH_ANONYMOUS_ENABLED: "true"

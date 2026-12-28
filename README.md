@@ -167,6 +167,21 @@ docker compose --profile metrics --profile logs --profile traces down
 - Tempo пишет в свой лог `error calling scheduler ... no jobs found`, когда ему нечего уплотнять.
 - Чтобы печатать spans в лог приложения: `OTEL_TRACES_EXPORTER=console`.
 
+## Метрики PostgreSQL
+
+Сервис `postgres_exporter` запускается с profile `infra`. Перед первым запуском задайте в `.env` пароль `MONITORING_PASSWORD`.
+
+```bash
+TRACING=true docker compose --profile metrics --profile logs --profile traces --profile infra up -d --wait
+curl -s -G http://localhost:9090/api/v1/query --data-urlencode 'query=pg_up'   # 1 — exporter видит базу
+```
+
+- Пользователя `monitoring` и расширение `pg_stat_statements` при каждом запуске настраивает одноразовый сервис [init.sql](observability/postgres-exporter/init.sql). У пользователя есть только роль `pg_monitor`: таблицы приложения он не читает.
+- Время запросов: `pg_stat_statements_seconds_total` и `pg_stat_statements_calls_total`; текст запроса — в `pg_stat_statements_query_id` по метке `queryid`.
+- `PG_PRELOAD=` (пустое значение) в `.env` выключает `pg_stat_statements` после пересоздания базы.
+- Ожидания блокировок дольше 1 секунды PostgreSQL пишет в лог, он виден в Loki: `{service="postgres"} |= "still waiting"`.
+- Предупреждение exporter про отсутствующий `postgres_exporter.yml` можно не учитывать.
+
 ## Искусственные ошибки
 
 Чтобы на дашбордах были ошибки, задайте в `.env` долю запросов и пересоздайте приложение:
