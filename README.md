@@ -160,7 +160,7 @@ docker compose --profile metrics --profile logs --profile traces down
 
 Постоянно включить — `TRACING=true` в `.env`; без этого следующий `up` выключит трассировку. Включайте её вместе с profile `traces`, иначе приложению некуда отправлять трассы.
 
-Смотреть: [Grafana](http://localhost:3000), Explore → Tempo (вход как `admin`). Из записи лога в трассу и обратно можно перейти по ссылке; что где смотреть — в [signals-ru.md](docs/signals-ru.md).
+Смотреть: [Grafana](http://localhost:3000), Explore → Tempo (вход как `admin`). Из записи лога в трассу и обратно можно перейти по ссылке; что где смотреть — в [signals-ru.md](docs/signals-ru.md), запросы TraceQL — в [traceql-ru.md](docs/traceql-ru.md).
 
 - Collector отбрасывает трассы `/actuator/**` целиком и ждёт 5 секунд перед решением, поэтому трасса появляется в Tempo с задержкой.
 - Трассы хранятся 7 дней в томе `tempo-data`.

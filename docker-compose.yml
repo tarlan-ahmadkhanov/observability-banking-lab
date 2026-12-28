@@ -55,6 +55,8 @@ services:
       OTEL_LOGS_EXPORTER: none
       # Отдельный span на получение соединения из пула
       OTEL_INSTRUMENTATION_JDBC_DATASOURCE_ENABLED: "true"
+      # Span на COMMIT и ROLLBACK: без него фиксация транзакции в трассе не видна
+      OTEL_INSTRUMENTATION_JDBC_EXPERIMENTAL_TRANSACTION_ENABLED: "true"
     ports:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
     depends_on:
