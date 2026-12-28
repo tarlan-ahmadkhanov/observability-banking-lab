@@ -1,0 +1,45 @@
+# Принимает трассы приложения, отбрасывает служебные и передаёт в Tempo
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: "0.0.0.0:4318"
+
+processors:
+  # Не даёт Collector выйти за лимит контейнера
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 200
+  # Решение принимается по трассе целиком: у healthcheck кроме HTTP-span есть SQL,
+  # и отброс одного корневого span оставил бы обрывки
+  tail_sampling:
+    # Столько ждём остальные spans трассы; на столько же она появляется в Tempo позже
+    decision_wait: 5s
+    policies:
+      - name: drop-actuator
+        type: drop
+        drop:
+          drop_sub_policy:
+            - name: actuator-path
+              type: string_attribute
+              string_attribute:
+                key: url.path
+                values: ["^/actuator(/.*)?$"]
+                enabled_regex_matching: true
+      - name: keep-everything-else
+        type: always_sample
+  batch:
+
+exporters:
+  otlp_grpc:
+    endpoint: tempo:4317
+    tls:
+      # Внутри сети Compose без TLS
+      insecure: true
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, tail_sampling, batch]
+      exporters: [otlp_grpc]

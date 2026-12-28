@@ -151,15 +151,21 @@ Healthcheck у Loki нет (в образе нет shell и `curl`), поэто�
 
 ## Трассировка
 
-В образе есть OpenTelemetry Java Agent; по умолчанию он выключен.
+В образе есть OpenTelemetry Java Agent; по умолчанию он выключен. Collector и Tempo запускаются с profile `traces`:
 
 ```bash
-TRACING=true docker compose up -d --build --wait app
-docker compose logs app | grep LoggingSpanExporter
-docker compose up -d --wait app    # снова без трассировки
+TRACING=true docker compose --profile metrics --profile logs --profile traces up -d --build --wait
+docker compose --profile metrics --profile logs --profile traces down
 ```
 
-Постоянно включить — `TRACING=true` в `.env`. Пока spans пишутся в лог приложения; Collector и Tempo — следующий шаг [этапа 4](docs/plan-etap-4-ru.md). При включённой трассировке в JSON-логах появляются `trace_id` и `span_id`.
+Постоянно включить — `TRACING=true` в `.env`; без этого следующий `up` выключит трассировку. Включайте её вместе с profile `traces`, иначе приложению некуда отправлять трассы.
+
+Смотреть: [Grafana](http://localhost:3000), Explore → Tempo (вход как `admin`). `trace_id` берётся из записи лога приложения.
+
+- Collector отбрасывает трассы `/actuator/**` целиком и ждёт 5 секунд перед решением, поэтому трасса появляется в Tempo с задержкой.
+- Трассы хранятся 7 дней в томе `tempo-data`.
+- Tempo пишет в свой лог `error calling scheduler ... no jobs found`, когда ему нечего уплотнять.
+- Чтобы печатать spans в лог приложения: `OTEL_TRACES_EXPORTER=console`.
 
 ## Искусственные ошибки
 

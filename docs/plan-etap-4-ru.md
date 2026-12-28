@@ -29,7 +29,7 @@ app + OpenTelemetry Java Agent ──OTLP──► Collector ──OTLP──►
 | Т5 | Получение соединения | Включить инструментирование DataSource | Ожидание пула будет отдельным span |
 | Т6 | Что не попадает в трассы | Значения параметров SQL, тела запросов, `Idempotency-Key` | Те же правила, что для логов; проверяем на живой трассе |
 | Т7 | Сэмплирование | Сохраняем все трассы | Нагрузка мала; долю меняем отдельным экспериментом |
-| Т8 | Collector | OpenTelemetry Collector 0.167.0 | Назван в требованиях; приложение не зависит от хранилища. Alloy мог бы его заменить, но это меньше учит |
+| Т8 | Collector | OpenTelemetry Collector 0.167.0, сборка contrib | Назван в требованиях; приложение не зависит от хранилища. Alloy мог бы его заменить, но это меньше учит |
 | Т9 | Хранилище | Tempo, один экземпляр, локальный том, 7 дней | Как для Loki. Кандидат — 3.1.2; у ветки 3 изменилась архитектура, конфигурацию проверяем на шаге 2 |
 | Т10 | Запуск | Collector и Tempo в Compose profile `traces`; Grafana входит и в него | Как на прошлых этапах |
 
@@ -49,7 +49,7 @@ app + OpenTelemetry Java Agent ──OTLP──► Collector ──OTLP──►
 **Проверка:** при `TRACING=true` у запроса на перевод есть spans HTTP, получения соединения и SQL; при `false` агент ничего не делает.
 
 ### Шаг 2. Collector и Tempo (Т8–Т10)
-- [ ] Конфигурации в `observability/otel-collector/` и `observability/tempo/`, data source в `observability/grafana/`.
+- [x] Конфигурации в `observability/otel-collector/` и `observability/tempo/`, data source в `observability/grafana/`.
 
 **Проверка:** трасса запроса открывается в Grafana Explore.
 

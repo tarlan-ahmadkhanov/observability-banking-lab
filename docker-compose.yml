@@ -47,8 +47,9 @@ services:
       # Трассировка: без TRACING=true агент подключён, но ничего не делает
       OTEL_JAVAAGENT_ENABLED: ${TRACING:-false}
       OTEL_SERVICE_NAME: observability-banking-lab
-      # Пока трассы пишутся в лог приложения; Collector появится на следующем шаге
-      OTEL_TRACES_EXPORTER: console
+      # Трассы уходят в Collector (profile traces); console — печатать их в лог приложения
+      OTEL_TRACES_EXPORTER: ${OTEL_TRACES_EXPORTER:-otlp}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
       # Метрики собирает Prometheus, логи — Alloy
       OTEL_METRICS_EXPORTER: none
       OTEL_LOGS_EXPORTER: none
@@ -126,9 +127,34 @@ services:
     cpus: 0.5
     mem_limit: 256m
 
+  otel-collector:
+    # Сборка contrib: в ней есть tail_sampling
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    profiles: ["traces"]
+    command: ["--config=/etc/otelcol/config.yml"]
+    volumes:
+      - ./observability/otel-collector/config.yml:/etc/otelcol/config.yml:ro
+    depends_on:
+      tempo:
+        condition: service_started
+    cpus: 0.5
+    mem_limit: 256m
+
+  tempo:
+    image: grafana/tempo:3.1.2
+    profiles: ["traces"]
+    command: ["-config.file=/etc/tempo/tempo.yml"]
+    volumes:
+      - ./observability/tempo/tempo.yml:/etc/tempo/tempo.yml:ro
+      - tempo-data:/var/tempo
+    ports:
+      - "127.0.0.1:${TEMPO_PORT:-3200}:3200"
+    cpus: 1
+    mem_limit: 1g
+
   grafana:
     image: grafana/grafana:13.4.1
-    profiles: ["metrics", "logs"]
+    profiles: ["metrics", "logs", "traces"]
     environment:
       # Дашборды открываются без входа только на чтение; порт виден лишь с этого ноутбука
       GF_AUTH_ANONYMOUS_ENABLED: "true"
@@ -153,6 +179,9 @@ services:
       loki:
         condition: service_started
         required: false
+      tempo:
+        condition: service_started
+        required: false
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:3000/api/health"]
       interval: 5s
@@ -167,3 +196,4 @@ volumes:
   prometheus-data:
   loki-data:
   alloy-data:
+  tempo-data:
