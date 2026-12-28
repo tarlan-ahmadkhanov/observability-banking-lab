@@ -118,6 +118,48 @@ services:
     cpus: 0.25
     mem_limit: 128m
 
+  cadvisor:
+    image: ghcr.io/google/cadvisor:0.62.0
+    profiles: ["infra"]
+    # Без общих PID сетевые счётчики контейнеров недоступны
+    pid: host
+    command:
+      - --docker_only=true
+      - --housekeeping_interval=5s
+      # Из всех меток контейнера берём только две метки Compose
+      - --store_container_labels=false
+      - --whitelisted_container_labels=com.docker.compose.project,com.docker.compose.service
+    # Без privileged. Корень VM не монтируем: через него видны общие папки macOS.
+    # Сокет Docker даёт доступ ко всему API Docker, монтирование :ro это не ограничивает
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      # Docker хранит образы в containerd, без этого сокета cAdvisor не видит имена контейнеров
+      - /run/containerd/containerd.sock:/run/containerd/containerd.sock:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+    cpus: 0.5
+    mem_limit: 256m
+
+  # Метрики виртуальной машины Docker (не самого ноутбука)
+  node-exporter:
+    image: quay.io/prometheus/node-exporter:v1.13.1
+    profiles: ["infra"]
+    # Сеть и процессы VM; слушает только адрес моста docker0 внутри VM
+    network_mode: host
+    pid: host
+    command:
+      - --web.listen-address=172.17.0.1:9100
+      # Без служебных интерфейсов, петлевых устройств и общих папок macOS
+      - --collector.netdev.device-exclude=^(veth|br-).*
+      - --collector.diskstats.device-include=^vd[a-z]+$$
+      - --collector.filesystem.mount-points-include=^/var/lib$$
+    # Корень VM не монтируем: через него были бы видны файлы macOS. Пустой том лежит
+    # на диске VM и нужен только чтобы измерить на нём свободное место
+    volumes:
+      - node-exporter-disk:/var/lib:ro
+    cpus: 0.25
+    mem_limit: 128m
+
   prometheus:
     image: prom/prometheus:v3.17.0
     # Запускается только с --profile metrics: без него лаборатория работает как раньше
@@ -241,6 +283,7 @@ services:
     mem_limit: 512m
 
 volumes:
+  node-exporter-disk:
   postgres-data:
   prometheus-data:
   loki-data:

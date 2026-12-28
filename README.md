@@ -182,6 +182,15 @@ curl -s -G http://localhost:9090/api/v1/query --data-urlencode 'query=pg_up'   #
 - Ожидания блокировок дольше 1 секунды PostgreSQL пишет в лог, он виден в Loki: `{service="postgres"} |= "still waiting"`.
 - Предупреждение exporter про отсутствующий `postgres_exporter.yml` можно не учитывать.
 
+## Метрики контейнеров и VM
+
+cAdvisor (контейнеры) и Node Exporter (виртуальная машина Docker) тоже входят в profile `infra`. Это метрики VM Docker, а не самого ноутбука.
+
+- Prometheus сохраняет только контейнеры этой лаборатории. Имя сервиса — в метке `container_label_com_docker_compose_service`.
+- cAdvisor получает сокеты Docker и containerd, то есть фактически доступ ко всем контейнерам ноутбука.
+- Корень VM в exporters не монтируется: через него видны общие папки macOS, а обход этих папок изнутри VM может зависнуть так, что поможет только перезапуск Docker Desktop.
+- Node Exporter слушает `172.17.0.1:9100` (мост `docker0` внутри VM).
+
 ## Искусственные ошибки
 
 Чтобы на дашбордах были ошибки, задайте в `.env` долю запросов и пересоздайте приложение:
