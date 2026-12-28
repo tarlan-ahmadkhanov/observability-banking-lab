@@ -15,7 +15,7 @@ import org.springframework.web.server.ResponseStatusException;
  * Искусственные неисправности лаборатории: ошибки и задержки. По умолчанию все выключены,
  * каждая включается своим свойством: {@code app.faults.rate} (0.025 = 2,5% ошибок),
  * {@code app.faults.db-read-delay-ms} и {@code app.faults.db-transfer-delay-ms} (медленный SQL).
- * Задержка самого приложения — в {@link AppDelayConfig}.
+ * Неисправности самого приложения — в {@link AppFaultsConfig}.
  */
 @Component
 public class FaultInjector {

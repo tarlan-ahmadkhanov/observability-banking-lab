@@ -17,7 +17,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest(properties = { "app.faults.db-read-delay-ms=150", "app.faults.db-transfer-delay-ms=250",
-		"app.faults.app-delay-ms=100" })
+		"app.faults.app-delay-ms=100", "app.faults.app-cpu-ms=30", "app.faults.app-memory-mb=16" })
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 class FaultDelayTests {
@@ -35,7 +35,7 @@ class FaultDelayTests {
 		long start = System.nanoTime();
 		mockMvc.perform(get("/api/v1/accounts/" + id)).andExpect(status().isOk());
 
-		assertThat(millisSince(start)).isGreaterThanOrEqualTo(250);
+		assertThat(millisSince(start)).isGreaterThanOrEqualTo(280);
 	}
 
 	@Test
@@ -52,7 +52,7 @@ class FaultDelayTests {
 						.formatted(source, destination)))
 				.andExpect(status().isCreated());
 
-		assertThat(millisSince(start)).isGreaterThanOrEqualTo(350);
+		assertThat(millisSince(start)).isGreaterThanOrEqualTo(380);
 		assertThat(balance(source)).isEqualTo("9.00");
 		assertThat(balance(destination)).isEqualTo("1.00");
 	}

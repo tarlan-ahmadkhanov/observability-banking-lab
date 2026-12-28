@@ -51,6 +51,8 @@ services:
       APP_FAULTS_DBREADDELAYMS: ${FAULT_DB_READ_DELAY_MS:-0}
       APP_FAULTS_DBTRANSFERDELAYMS: ${FAULT_DB_TRANSFER_DELAY_MS:-0}
       APP_FAULTS_APPDELAYMS: ${FAULT_APP_DELAY_MS:-0}
+      APP_FAULTS_APPCPUMS: ${FAULT_APP_CPU_MS:-0}
+      APP_FAULTS_APPMEMORYMB: ${FAULT_APP_MEMORY_MB:-0}
       # Размер пула соединений с БД, переменная экспериментов
       DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
       # Логи по одной JSON-записи на строку; баннер убран, он не JSON
