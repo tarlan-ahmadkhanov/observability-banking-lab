@@ -5,3 +5,11 @@ datasources:
     type: tempo
     access: proxy
     url: http://tempo:3200
+    jsonData:
+      # Ссылка из трассы на записи логов того же запроса
+      tracesToLogsV2:
+        datasourceUid: loki
+        spanStartTimeShift: '-1m'
+        spanEndTimeShift: '1m'
+        customQuery: true
+        query: '{service="app"} |= "$${__trace.traceId}"'

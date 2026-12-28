@@ -6,3 +6,11 @@ datasources:
     type: loki
     access: proxy
     url: http://loki:3100
+    jsonData:
+      # Ссылка на трассу из записи лога, в которой есть trace_id
+      derivedFields:
+        - name: trace
+          matcherRegex: '"trace_id":"([0-9a-f]+)"'
+          datasourceUid: tempo
+          url: '$${__value.raw}'
+          urlDisplayLabel: Открыть трассу
