@@ -1,0 +1,1076 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="shortcut icon" type="image/x-icon" href="style/favicon.ico">
+<link href="style/style.css" rel="stylesheet" type="text/css">
+<link href="style/bootstrap.min.css" rel="stylesheet" type="text/css">
+<script src="js/jquery-3.7.1.slim.min.js"></script>
+<script src="js/bootstrap.min.js"></script>
+<script src="js/gatling.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/ellipsis.js"></script>
+<script src="js/highstock.js"></script>
+<script src="js/highcharts-more.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/stats.js"></script>
+<title>Gatling Stats - Global Information</title>
+</head>
+<body>
+<script>
+  const storedTheme = localStorage.getItem('theme') || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  if (storedTheme) document.documentElement.setAttribute('data-theme', storedTheme)
+
+  function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute("data-theme");
+    const targetTheme = currentTheme === "light" ? "dark" : "light";
+
+    document.documentElement.setAttribute('data-theme', targetTheme)
+    localStorage.setItem('theme', targetTheme);
+  };
+</script>
+<div class="app-container">
+<div class="frise"></div>
+<div class="head">
+  <div class="gatling-open-source">
+    <a class="gatling-logo gatling-logo-light" href="https://gatling.io" target="blank_" title="Gatling Home Page"><img alt="Gatling" src="style/logo-light.svg"></a>
+    <a class="gatling-logo gatling-logo-dark" href="https://gatling.io" target="blank_" title="Gatling Home Page"><img alt="Gatling" src="style/logo-dark.svg"></a>
+    <a class="gatling-documentation" href="https://gatling.io/docs/" target="_blank">Documentation</a>
+  </div>
+  <div class="nav spacer"></div>
+  <a class="enterprise" href="https://gatling.io/enterprise/next-step/" target="_blank">
+    <span class="button-text-state">Try Enterprise Edition</span>
+    <span class="button-text-hover">Try Enterprise Edition</span>
+  </a>
+  <button id="theme-toggle" class="theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle user interface mode">
+    <span class="toggle-dark"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></span>
+    <span class="toggle-light"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span>
+  </button>
+</div>
+<div class="container details">
+  <div class="nav">
+    <ul><li><a class="item" href="#RangesContainerId"><span class="nav-label">Ranges</span></a></li>
+<li><a class="item" href="#StatsContainerId"><span class="nav-label">Stats</span></a></li>
+<li><a class="item" href="#UserStartRateContainerId"><span class="nav-label">Users start rate</span></a></li>
+<li><a class="item" href="#MaxConcurrentUsersContainerId"><span class="nav-label">Concurrent users</span></a></li>
+<li><a class="item" href="#ResponseTimeDistributionContainerId"><span class="nav-label">Response time distribution</span></a></li>
+<li><a class="item" href="#ResponseTimeContainerId"><span class="nav-label">Response time percentiles</span></a></li>
+<li><a class="item" href="#RequestsContainerId"><span class="nav-label">Requests / sec</span></a></li>
+<li><a class="item" href="#ResponsesContainerId"><span class="nav-label">Responses / sec</span></a></li></ul>
+  </div>
+  <div class="cadre">
+    <div class="content">
+      <div class="content-header">
+        <div class="onglet">
+          MixedSimulation
+        </div>
+        <div class="sous-menu" id="sousMenu">
+          <div class="sous-menu-spacer">
+            <div class="item ouvert"><a href="index.html">Global</a></div>
+<div class="item"><a id="details_link" href="req_get-history--49087062.html">Details</a></div>
+          </div>
+        </div>
+      </div>
+      <div class="content-in">
+        <div class="container-article">
+          <div class="article">
+            
+            
+<div class="schema-container">
+
+            <div id="RangesContainerId" class="schema ranges">
+            </div>
+
+            <div class="schema polar">
+              <div id="container_number_of_requests"></div>
+            </div>
+<div class="simulation-card">
+  <div class="simulation-version-information">
+  <span class="simulation-information-title">Gatling Version</span>
+    <span class="simulation-information-item">
+      <span class="simulation-information-label">Version: </span>
+      <span>3.17.0</span>
+    </span>
+    <span class="simulation-information-item">
+      <span class="simulation-information-label">Released: </span>
+      <span>2026-12-15</span>
+    </span>
+  </div>
+  <div id="simulation-information" class="simulation-version-information">
+    <span class="simulation-information-title">Run Information</span>
+    <div class="simulation-information-container">
+      <span class="simulation-information-item">
+        <span class="simulation-information-label">Date: </span>
+        <span>2026-12-28 04:56:51 GMT</span>
+      </span>
+      <span class="simulation-information-item">
+        <span class="simulation-information-label">Duration: </span>
+        <span>5m 29s </span>
+      </span>
+      <span class="simulation-information-item">
+        <span class="simulation-information-label">Description: </span>
+        <span>&mdash;</span>
+      </span>
+
+    </div>
+  </div>
+</div>
+</div>
+<div class="statistics extensible-geant collapsed">
+    <div class="title">
+        SLOs
+    </div>
+    <table id="container_assertions" class="statistics-in extensible-geant">
+        <thead>
+            <tr>
+                <th id="assert-col-1" class="header sortable"><span>SLO</span></th>
+                <th id="assert-col-1" class="header sortable"><span>Result</span></th>
+                <th id="assert-col-2" class="header sortable"><span>Status</span></th>
+            </tr>
+        </thead>
+		<tbody>
+		    
+<tr>
+  <td class="error-col-1 ok total">
+    all requests: error ratio &lt;= 0 %
+    <span class="value" style="display:none">0</span>
+  </td>
+  <td class="error-col-1 ok total">actual 0 %</td>
+  <td class="error-col-2 value ok total">OK</td>
+</tr>
+		</tbody>
+    </table>
+</div>
+
+                      <div id="statistics_table_container">
+                        <div id="StatsContainerId" class="statistics extensible-geant collapsed">
+                            <div class="title">
+                              <div id="statistics_title" class="title_base"><span class="title_base_stats">Stats</span><span class="expand-table">Fixed height</span><span id="toggle-stats" class="toggle-table"></span><span class="collapse-table">Full size</span></div>
+                              <div class="right">
+                                  <button class="statistics-button expand-all-button">Expand all groups</button>
+                                  <button class="statistics-button collapse-all-button">Collapse all groups</button>
+                                  <button id="statistics_full_screen" class="statistics-button" onclick="openStatisticsTableModal()"><img alt="Fullscreen" src="style/fullscreen.svg"></button>
+                              </div>
+                            </div>
+                            <div class="scrollable">
+                              <table id="container_statistics_head" class="statistics-in extensible-geant">
+                                  <thead>
+                                      <tr>
+                                          <th rowspan="2" id="col-1" class="header sortable sorted-up"><span>Requests</span></th>
+                                          <th colspan="5" class="header"><span class="executions">Executions</span></th>
+                                          <th colspan="8" class="header"><span class="response-time">Response Time (ms)</span></th>
+                                      </tr>
+                                      <tr>
+                                          <th id="col-2" class="header sortable"><span>Total</span></th>
+                                          <th id="col-3" class="header sortable"><span>OK</span></th>
+                                          <th id="col-4" class="header sortable"><span>KO</span></th>
+                                          <th id="col-5" class="header sortable"><span>% KO</span></th>
+                                          <th id="col-6" class="header sortable"><span><abbr title="Count of events per second">Cnt/s</abbr></span></th>
+                                          <th id="col-7" class="header sortable"><span>Min</span></th>
+<th id="col-8" class="header sortable"><span>50th pct</span></th>
+<th id="col-9" class="header sortable"><span>75th pct</span></th>
+<th id="col-10" class="header sortable"><span>95th pct</span></th>
+<th id="col-11" class="header sortable"><span>99th pct</span></th>
+<th id="col-12" class="header sortable"><span>Max</span></th>
+<th id="col-13" class="header sortable"><span>Mean</span></th>
+<th id="col-14" class="header sortable"><span><abbr title="Standard Deviation">Std Dev</abbr></span></th>
+                                      </tr>
+                                  </thead>
+                                  <tbody><tr id="ROOT" >
+  <td class="total col-1">
+    <div class="expandable-container">
+      <span id="ROOT" style="margin-left: 0px;" class="expand-button ">&nbsp;</span>
+        <a href="index.html" class="withTooltip">
+          <span class="table-cell-tooltip" id="parent-stats-table-ROOT" data-toggle="popover" data-placement="right" data-container="body" data-content="">
+            <span onmouseover="isEllipsed('stats-table-ROOT')" id="stats-table-ROOT" class="ellipsed-name">All Requests</span>
+          </span>
+        </a>
+      <span class="value" style="display:none;">0</span>
+    </div>
+  </td>
+  <td class="value total col-2">15765</td>
+  <td class="value ok col-3">15765</td>
+  <td class="value ko col-4">0</td>
+  <td class="value ko col-5">0</td>
+  <td class="value total col-6">47.77</td>
+  <td class="value total col-7">0</td>
+  <td class="value total col-8">3</td>
+  <td class="value total col-9">5</td>
+  <td class="value total col-10">9</td>
+  <td class="value total col-11">13</td>
+  <td class="value total col-12">56</td>
+  <td class="value total col-13">4</td>
+  <td class="value total col-14">3</td>
+</tr></tbody>
+                              </table>
+                              <table id="container_statistics_body" class="statistics-in extensible-geant">
+                                  <tbody><tr id="req_get-history--49087062" data-parent="ROOT">
+  <td class="total col-1">
+    <div class="expandable-container">
+      <span id="req_get-history--49087062" style="margin-left: 0px;" class="expand-button hidden">&nbsp;</span>
+        <a href="req_get-history--49087062.html" class="withTooltip">
+          <span class="table-cell-tooltip" id="parent-stats-table-req_get-history--49087062" data-toggle="popover" data-placement="right" data-container="body" data-content="">
+            <span onmouseover="isEllipsed('stats-table-req_get-history--49087062')" id="stats-table-req_get-history--49087062" class="ellipsed-name">GET history</span>
+          </span>
+        </a>
+      <span class="value" style="display:none;">0</span>
+    </div>
+  </td>
+  <td class="value total col-2">3807</td>
+  <td class="value ok col-3">3807</td>
+  <td class="value ko col-4">0</td>
+  <td class="value ko col-5">0</td>
+  <td class="value total col-6">11.54</td>
+  <td class="value total col-7">1</td>
+  <td class="value total col-8">4</td>
+  <td class="value total col-9">5</td>
+  <td class="value total col-10">6</td>
+  <td class="value total col-11">8</td>
+  <td class="value total col-12">47</td>
+  <td class="value total col-13">4</td>
+  <td class="value total col-14">2</td>
+</tr><tr id="req_post-payment-27049606" data-parent="ROOT">
+  <td class="total col-1">
+    <div class="expandable-container">
+      <span id="req_post-payment-27049606" style="margin-left: 0px;" class="expand-button hidden">&nbsp;</span>
+        <a href="req_post-payment-27049606.html" class="withTooltip">
+          <span class="table-cell-tooltip" id="parent-stats-table-req_post-payment-27049606" data-toggle="popover" data-placement="right" data-container="body" data-content="">
+            <span onmouseover="isEllipsed('stats-table-req_post-payment-27049606')" id="stats-table-req_post-payment-27049606" class="ellipsed-name">POST payment</span>
+          </span>
+        </a>
+      <span class="value" style="display:none;">0</span>
+    </div>
+  </td>
+  <td class="value total col-2">3140</td>
+  <td class="value ok col-3">3140</td>
+  <td class="value ko col-4">0</td>
+  <td class="value ko col-5">0</td>
+  <td class="value total col-6">9.52</td>
+  <td class="value total col-7">2</td>
+  <td class="value total col-8">7</td>
+  <td class="value total col-9">9</td>
+  <td class="value total col-10">12</td>
+  <td class="value total col-11">16</td>
+  <td class="value total col-12">56</td>
+  <td class="value total col-13">8</td>
+  <td class="value total col-14">3</td>
+</tr><tr id="req_get-balance--1315207182" data-parent="ROOT">
+  <td class="total col-1">
+    <div class="expandable-container">
+      <span id="req_get-balance--1315207182" style="margin-left: 0px;" class="expand-button hidden">&nbsp;</span>
+        <a href="req_get-balance--1315207182.html" class="withTooltip">
+          <span class="table-cell-tooltip" id="parent-stats-table-req_get-balance--1315207182" data-toggle="popover" data-placement="right" data-container="body" data-content="">
+            <span onmouseover="isEllipsed('stats-table-req_get-balance--1315207182')" id="stats-table-req_get-balance--1315207182" class="ellipsed-name">GET balance</span>
+          </span>
+        </a>
+      <span class="value" style="display:none;">0</span>
+    </div>
+  </td>
+  <td class="value total col-2">4371</td>
+  <td class="value ok col-3">4371</td>
+  <td class="value ko col-4">0</td>
+  <td class="value ko col-5">0</td>
+  <td class="value total col-6">13.25</td>
+  <td class="value total col-7">0</td>
+  <td class="value total col-8">3</td>
+  <td class="value total col-9">3</td>
+  <td class="value total col-10">4</td>
+  <td class="value total col-11">6</td>
+  <td class="value total col-12">35</td>
+  <td class="value total col-13">3</td>
+  <td class="value total col-14">1</td>
+</tr><tr id="req_get-payment--1762702564" data-parent="ROOT">
+  <td class="total col-1">
+    <div class="expandable-container">
+      <span id="req_get-payment--1762702564" style="margin-left: 0px;" class="expand-button hidden">&nbsp;</span>
+        <a href="req_get-payment--1762702564.html" class="withTooltip">
+          <span class="table-cell-tooltip" id="parent-stats-table-req_get-payment--1762702564" data-toggle="popover" data-placement="right" data-container="body" data-content="">
+            <span onmouseover="isEllipsed('stats-table-req_get-payment--1762702564')" id="stats-table-req_get-payment--1762702564" class="ellipsed-name">GET payment</span>
+          </span>
+        </a>
+      <span class="value" style="display:none;">0</span>
+    </div>
+  </td>
+  <td class="value total col-2">1332</td>
+  <td class="value ok col-3">1332</td>
+  <td class="value ko col-4">0</td>
+  <td class="value ko col-5">0</td>
+  <td class="value total col-6">4.04</td>
+  <td class="value total col-7">0</td>
+  <td class="value total col-8">3</td>
+  <td class="value total col-9">4</td>
+  <td class="value total col-10">5</td>
+  <td class="value total col-11">7</td>
+  <td class="value total col-12">45</td>
+  <td class="value total col-13">3</td>
+  <td class="value total col-14">2</td>
+</tr><tr id="req_get-account-2141627203" data-parent="ROOT">
+  <td class="total col-1">
+    <div class="expandable-container">
+      <span id="req_get-account-2141627203" style="margin-left: 0px;" class="expand-button hidden">&nbsp;</span>
+        <a href="req_get-account-2141627203.html" class="withTooltip">
+          <span class="table-cell-tooltip" id="parent-stats-table-req_get-account-2141627203" data-toggle="popover" data-placement="right" data-container="body" data-content="">
+            <span onmouseover="isEllipsed('stats-table-req_get-account-2141627203')" id="stats-table-req_get-account-2141627203" class="ellipsed-name">GET account</span>
+          </span>
+        </a>
+      <span class="value" style="display:none;">0</span>
+    </div>
+  </td>
+  <td class="value total col-2">3115</td>
+  <td class="value ok col-3">3115</td>
+  <td class="value ko col-4">0</td>
+  <td class="value ko col-5">0</td>
+  <td class="value total col-6">9.44</td>
+  <td class="value total col-7">0</td>
+  <td class="value total col-8">3</td>
+  <td class="value total col-9">3</td>
+  <td class="value total col-10">4</td>
+  <td class="value total col-11">6</td>
+  <td class="value total col-12">37</td>
+  <td class="value total col-13">3</td>
+  <td class="value total col-14">1</td>
+</tr></tbody>
+                              </table>
+                            </div>
+                        </div>
+                      </div>
+<dialog id="statistics_table_modal" class="statistics-table-modal">
+  <div class="statistics-table-modal-header"><button class="button-modal" onclick="closeStatisticsTableModal()"><img alt="Close" src="style/close.svg"></button></div>
+  <div class="statistics-table-modal-container">
+    <div id="statistics_table_modal_content" class="statistics-table-modal-content"></div>
+  </div>
+</dialog>
+
+            <div class="schema geant">
+              <div id="UserStartRateContainerId" class="geant"></div>
+            </div>
+
+            <div class="schema geant">
+              <div id="MaxConcurrentUsersContainerId" class="geant"></div>
+            </div>
+
+            <div class="schema geant">
+              <div id="ResponseTimeDistributionContainerId" class="geant"></div>
+            </div>
+
+            <div class="schema geant">
+              <div id="ResponseTimeContainerId" class="geant"></div>
+            </div>
+
+            <div class="schema geant">
+                <div id="RequestsContainerId" class="geant"></div>
+            </div>
+
+            <div class="schema geant">
+                <div id="ResponsesContainerId" class="geant"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+    $(document).ready(function() {
+        $('.simulation-tooltip').popover({trigger:'hover', placement:'left'});
+        
+        setActiveMenu();
+        
+new Highcharts.Chart({
+  chart: {
+    renderTo: 'RangesContainerId',
+    marginRight: 100
+  },
+  legend: { enabled: false },
+  title: {
+    text: '\x3cspan class=\"chart_title\"\x3eResponse Time Ranges\x3c/span\x3e',
+    useHTML: true
+  },
+  xAxis: {
+    categories: [
+      "t < 800 ms",
+      "t >= 800 ms <br> t < 1200 ms",
+      "t >= 1200 ms",
+      "failed"
+    ]
+  },
+  yAxis: {
+    title: { text: 'Number of Requests' },
+    reversedStacks: false
+  },
+  tooltip: {
+    formatter: function() {
+      var s;
+      if (this.point.name) { // the pie chart
+        s = ''+ this.point.name +': '+ this.y + '% requests';
+      } else {
+        s = ''+ this.y + ' requests';
+      }
+      return s;
+    }
+  },
+  plotOptions: {
+    series: {
+      stacking: 'normal',
+      shadow: true
+    }
+  },
+  series: [
+    {
+      type: 'column',
+      data: [{
+      	color: '#68b65c',
+      	y: 15765
+      },
+      {
+      	color: '#FFDD00',
+      	y: 0
+      },
+      {
+      	color: '#FFA900',
+      	y: 0
+      },
+      {
+      	color: '#f15b4f',
+      	y: 0
+      }]
+    },
+    {
+      type: 'pie',
+      name: 'Percentages',
+      data: [
+        {
+          name: "t < 800 ms",
+          y: 100.0,
+          color: '#68b65c'
+        },
+        {
+          name: "800 ms <= t < 1200 ms",
+          y: 0.0,
+          color: '#FFDD00'
+        },
+        {
+          name: "t >= 1200 ms",
+          y: 0.0,
+          color: '#FFA900'
+        },
+        {
+          name: "failed",
+          y: 0.0,
+          color: '#f15b4f'
+        }
+      ],
+      center: [345, 0],
+      size: 90,
+      showInLegend: false,
+      dataLabels: { enabled: false }
+    }
+  ]
+});
+
+new Highcharts.Chart({
+  chart: {
+    renderTo:'container_number_of_requests',
+    polar:true,
+    type:'column',
+    height:330
+  },
+  title:{
+    text:'<span class="chart_title">Number of requests</span>',
+    useHTML: true,
+    widthAdjust:-20
+  },
+  xAxis:{
+    tickmarkPlacement:'on',
+    tickInterval: 1.0,
+    categories: ['GET history', 'POST payment', 'GET balance', 'GET payment', 'GET account'],
+    labels:{ enabled:false }
+  },
+  yAxis:{
+    min:0,
+    reversedStacks: false
+  },
+  plotOptions:{
+    series:{
+      stacking:'normal',
+      groupPadding:0,
+      pointPlacement:'on',
+      shadow: true
+    }
+  },
+  series:[
+      {
+      name:'OK',
+      data:[3807, 3140, 4371, 1332, 3115],
+      color:"#68b65c"
+    },
+    {
+      name:'KO',
+      data:[0, 0, 0, 0, 0],
+      color:"#f15b4f"
+    }
+  ]
+});
+
+	    $('#container_exceptions').sortable('#container_exceptions');
+    
+$('#container_statistics_head').sortable('#container_statistics_body');
+$('.statistics').expandable();
+
+$('#statistics_title span').attr('style', 'display: none;');
+
+$('.table-cell-tooltip').popover({trigger:'hover'});
+
+	    $('#container_errors').sortable('#container_errors');
+    
+new Highcharts.StockChart({
+  chart: {
+    renderTo: 'UserStartRateContainerId',
+    zoomType: 'x'
+  },
+  legend: {
+    enabled: true,
+    floating: true,
+    align: 'right',
+    verticalAlign: 'top',
+    layout: 'vertical'
+  },
+  title: {
+    text: '\x3cspan class=\"chart_title\"\x3eNumber of users started per second\x3c/span\x3e',
+    useHTML: true
+  },
+  rangeSelector: {
+    buttonSpacing: 0,
+    buttonTheme: {
+      fill: '#CFC9C6',
+      padding: 1,
+      stroke: '#000000',
+      'stroke-width': 0.25,
+      style: {
+        color: '#000000',
+        fontWeight: 'bold'
+      },
+      states: {
+        hover: {
+          fill: '#92918C',
+          style: { color: 'black', fontWeight: 'bold' }
+        },
+        select: {
+          fill: '#FFA900',
+          style: { color: 'white' }
+        }
+      }
+    },
+    labelStyle: { color: '#8b897d' },
+    buttons: [
+      { type: 'minute', count: 1, text: '1m' },
+      { type: 'minute', count: 10, text: '10m' },
+      { type: 'hour', count: 1, text: '1h' },
+      { type: 'all', count: 1, text: 'All' }
+    ],
+    selected: 3,
+    inputEnabled: false
+  },
+  xAxis: {
+    type: 'datetime',
+    ordinal: false,
+    minRange: 10000 // can't zoom in below 10 seconds
+  },
+  yAxis: {
+    title: { text: 'Number of users started' },
+    opposite: false,
+    min: 0
+  },
+  series: [
+    {
+color: '#5E7BE2',
+name: 'MixedSimulation',
+data: [
+  [1798433811000, 2],[1798433812000, 4],[1798433813000, 5],[1798433814000, 7],[1798433815000, 8],[1798433816000, 10],[1798433817000, 12],[1798433818000, 13],[1798433819000, 15],[1798433820000, 16],[1798433821000, 18],[1798433822000, 20],[1798433823000, 22],[1798433824000, 23],[1798433825000, 24],[1798433826000, 27],[1798433827000, 28],[1798433828000, 29],[1798433829000, 31],[1798433830000, 33],[1798433831000, 35],[1798433832000, 36],[1798433833000, 38],[1798433834000, 39],[1798433835000, 41],[1798433836000, 43],[1798433837000, 44],[1798433838000, 46],[1798433839000, 47],[1798433840000, 50],[1798433841000, 50],[1798433842000, 50],[1798433843000, 50],[1798433844000, 50],[1798433845000, 50],[1798433846000, 50],[1798433847000, 50],[1798433848000, 50],[1798433849000, 50],[1798433850000, 50],[1798433851000, 50],[1798433852000, 50],[1798433853000, 50],[1798433854000, 50],[1798433855000, 50],[1798433856000, 50],[1798433857000, 50],[1798433858000, 50],[1798433859000, 50],[1798433860000, 50],[1798433861000, 50],[1798433862000, 50],[1798433863000, 50],[1798433864000, 50],[1798433865000, 50],[1798433866000, 50],[1798433867000, 50],[1798433868000, 50],[1798433869000, 50],[1798433870000, 50],[1798433871000, 50],[1798433872000, 50],[1798433873000, 50],[1798433874000, 50],[1798433875000, 50],[1798433876000, 50],[1798433877000, 50],[1798433878000, 50],[1798433879000, 50],[1798433880000, 50],[1798433881000, 50],[1798433882000, 50],[1798433883000, 50],[1798433884000, 50],[1798433885000, 50],[1798433886000, 49],[1798433887000, 51],[1798433888000, 50],[1798433889000, 50],[1798433890000, 50],[1798433891000, 50],[1798433892000, 50],[1798433893000, 50],[1798433894000, 50],[1798433895000, 50],[1798433896000, 50],[1798433897000, 50],[1798433898000, 50],[1798433899000, 50],[1798433900000, 50],[1798433901000, 50],[1798433902000, 50],[1798433903000, 50],[1798433904000, 50],[1798433905000, 50],[1798433906000, 50],[1798433907000, 50],[1798433908000, 50],[1798433909000, 50],[1798433910000, 50],[1798433911000, 50],[1798433912000, 50],[1798433913000, 50],[1798433914000, 50],[1798433915000, 50],[1798433916000, 50],[1798433917000, 50],[1798433918000, 50],[1798433919000, 50],[1798433920000, 50],[1798433921000, 50],[1798433922000, 50],[1798433923000, 50],[1798433924000, 50],[1798433925000, 50],[1798433926000, 50],[1798433927000, 50],[1798433928000, 50],[1798433929000, 50],[1798433930000, 50],[1798433931000, 50],[1798433932000, 50],[1798433933000, 50],[1798433934000, 50],[1798433935000, 50],[1798433936000, 50],[1798433937000, 50],[1798433938000, 50],[1798433939000, 50],[1798433940000, 50],[1798433941000, 50],[1798433942000, 50],[1798433943000, 50],[1798433944000, 50],[1798433945000, 50],[1798433946000, 50],[1798433947000, 50],[1798433948000, 50],[1798433949000, 50],[1798433950000, 50],[1798433951000, 50],[1798433952000, 50],[1798433953000, 50],[1798433954000, 50],[1798433955000, 50],[1798433956000, 50],[1798433957000, 50],[1798433958000, 50],[1798433959000, 50],[1798433960000, 50],[1798433961000, 50],[1798433962000, 50],[1798433963000, 50],[1798433964000, 50],[1798433965000, 50],[1798433966000, 50],[1798433967000, 50],[1798433968000, 50],[1798433969000, 50],[1798433970000, 50],[1798433971000, 50],[1798433972000, 50],[1798433973000, 50],[1798433974000, 50],[1798433975000, 50],[1798433976000, 50],[1798433977000, 50],[1798433978000, 50],[1798433979000, 50],[1798433980000, 50],[1798433981000, 50],[1798433982000, 50],[1798433983000, 50],[1798433984000, 50],[1798433985000, 50],[1798433986000, 50],[1798433987000, 50],[1798433988000, 50],[1798433989000, 50],[1798433990000, 50],[1798433991000, 50],[1798433992000, 50],[1798433993000, 50],[1798433994000, 50],[1798433995000, 50],[1798433996000, 50],[1798433997000, 50],[1798433998000, 50],[1798433999000, 50],[1798434000000, 50],[1798434001000, 50],[1798434002000, 50],[1798434003000, 50],[1798434004000, 50],[1798434005000, 50],[1798434006000, 50],[1798434007000, 50],[1798434008000, 50],[1798434009000, 50],[1798434010000, 50],[1798434011000, 50],[1798434012000, 50],[1798434013000, 50],[1798434014000, 50],[1798434015000, 50],[1798434016000, 50],[1798434017000, 50],[1798434018000, 50],[1798434019000, 50],[1798434020000, 50],[1798434021000, 50],[1798434022000, 50],[1798434023000, 50],[1798434024000, 50],[1798434025000, 50],[1798434026000, 50],[1798434027000, 50],[1798434028000, 50],[1798434029000, 50],[1798434030000, 50],[1798434031000, 50],[1798434032000, 50],[1798434033000, 50],[1798434034000, 50],[1798434035000, 50],[1798434036000, 50],[1798434037000, 50],[1798434038000, 50],[1798434039000, 50],[1798434040000, 50],[1798434041000, 50],[1798434042000, 50],[1798434043000, 50],[1798434044000, 50],[1798434045000, 50],[1798434046000, 50],[1798434047000, 50],[1798434048000, 50],[1798434049000, 50],[1798434050000, 50],[1798434051000, 50],[1798434052000, 50],[1798434053000, 50],[1798434054000, 50],[1798434055000, 50],[1798434056000, 50],[1798434057000, 50],[1798434058000, 50],[1798434059000, 50],[1798434060000, 50],[1798434061000, 50],[1798434062000, 50],[1798434063000, 50],[1798434064000, 50],[1798434065000, 50],[1798434066000, 50],[1798434067000, 50],[1798434068000, 50],[1798434069000, 50],[1798434070000, 50],[1798434071000, 50],[1798434072000, 50],[1798434073000, 50],[1798434074000, 50],[1798434075000, 50],[1798434076000, 50],[1798434077000, 50],[1798434078000, 50],[1798434079000, 50],[1798434080000, 50],[1798434081000, 50],[1798434082000, 50],[1798434083000, 50],[1798434084000, 50],[1798434085000, 50],[1798434086000, 50],[1798434087000, 50],[1798434088000, 50],[1798434089000, 50],[1798434090000, 50],[1798434091000, 50],[1798434092000, 50],[1798434093000, 50],[1798434094000, 50],[1798434095000, 50],[1798434096000, 50],[1798434097000, 50],[1798434098000, 50],[1798434099000, 50],[1798434100000, 50],[1798434101000, 50],[1798434102000, 50],[1798434103000, 50],[1798434104000, 50],[1798434105000, 50],[1798434106000, 50],[1798434107000, 50],[1798434108000, 50],[1798434109000, 50],[1798434110000, 50],[1798434111000, 50],[1798434112000, 50],[1798434113000, 50],[1798434114000, 50],[1798434115000, 50],[1798434116000, 50],[1798434117000, 50],[1798434118000, 50],[1798434119000, 50],[1798434120000, 50],[1798434121000, 50],[1798434122000, 50],[1798434123000, 50],[1798434124000, 50],[1798434125000, 50],[1798434126000, 50],[1798434127000, 50],[1798434128000, 50],[1798434129000, 50],[1798434130000, 50],[1798434131000, 50],[1798434132000, 50],[1798434133000, 50],[1798434134000, 50],[1798434135000, 50],[1798434136000, 50],[1798434137000, 50],[1798434138000, 50],[1798434139000, 50],[1798434140000, 49]
+],
+tooltip: { valueDecimals: 0 }
+},
+    {
+color: '#FFA900',
+name: 'All users',
+data: [
+  [1798433811000, 2],[1798433812000, 4],[1798433813000, 5],[1798433814000, 7],[1798433815000, 8],[1798433816000, 10],[1798433817000, 12],[1798433818000, 13],[1798433819000, 15],[1798433820000, 16],[1798433821000, 18],[1798433822000, 20],[1798433823000, 22],[1798433824000, 23],[1798433825000, 24],[1798433826000, 27],[1798433827000, 28],[1798433828000, 29],[1798433829000, 31],[1798433830000, 33],[1798433831000, 35],[1798433832000, 36],[1798433833000, 38],[1798433834000, 39],[1798433835000, 41],[1798433836000, 43],[1798433837000, 44],[1798433838000, 46],[1798433839000, 47],[1798433840000, 50],[1798433841000, 50],[1798433842000, 50],[1798433843000, 50],[1798433844000, 50],[1798433845000, 50],[1798433846000, 50],[1798433847000, 50],[1798433848000, 50],[1798433849000, 50],[1798433850000, 50],[1798433851000, 50],[1798433852000, 50],[1798433853000, 50],[1798433854000, 50],[1798433855000, 50],[1798433856000, 50],[1798433857000, 50],[1798433858000, 50],[1798433859000, 50],[1798433860000, 50],[1798433861000, 50],[1798433862000, 50],[1798433863000, 50],[1798433864000, 50],[1798433865000, 50],[1798433866000, 50],[1798433867000, 50],[1798433868000, 50],[1798433869000, 50],[1798433870000, 50],[1798433871000, 50],[1798433872000, 50],[1798433873000, 50],[1798433874000, 50],[1798433875000, 50],[1798433876000, 50],[1798433877000, 50],[1798433878000, 50],[1798433879000, 50],[1798433880000, 50],[1798433881000, 50],[1798433882000, 50],[1798433883000, 50],[1798433884000, 50],[1798433885000, 50],[1798433886000, 49],[1798433887000, 51],[1798433888000, 50],[1798433889000, 50],[1798433890000, 50],[1798433891000, 50],[1798433892000, 50],[1798433893000, 50],[1798433894000, 50],[1798433895000, 50],[1798433896000, 50],[1798433897000, 50],[1798433898000, 50],[1798433899000, 50],[1798433900000, 50],[1798433901000, 50],[1798433902000, 50],[1798433903000, 50],[1798433904000, 50],[1798433905000, 50],[1798433906000, 50],[1798433907000, 50],[1798433908000, 50],[1798433909000, 50],[1798433910000, 50],[1798433911000, 50],[1798433912000, 50],[1798433913000, 50],[1798433914000, 50],[1798433915000, 50],[1798433916000, 50],[1798433917000, 50],[1798433918000, 50],[1798433919000, 50],[1798433920000, 50],[1798433921000, 50],[1798433922000, 50],[1798433923000, 50],[1798433924000, 50],[1798433925000, 50],[1798433926000, 50],[1798433927000, 50],[1798433928000, 50],[1798433929000, 50],[1798433930000, 50],[1798433931000, 50],[1798433932000, 50],[1798433933000, 50],[1798433934000, 50],[1798433935000, 50],[1798433936000, 50],[1798433937000, 50],[1798433938000, 50],[1798433939000, 50],[1798433940000, 50],[1798433941000, 50],[1798433942000, 50],[1798433943000, 50],[1798433944000, 50],[1798433945000, 50],[1798433946000, 50],[1798433947000, 50],[1798433948000, 50],[1798433949000, 50],[1798433950000, 50],[1798433951000, 50],[1798433952000, 50],[1798433953000, 50],[1798433954000, 50],[1798433955000, 50],[1798433956000, 50],[1798433957000, 50],[1798433958000, 50],[1798433959000, 50],[1798433960000, 50],[1798433961000, 50],[1798433962000, 50],[1798433963000, 50],[1798433964000, 50],[1798433965000, 50],[1798433966000, 50],[1798433967000, 50],[1798433968000, 50],[1798433969000, 50],[1798433970000, 50],[1798433971000, 50],[1798433972000, 50],[1798433973000, 50],[1798433974000, 50],[1798433975000, 50],[1798433976000, 50],[1798433977000, 50],[1798433978000, 50],[1798433979000, 50],[1798433980000, 50],[1798433981000, 50],[1798433982000, 50],[1798433983000, 50],[1798433984000, 50],[1798433985000, 50],[1798433986000, 50],[1798433987000, 50],[1798433988000, 50],[1798433989000, 50],[1798433990000, 50],[1798433991000, 50],[1798433992000, 50],[1798433993000, 50],[1798433994000, 50],[1798433995000, 50],[1798433996000, 50],[1798433997000, 50],[1798433998000, 50],[1798433999000, 50],[1798434000000, 50],[1798434001000, 50],[1798434002000, 50],[1798434003000, 50],[1798434004000, 50],[1798434005000, 50],[1798434006000, 50],[1798434007000, 50],[1798434008000, 50],[1798434009000, 50],[1798434010000, 50],[1798434011000, 50],[1798434012000, 50],[1798434013000, 50],[1798434014000, 50],[1798434015000, 50],[1798434016000, 50],[1798434017000, 50],[1798434018000, 50],[1798434019000, 50],[1798434020000, 50],[1798434021000, 50],[1798434022000, 50],[1798434023000, 50],[1798434024000, 50],[1798434025000, 50],[1798434026000, 50],[1798434027000, 50],[1798434028000, 50],[1798434029000, 50],[1798434030000, 50],[1798434031000, 50],[1798434032000, 50],[1798434033000, 50],[1798434034000, 50],[1798434035000, 50],[1798434036000, 50],[1798434037000, 50],[1798434038000, 50],[1798434039000, 50],[1798434040000, 50],[1798434041000, 50],[1798434042000, 50],[1798434043000, 50],[1798434044000, 50],[1798434045000, 50],[1798434046000, 50],[1798434047000, 50],[1798434048000, 50],[1798434049000, 50],[1798434050000, 50],[1798434051000, 50],[1798434052000, 50],[1798434053000, 50],[1798434054000, 50],[1798434055000, 50],[1798434056000, 50],[1798434057000, 50],[1798434058000, 50],[1798434059000, 50],[1798434060000, 50],[1798434061000, 50],[1798434062000, 50],[1798434063000, 50],[1798434064000, 50],[1798434065000, 50],[1798434066000, 50],[1798434067000, 50],[1798434068000, 50],[1798434069000, 50],[1798434070000, 50],[1798434071000, 50],[1798434072000, 50],[1798434073000, 50],[1798434074000, 50],[1798434075000, 50],[1798434076000, 50],[1798434077000, 50],[1798434078000, 50],[1798434079000, 50],[1798434080000, 50],[1798434081000, 50],[1798434082000, 50],[1798434083000, 50],[1798434084000, 50],[1798434085000, 50],[1798434086000, 50],[1798434087000, 50],[1798434088000, 50],[1798434089000, 50],[1798434090000, 50],[1798434091000, 50],[1798434092000, 50],[1798434093000, 50],[1798434094000, 50],[1798434095000, 50],[1798434096000, 50],[1798434097000, 50],[1798434098000, 50],[1798434099000, 50],[1798434100000, 50],[1798434101000, 50],[1798434102000, 50],[1798434103000, 50],[1798434104000, 50],[1798434105000, 50],[1798434106000, 50],[1798434107000, 50],[1798434108000, 50],[1798434109000, 50],[1798434110000, 50],[1798434111000, 50],[1798434112000, 50],[1798434113000, 50],[1798434114000, 50],[1798434115000, 50],[1798434116000, 50],[1798434117000, 50],[1798434118000, 50],[1798434119000, 50],[1798434120000, 50],[1798434121000, 50],[1798434122000, 50],[1798434123000, 50],[1798434124000, 50],[1798434125000, 50],[1798434126000, 50],[1798434127000, 50],[1798434128000, 50],[1798434129000, 50],[1798434130000, 50],[1798434131000, 50],[1798434132000, 50],[1798434133000, 50],[1798434134000, 50],[1798434135000, 50],[1798434136000, 50],[1798434137000, 50],[1798434138000, 50],[1798434139000, 50],[1798434140000, 49]
+],
+tooltip: { valueDecimals: 0 }
+}
+  ]
+});
+
+new Highcharts.StockChart({
+  chart: {
+    renderTo: 'MaxConcurrentUsersContainerId',
+    zoomType: 'x'
+  },
+  legend: {
+    enabled: true,
+    floating: true,
+    align: 'right',
+    verticalAlign: 'top',
+    layout: 'vertical'
+  },
+  title: {
+    text: '\x3cspan class=\"chart_title\"\x3eNumber of concurrent users\x3c/span\x3e',
+    useHTML: true
+  },
+  rangeSelector: {
+    buttonSpacing: 0,
+    buttonTheme: {
+      fill: '#CFC9C6',
+      padding: 1,
+      stroke: '#000000',
+      'stroke-width': 0.25,
+      style: {
+        color: '#000000',
+        fontWeight: 'bold'
+      },
+      states: {
+        hover: {
+          fill: '#92918C',
+          style: { color: 'black', fontWeight: 'bold' }
+        },
+        select: {
+          fill: '#FFA900',
+          style: { color: 'white' }
+        }
+      }
+    },
+    labelStyle: { color: '#8b897d' },
+    buttons: [
+      { type: 'minute', count: 1, text: '1m' },
+      { type: 'minute', count: 10, text: '10m' },
+      { type: 'hour', count: 1, text: '1h' },
+      { type: 'all', count: 1, text: 'All' }
+    ],
+    selected: 3,
+    inputEnabled: false
+  },
+  xAxis: {
+    type: 'datetime',
+    ordinal: false,
+    minRange: 10000 // can't zoom in below 10 seconds
+  },
+  yAxis: {
+    title: { text: 'Number of concurrent users' },
+    opposite: false,
+    min: 0
+  },
+  series: [
+    {
+color: '#5E7BE2',
+name: 'MixedSimulation',
+data: [
+  [1798433811000, 1],[1798433812000, 1],[1798433813000, 1],[1798433814000, 1],[1798433815000, 1],[1798433816000, 1],[1798433817000, 1],[1798433818000, 1],[1798433819000, 1],[1798433820000, 1],[1798433821000, 1],[1798433822000, 1],[1798433823000, 1],[1798433824000, 1],[1798433825000, 1],[1798433826000, 1],[1798433827000, 1],[1798433828000, 1],[1798433829000, 1],[1798433830000, 1],[1798433831000, 1],[1798433832000, 1],[1798433833000, 1],[1798433834000, 1],[1798433835000, 1],[1798433836000, 1],[1798433837000, 1],[1798433838000, 1],[1798433839000, 1],[1798433840000, 1],[1798433841000, 1],[1798433842000, 1],[1798433843000, 1],[1798433844000, 1],[1798433845000, 1],[1798433846000, 1],[1798433847000, 1],[1798433848000, 1],[1798433849000, 1],[1798433850000, 1],[1798433851000, 1],[1798433852000, 1],[1798433853000, 1],[1798433854000, 1],[1798433855000, 1],[1798433856000, 1],[1798433857000, 1],[1798433858000, 1],[1798433859000, 1],[1798433860000, 1],[1798433861000, 1],[1798433862000, 1],[1798433863000, 1],[1798433864000, 1],[1798433865000, 1],[1798433866000, 1],[1798433867000, 1],[1798433868000, 1],[1798433869000, 1],[1798433870000, 1],[1798433871000, 3],[1798433872000, 1],[1798433873000, 1],[1798433874000, 1],[1798433875000, 1],[1798433876000, 1],[1798433877000, 1],[1798433878000, 1],[1798433879000, 1],[1798433880000, 1],[1798433881000, 1],[1798433882000, 1],[1798433883000, 1],[1798433884000, 1],[1798433885000, 1],[1798433886000, 2],[1798433887000, 3],[1798433888000, 1],[1798433889000, 1],[1798433890000, 1],[1798433891000, 1],[1798433892000, 1],[1798433893000, 1],[1798433894000, 1],[1798433895000, 1],[1798433896000, 1],[1798433897000, 1],[1798433898000, 1],[1798433899000, 1],[1798433900000, 1],[1798433901000, 1],[1798433902000, 1],[1798433903000, 3],[1798433904000, 3],[1798433905000, 1],[1798433906000, 1],[1798433907000, 1],[1798433908000, 1],[1798433909000, 1],[1798433910000, 1],[1798433911000, 1],[1798433912000, 1],[1798433913000, 1],[1798433914000, 1],[1798433915000, 1],[1798433916000, 1],[1798433917000, 2],[1798433918000, 1],[1798433919000, 1],[1798433920000, 1],[1798433921000, 1],[1798433922000, 1],[1798433923000, 1],[1798433924000, 1],[1798433925000, 1],[1798433926000, 1],[1798433927000, 1],[1798433928000, 2],[1798433929000, 1],[1798433930000, 1],[1798433931000, 1],[1798433932000, 1],[1798433933000, 1],[1798433934000, 1],[1798433935000, 1],[1798433936000, 3],[1798433937000, 1],[1798433938000, 1],[1798433939000, 1],[1798433940000, 1],[1798433941000, 1],[1798433942000, 1],[1798433943000, 1],[1798433944000, 1],[1798433945000, 1],[1798433946000, 1],[1798433947000, 1],[1798433948000, 1],[1798433949000, 1],[1798433950000, 1],[1798433951000, 1],[1798433952000, 1],[1798433953000, 1],[1798433954000, 1],[1798433955000, 1],[1798433956000, 1],[1798433957000, 1],[1798433958000, 1],[1798433959000, 1],[1798433960000, 1],[1798433961000, 1],[1798433962000, 1],[1798433963000, 1],[1798433964000, 1],[1798433965000, 1],[1798433966000, 1],[1798433967000, 1],[1798433968000, 1],[1798433969000, 1],[1798433970000, 1],[1798433971000, 1],[1798433972000, 1],[1798433973000, 1],[1798433974000, 1],[1798433975000, 1],[1798433976000, 1],[1798433977000, 1],[1798433978000, 1],[1798433979000, 1],[1798433980000, 1],[1798433981000, 1],[1798433982000, 1],[1798433983000, 1],[1798433984000, 1],[1798433985000, 1],[1798433986000, 1],[1798433987000, 1],[1798433988000, 1],[1798433989000, 1],[1798433990000, 1],[1798433991000, 1],[1798433992000, 1],[1798433993000, 1],[1798433994000, 1],[1798433995000, 1],[1798433996000, 1],[1798433997000, 1],[1798433998000, 1],[1798433999000, 1],[1798434000000, 1],[1798434001000, 2],[1798434002000, 1],[1798434003000, 1],[1798434004000, 1],[1798434005000, 1],[1798434006000, 1],[1798434007000, 1],[1798434008000, 1],[1798434009000, 1],[1798434010000, 1],[1798434011000, 1],[1798434012000, 1],[1798434013000, 1],[1798434014000, 1],[1798434015000, 1],[1798434016000, 1],[1798434017000, 1],[1798434018000, 1],[1798434019000, 1],[1798434020000, 1],[1798434021000, 1],[1798434022000, 1],[1798434023000, 1],[1798434024000, 1],[1798434025000, 1],[1798434026000, 1],[1798434027000, 1],[1798434028000, 1],[1798434029000, 1],[1798434030000, 1],[1798434031000, 1],[1798434032000, 1],[1798434033000, 1],[1798434034000, 1],[1798434035000, 1],[1798434036000, 1],[1798434037000, 1],[1798434038000, 1],[1798434039000, 1],[1798434040000, 1],[1798434041000, 1],[1798434042000, 1],[1798434043000, 1],[1798434044000, 1],[1798434045000, 1],[1798434046000, 1],[1798434047000, 1],[1798434048000, 1],[1798434049000, 1],[1798434050000, 1],[1798434051000, 1],[1798434052000, 1],[1798434053000, 1],[1798434054000, 1],[1798434055000, 3],[1798434056000, 1],[1798434057000, 1],[1798434058000, 1],[1798434059000, 1],[1798434060000, 1],[1798434061000, 1],[1798434062000, 1],[1798434063000, 1],[1798434064000, 1],[1798434065000, 1],[1798434066000, 2],[1798434067000, 1],[1798434068000, 1],[1798434069000, 1],[1798434070000, 1],[1798434071000, 1],[1798434072000, 1],[1798434073000, 1],[1798434074000, 1],[1798434075000, 1],[1798434076000, 1],[1798434077000, 1],[1798434078000, 1],[1798434079000, 1],[1798434080000, 1],[1798434081000, 1],[1798434082000, 1],[1798434083000, 1],[1798434084000, 1],[1798434085000, 1],[1798434086000, 1],[1798434087000, 1],[1798434088000, 1],[1798434089000, 1],[1798434090000, 1],[1798434091000, 1],[1798434092000, 1],[1798434093000, 1],[1798434094000, 1],[1798434095000, 1],[1798434096000, 1],[1798434097000, 1],[1798434098000, 1],[1798434099000, 1],[1798434100000, 1],[1798434101000, 1],[1798434102000, 1],[1798434103000, 1],[1798434104000, 1],[1798434105000, 1],[1798434106000, 1],[1798434107000, 1],[1798434108000, 1],[1798434109000, 1],[1798434110000, 1],[1798434111000, 1],[1798434112000, 1],[1798434113000, 1],[1798434114000, 1],[1798434115000, 1],[1798434116000, 1],[1798434117000, 1],[1798434118000, 2],[1798434119000, 1],[1798434120000, 1],[1798434121000, 1],[1798434122000, 1],[1798434123000, 1],[1798434124000, 1],[1798434125000, 1],[1798434126000, 1],[1798434127000, 1],[1798434128000, 1],[1798434129000, 1],[1798434130000, 2],[1798434131000, 1],[1798434132000, 1],[1798434133000, 1],[1798434134000, 1],[1798434135000, 1],[1798434136000, 1],[1798434137000, 1],[1798434138000, 1],[1798434139000, 1],[1798434140000, 1]
+],
+tooltip: { valueDecimals: 0 }
+},
+    {
+color: '#FFA900',
+name: 'All users',
+data: [
+  [1798433811000, 1],[1798433812000, 1],[1798433813000, 1],[1798433814000, 1],[1798433815000, 1],[1798433816000, 1],[1798433817000, 1],[1798433818000, 1],[1798433819000, 1],[1798433820000, 1],[1798433821000, 1],[1798433822000, 1],[1798433823000, 1],[1798433824000, 1],[1798433825000, 1],[1798433826000, 1],[1798433827000, 1],[1798433828000, 1],[1798433829000, 1],[1798433830000, 1],[1798433831000, 1],[1798433832000, 1],[1798433833000, 1],[1798433834000, 1],[1798433835000, 1],[1798433836000, 1],[1798433837000, 1],[1798433838000, 1],[1798433839000, 1],[1798433840000, 1],[1798433841000, 1],[1798433842000, 1],[1798433843000, 1],[1798433844000, 1],[1798433845000, 1],[1798433846000, 1],[1798433847000, 1],[1798433848000, 1],[1798433849000, 1],[1798433850000, 1],[1798433851000, 1],[1798433852000, 1],[1798433853000, 1],[1798433854000, 1],[1798433855000, 1],[1798433856000, 1],[1798433857000, 1],[1798433858000, 1],[1798433859000, 1],[1798433860000, 1],[1798433861000, 1],[1798433862000, 1],[1798433863000, 1],[1798433864000, 1],[1798433865000, 1],[1798433866000, 1],[1798433867000, 1],[1798433868000, 1],[1798433869000, 1],[1798433870000, 1],[1798433871000, 3],[1798433872000, 1],[1798433873000, 1],[1798433874000, 1],[1798433875000, 1],[1798433876000, 1],[1798433877000, 1],[1798433878000, 1],[1798433879000, 1],[1798433880000, 1],[1798433881000, 1],[1798433882000, 1],[1798433883000, 1],[1798433884000, 1],[1798433885000, 1],[1798433886000, 2],[1798433887000, 3],[1798433888000, 1],[1798433889000, 1],[1798433890000, 1],[1798433891000, 1],[1798433892000, 1],[1798433893000, 1],[1798433894000, 1],[1798433895000, 1],[1798433896000, 1],[1798433897000, 1],[1798433898000, 1],[1798433899000, 1],[1798433900000, 1],[1798433901000, 1],[1798433902000, 1],[1798433903000, 3],[1798433904000, 3],[1798433905000, 1],[1798433906000, 1],[1798433907000, 1],[1798433908000, 1],[1798433909000, 1],[1798433910000, 1],[1798433911000, 1],[1798433912000, 1],[1798433913000, 1],[1798433914000, 1],[1798433915000, 1],[1798433916000, 1],[1798433917000, 2],[1798433918000, 1],[1798433919000, 1],[1798433920000, 1],[1798433921000, 1],[1798433922000, 1],[1798433923000, 1],[1798433924000, 1],[1798433925000, 1],[1798433926000, 1],[1798433927000, 1],[1798433928000, 2],[1798433929000, 1],[1798433930000, 1],[1798433931000, 1],[1798433932000, 1],[1798433933000, 1],[1798433934000, 1],[1798433935000, 1],[1798433936000, 3],[1798433937000, 1],[1798433938000, 1],[1798433939000, 1],[1798433940000, 1],[1798433941000, 1],[1798433942000, 1],[1798433943000, 1],[1798433944000, 1],[1798433945000, 1],[1798433946000, 1],[1798433947000, 1],[1798433948000, 1],[1798433949000, 1],[1798433950000, 1],[1798433951000, 1],[1798433952000, 1],[1798433953000, 1],[1798433954000, 1],[1798433955000, 1],[1798433956000, 1],[1798433957000, 1],[1798433958000, 1],[1798433959000, 1],[1798433960000, 1],[1798433961000, 1],[1798433962000, 1],[1798433963000, 1],[1798433964000, 1],[1798433965000, 1],[1798433966000, 1],[1798433967000, 1],[1798433968000, 1],[1798433969000, 1],[1798433970000, 1],[1798433971000, 1],[1798433972000, 1],[1798433973000, 1],[1798433974000, 1],[1798433975000, 1],[1798433976000, 1],[1798433977000, 1],[1798433978000, 1],[1798433979000, 1],[1798433980000, 1],[1798433981000, 1],[1798433982000, 1],[1798433983000, 1],[1798433984000, 1],[1798433985000, 1],[1798433986000, 1],[1798433987000, 1],[1798433988000, 1],[1798433989000, 1],[1798433990000, 1],[1798433991000, 1],[1798433992000, 1],[1798433993000, 1],[1798433994000, 1],[1798433995000, 1],[1798433996000, 1],[1798433997000, 1],[1798433998000, 1],[1798433999000, 1],[1798434000000, 1],[1798434001000, 2],[1798434002000, 1],[1798434003000, 1],[1798434004000, 1],[1798434005000, 1],[1798434006000, 1],[1798434007000, 1],[1798434008000, 1],[1798434009000, 1],[1798434010000, 1],[1798434011000, 1],[1798434012000, 1],[1798434013000, 1],[1798434014000, 1],[1798434015000, 1],[1798434016000, 1],[1798434017000, 1],[1798434018000, 1],[1798434019000, 1],[1798434020000, 1],[1798434021000, 1],[1798434022000, 1],[1798434023000, 1],[1798434024000, 1],[1798434025000, 1],[1798434026000, 1],[1798434027000, 1],[1798434028000, 1],[1798434029000, 1],[1798434030000, 1],[1798434031000, 1],[1798434032000, 1],[1798434033000, 1],[1798434034000, 1],[1798434035000, 1],[1798434036000, 1],[1798434037000, 1],[1798434038000, 1],[1798434039000, 1],[1798434040000, 1],[1798434041000, 1],[1798434042000, 1],[1798434043000, 1],[1798434044000, 1],[1798434045000, 1],[1798434046000, 1],[1798434047000, 1],[1798434048000, 1],[1798434049000, 1],[1798434050000, 1],[1798434051000, 1],[1798434052000, 1],[1798434053000, 1],[1798434054000, 1],[1798434055000, 3],[1798434056000, 1],[1798434057000, 1],[1798434058000, 1],[1798434059000, 1],[1798434060000, 1],[1798434061000, 1],[1798434062000, 1],[1798434063000, 1],[1798434064000, 1],[1798434065000, 1],[1798434066000, 2],[1798434067000, 1],[1798434068000, 1],[1798434069000, 1],[1798434070000, 1],[1798434071000, 1],[1798434072000, 1],[1798434073000, 1],[1798434074000, 1],[1798434075000, 1],[1798434076000, 1],[1798434077000, 1],[1798434078000, 1],[1798434079000, 1],[1798434080000, 1],[1798434081000, 1],[1798434082000, 1],[1798434083000, 1],[1798434084000, 1],[1798434085000, 1],[1798434086000, 1],[1798434087000, 1],[1798434088000, 1],[1798434089000, 1],[1798434090000, 1],[1798434091000, 1],[1798434092000, 1],[1798434093000, 1],[1798434094000, 1],[1798434095000, 1],[1798434096000, 1],[1798434097000, 1],[1798434098000, 1],[1798434099000, 1],[1798434100000, 1],[1798434101000, 1],[1798434102000, 1],[1798434103000, 1],[1798434104000, 1],[1798434105000, 1],[1798434106000, 1],[1798434107000, 1],[1798434108000, 1],[1798434109000, 1],[1798434110000, 1],[1798434111000, 1],[1798434112000, 1],[1798434113000, 1],[1798434114000, 1],[1798434115000, 1],[1798434116000, 1],[1798434117000, 1],[1798434118000, 2],[1798434119000, 1],[1798434120000, 1],[1798434121000, 1],[1798434122000, 1],[1798434123000, 1],[1798434124000, 1],[1798434125000, 1],[1798434126000, 1],[1798434127000, 1],[1798434128000, 1],[1798434129000, 1],[1798434130000, 2],[1798434131000, 1],[1798434132000, 1],[1798434133000, 1],[1798434134000, 1],[1798434135000, 1],[1798434136000, 1],[1798434137000, 1],[1798434138000, 1],[1798434139000, 1],[1798434140000, 1]
+],
+tooltip: { valueDecimals: 0 }
+}
+  ]
+});
+
+new Highcharts.Chart({
+  chart: {
+    renderTo: 'ResponseTimeDistributionContainerId',
+    type: 'column',
+    marginBottom: 60
+  },
+  legend: {
+    enabled: true,
+    floating: true,
+    y: 5
+  },
+  title: {
+    text: '\x3cspan class=\"chart_title\"\x3eResponse Time Distribution\x3c/span\x3e',
+    useHTML: true
+  },
+  xAxis: {
+    categories: ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19', '20', '21', '23', '26', '27', '28', '29', '31', '32', '33', '35', '37', '40', '45', '47', '50', '56'],
+    tickInterval: 20
+  },
+  yAxis: {
+    min: 0,
+    title: { text: 'Percentage of Requests' },
+    reversedStacks: false
+  },
+  tooltip: {
+    formatter: function() {
+      return '<b>'+ this.x +' ms</b><br/>'+
+      this.series.name +': '+ this.y +' %<br/>'+
+      'Total: '+ this.point.stackTotal + ' %';
+    }
+  },
+  plotOptions: {
+    series: {
+      groupPadding: 0,
+      stacking: 'normal',
+	    shadow: true
+    }
+  },
+  series: [
+  	{
+type: 'column',
+color: '#68b65c',
+name: 'OK',
+data: [
+  0.13,6.83,17.09,29.74,19.09,8.45,4.56,4.05,3.44,3.3,1.38,0.63,0.3,0.26,0.2,0.17,0.14,0.04,0.03,0.03,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01,0.01
+]
+},
+  	{
+type: 'column',
+color: '#f15b4f',
+name: 'KO',
+data: [
+  
+]
+}
+  ]
+});
+
+new Highcharts.StockChart({
+  chart: {
+    renderTo: 'ResponseTimeContainerId',
+    zoomType: 'x',
+    marginBottom: 60
+  },
+  colors: ['#c4fd90', '#7ff77f', '#6ff2ad', '#61ede6', '#58c7e0', '#4ea1d4', '#487ad9', '#3f52cc', '#7335dc', '#c73905', '#FFA900'],
+  legend: {
+    enabled: true,
+    floating: true,
+    y: -65
+  },
+  title: {
+    text: '\x3cspan class=\"chart_title\"\x3eResponse Time Percentiles over Time (OK)\x3c/span\x3e',
+    useHTML: true
+  },
+  navigator: {
+    baseSeries: 9
+  },
+  rangeSelector: {
+    buttonSpacing: 0,
+    buttonTheme: {
+      fill: '#CFC9C6',
+      padding: 1,
+      stroke: '#000000',
+      'stroke-width': 0.25,
+      style: {
+        color: '#000000',
+        fontWeight: 'bold'
+      },
+      states: {
+        hover: {
+          fill: '#92918C',
+          style: { color: 'black', fontWeight: 'bold' }
+        },
+        select: {
+          fill: '#FFA900',
+          style: { color: 'white' }
+        }
+      }
+    },
+    labelStyle: { color: '#8b897d' },
+    buttons: [
+      { type: 'minute', count: 1, text: '1m' },
+      { type: 'minute', count: 10, text: '10m' },
+      { type: 'hour', count: 1, text: '1h' },
+      { type: 'all', count: 1, text: 'All' }
+    ],
+    selected: 3,
+    inputEnabled: false
+  },
+  xAxis: {
+    type: 'datetime',
+    ordinal: false,
+    minRange: 10000 // can't zoom in below 10 seconds
+  },
+  yAxis:[
+    {
+      min: 0,
+      title: { text: 'Response Time (ms)' },
+      opposite: false
+    }
+  ],
+  tooltip: { valueSuffix: ' ms' },
+  plotOptions: {
+    arearange: { lineWidth: 1 },
+    series: {
+      dataGrouping: { enabled: false }
+    }
+  },
+  series: [
+  
+         {
+name: 'min',
+data: [[1798433811000, 7], [1798433812000, 6], [1798433813000, 7], [1798433814000, 3], [1798433815000, 4], [1798433816000, 2], [1798433817000, 3], [1798433818000, 4], [1798433819000, 3], [1798433820000, 3], [1798433821000, 2], [1798433822000, 2], [1798433823000, 4], [1798433824000, 4], [1798433825000, 3], [1798433826000, 2], [1798433827000, 2], [1798433828000, 3], [1798433829000, 3], [1798433830000, 2], [1798433831000, 1], [1798433832000, 1], [1798433833000, 2], [1798433834000, 2], [1798433835000, 2], [1798433836000, 1], [1798433837000, 1], [1798433838000, 2], [1798433839000, 1], [1798433840000, 2], [1798433841000, 1], [1798433842000, 1], [1798433843000, 2], [1798433844000, 2], [1798433845000, 1], [1798433846000, 0], [1798433847000, 1], [1798433848000, 1], [1798433849000, 2], [1798433850000, 1], [1798433851000, 0], [1798433852000, 1], [1798433853000, 1], [1798433854000, 1], [1798433855000, 1], [1798433856000, 1], [1798433857000, 1], [1798433858000, 1], [1798433859000, 1], [1798433860000, 1], [1798433861000, 1], [1798433862000, 1], [1798433863000, 1], [1798433864000, 1], [1798433865000, 1], [1798433866000, 2], [1798433867000, 1], [1798433868000, 1], [1798433869000, 2], [1798433870000, 2], [1798433871000, 1], [1798433872000, 1], [1798433873000, 1], [1798433874000, 0], [1798433875000, 1], [1798433876000, 1], [1798433877000, 1], [1798433878000, 1], [1798433879000, 2], [1798433880000, 2], [1798433881000, 1], [1798433882000, 1], [1798433883000, 1], [1798433884000, 3], [1798433885000, 1], [1798433886000, 1], [1798433887000, 1], [1798433888000, 1], [1798433889000, 1], [1798433890000, 2], [1798433891000, 1], [1798433892000, 1], [1798433893000, 1], [1798433894000, 2], [1798433895000, 1], [1798433896000, 2], [1798433897000, 1], [1798433898000, 2], [1798433899000, 2], [1798433900000, 1], [1798433901000, 1], [1798433902000, 1], [1798433903000, 1], [1798433904000, 2], [1798433905000, 1], [1798433906000, 1], [1798433907000, 1], [1798433908000, 1], [1798433909000, 2], [1798433910000, 2], [1798433911000, 1], [1798433912000, 1], [1798433913000, 1], [1798433914000, 1], [1798433915000, 1], [1798433916000, 1], [1798433917000, 1], [1798433918000, 1], [1798433919000, 2], [1798433920000, 1], [1798433921000, 1], [1798433922000, 1], [1798433923000, 1], [1798433924000, 1], [1798433925000, 2], [1798433926000, 2], [1798433927000, 1], [1798433928000, 1], [1798433929000, 1], [1798433930000, 1], [1798433931000, 2], [1798433932000, 1], [1798433933000, 1], [1798433934000, 1], [1798433935000, 2], [1798433936000, 1], [1798433937000, 1], [1798433938000, 1], [1798433939000, 2], [1798433940000, 2], [1798433941000, 1], [1798433942000, 2], [1798433943000, 1], [1798433944000, 2], [1798433945000, 1], [1798433946000, 1], [1798433947000, 1], [1798433948000, 1], [1798433949000, 1], [1798433950000, 0], [1798433951000, 2], [1798433952000, 1], [1798433953000, 1], [1798433954000, 1], [1798433955000, 1], [1798433956000, 1], [1798433957000, 2], [1798433958000, 1], [1798433959000, 2], [1798433960000, 1], [1798433961000, 2], [1798433962000, 2], [1798433963000, 0], [1798433964000, 1], [1798433965000, 1], [1798433966000, 0], [1798433967000, 2], [1798433968000, 1], [1798433969000, 1], [1798433970000, 1], [1798433971000, 1], [1798433972000, 2], [1798433973000, 1], [1798433974000, 1], [1798433975000, 2], [1798433976000, 2], [1798433977000, 1], [1798433978000, 1], [1798433979000, 1], [1798433980000, 1], [1798433981000, 2], [1798433982000, 1], [1798433983000, 1], [1798433984000, 1], [1798433985000, 1], [1798433986000, 1], [1798433987000, 2], [1798433988000, 1], [1798433989000, 1], [1798433990000, 1], [1798433991000, 2], [1798433992000, 1], [1798433993000, 1], [1798433994000, 1], [1798433995000, 1], [1798433996000, 1], [1798433997000, 2], [1798433998000, 1], [1798433999000, 1], [1798434000000, 1], [1798434001000, 1], [1798434002000, 2], [1798434003000, 1], [1798434004000, 1], [1798434005000, 1], [1798434006000, 1], [1798434007000, 2], [1798434008000, 1], [1798434009000, 1], [1798434010000, 1], [1798434011000, 1], [1798434012000, 2], [1798434013000, 1], [1798434014000, 1], [1798434015000, 1], [1798434016000, 1], [1798434017000, 2], [1798434018000, 1], [1798434019000, 1], [1798434020000, 1], [1798434021000, 2], [1798434022000, 1], [1798434023000, 1], [1798434024000, 1], [1798434025000, 1], [1798434026000, 1], [1798434027000, 2], [1798434028000, 0], [1798434029000, 1], [1798434030000, 1], [1798434031000, 1], [1798434032000, 2], [1798434033000, 1], [1798434034000, 1], [1798434035000, 0], [1798434036000, 1], [1798434037000, 2], [1798434038000, 1], [1798434039000, 1], [1798434040000, 1], [1798434041000, 1], [1798434042000, 1], [1798434043000, 0], [1798434044000, 1], [1798434045000, 0], [1798434046000, 1], [1798434047000, 1], [1798434048000, 1], [1798434049000, 1], [1798434050000, 1], [1798434051000, 1], [1798434052000, 2], [1798434053000, 2], [1798434054000, 0], [1798434055000, 1], [1798434056000, 1], [1798434057000, 2], [1798434058000, 1], [1798434059000, 1], [1798434060000, 1], [1798434061000, 1], [1798434062000, 1], [1798434063000, 1], [1798434064000, 1], [1798434065000, 1], [1798434066000, 0], [1798434067000, 1], [1798434068000, 1], [1798434069000, 0], [1798434070000, 1], [1798434071000, 1], [1798434072000, 2], [1798434073000, 1], [1798434074000, 0], [1798434075000, 1], [1798434076000, 2], [1798434077000, 2], [1798434078000, 2], [1798434079000, 1], [1798434080000, 1], [1798434081000, 2], [1798434082000, 1], [1798434083000, 2], [1798434084000, 0], [1798434085000, 1], [1798434086000, 0], [1798434087000, 2], [1798434088000, 1], [1798434089000, 1], [1798434090000, 1], [1798434091000, 0], [1798434092000, 2], [1798434093000, 1], [1798434094000, 1], [1798434095000, 1], [1798434096000, 2], [1798434097000, 1], [1798434098000, 2], [1798434099000, 1], [1798434100000, 1], [1798434101000, 1], [1798434102000, 2], [1798434103000, 2], [1798434104000, 1], [1798434105000, 1], [1798434106000, 1], [1798434107000, 1], [1798434108000, 1], [1798434109000, 2], [1798434110000, 1], [1798434111000, 1], [1798434112000, 1], [1798434113000, 2], [1798434114000, 0], [1798434115000, 1], [1798434116000, 0], [1798434117000, 1], [1798434118000, 1], [1798434119000, 1], [1798434120000, 1], [1798434121000, 1], [1798434122000, 1], [1798434123000, 1], [1798434124000, 1], [1798434125000, 1], [1798434126000, 2], [1798434127000, 1], [1798434128000, 2], [1798434129000, 1], [1798434130000, 1], [1798434131000, 1], [1798434132000, 1], [1798434133000, 2], [1798434134000, 1], [1798434135000, 1], [1798434136000, 1], [1798434137000, 2], [1798434138000, 2], [1798434139000, 1], [1798434140000, 1]],
+type : 'area',
+yAxis: 0,
+zIndex: 10
+},
+         {
+name: '25%',
+data: [[1798433811000, 7], [1798433812000, 7], [1798433813000, 7], [1798433814000, 3], [1798433815000, 5], [1798433816000, 5], [1798433817000, 3], [1798433818000, 5], [1798433819000, 3], [1798433820000, 3], [1798433821000, 4], [1798433822000, 4], [1798433823000, 5], [1798433824000, 5], [1798433825000, 4], [1798433826000, 3], [1798433827000, 4], [1798433828000, 3], [1798433829000, 4], [1798433830000, 3], [1798433831000, 3], [1798433832000, 3], [1798433833000, 3], [1798433834000, 3], [1798433835000, 3], [1798433836000, 3], [1798433837000, 3], [1798433838000, 3], [1798433839000, 3], [1798433840000, 3], [1798433841000, 2], [1798433842000, 2], [1798433843000, 3], [1798433844000, 3], [1798433845000, 3], [1798433846000, 1], [1798433847000, 3], [1798433848000, 3], [1798433849000, 3], [1798433850000, 3], [1798433851000, 1], [1798433852000, 3], [1798433853000, 2], [1798433854000, 3], [1798433855000, 3], [1798433856000, 3], [1798433857000, 3], [1798433858000, 1], [1798433859000, 2], [1798433860000, 3], [1798433861000, 3], [1798433862000, 3], [1798433863000, 2], [1798433864000, 3], [1798433865000, 3], [1798433866000, 3], [1798433867000, 3], [1798433868000, 2], [1798433869000, 3], [1798433870000, 3], [1798433871000, 3], [1798433872000, 3], [1798433873000, 2], [1798433874000, 1], [1798433875000, 3], [1798433876000, 3], [1798433877000, 2], [1798433878000, 2], [1798433879000, 3], [1798433880000, 3], [1798433881000, 3], [1798433882000, 2], [1798433883000, 3], [1798433884000, 4], [1798433885000, 2], [1798433886000, 2], [1798433887000, 2], [1798433888000, 3], [1798433889000, 2], [1798433890000, 3], [1798433891000, 2], [1798433892000, 2], [1798433893000, 3], [1798433894000, 3], [1798433895000, 2], [1798433896000, 3], [1798433897000, 2], [1798433898000, 3], [1798433899000, 3], [1798433900000, 3], [1798433901000, 3], [1798433902000, 3], [1798433903000, 2], [1798433904000, 4], [1798433905000, 3], [1798433906000, 1], [1798433907000, 2], [1798433908000, 2], [1798433909000, 3], [1798433910000, 3], [1798433911000, 2], [1798433912000, 2], [1798433913000, 2], [1798433914000, 3], [1798433915000, 2], [1798433916000, 3], [1798433917000, 3], [1798433918000, 2], [1798433919000, 3], [1798433920000, 3], [1798433921000, 3], [1798433922000, 2], [1798433923000, 3], [1798433924000, 2], [1798433925000, 3], [1798433926000, 3], [1798433927000, 3], [1798433928000, 3], [1798433929000, 3], [1798433930000, 3], [1798433931000, 3], [1798433932000, 2], [1798433933000, 3], [1798433934000, 1], [1798433935000, 3], [1798433936000, 3], [1798433937000, 2], [1798433938000, 2], [1798433939000, 3], [1798433940000, 3], [1798433941000, 3], [1798433942000, 3], [1798433943000, 3], [1798433944000, 3], [1798433945000, 2], [1798433946000, 3], [1798433947000, 3], [1798433948000, 2], [1798433949000, 3], [1798433950000, 2], [1798433951000, 3], [1798433952000, 3], [1798433953000, 3], [1798433954000, 2], [1798433955000, 3], [1798433956000, 3], [1798433957000, 3], [1798433958000, 3], [1798433959000, 2], [1798433960000, 2], [1798433961000, 3], [1798433962000, 3], [1798433963000, 2], [1798433964000, 3], [1798433965000, 3], [1798433966000, 1], [1798433967000, 3], [1798433968000, 2], [1798433969000, 2], [1798433970000, 3], [1798433971000, 1], [1798433972000, 3], [1798433973000, 2], [1798433974000, 2], [1798433975000, 3], [1798433976000, 3], [1798433977000, 3], [1798433978000, 2], [1798433979000, 3], [1798433980000, 3], [1798433981000, 3], [1798433982000, 3], [1798433983000, 2], [1798433984000, 3], [1798433985000, 3], [1798433986000, 3], [1798433987000, 3], [1798433988000, 2], [1798433989000, 2], [1798433990000, 3], [1798433991000, 3], [1798433992000, 3], [1798433993000, 2], [1798433994000, 1], [1798433995000, 3], [1798433996000, 3], [1798433997000, 3], [1798433998000, 3], [1798433999000, 3], [1798434000000, 3], [1798434001000, 3], [1798434002000, 4], [1798434003000, 2], [1798434004000, 3], [1798434005000, 3], [1798434006000, 2], [1798434007000, 3], [1798434008000, 2], [1798434009000, 3], [1798434010000, 3], [1798434011000, 2], [1798434012000, 3], [1798434013000, 2], [1798434014000, 3], [1798434015000, 2], [1798434016000, 2], [1798434017000, 3], [1798434018000, 3], [1798434019000, 3], [1798434020000, 2], [1798434021000, 2], [1798434022000, 2], [1798434023000, 2], [1798434024000, 2], [1798434025000, 2], [1798434026000, 1], [1798434027000, 3], [1798434028000, 2], [1798434029000, 3], [1798434030000, 2], [1798434031000, 2], [1798434032000, 3], [1798434033000, 2], [1798434034000, 3], [1798434035000, 2], [1798434036000, 2], [1798434037000, 3], [1798434038000, 2], [1798434039000, 2], [1798434040000, 2], [1798434041000, 3], [1798434042000, 2], [1798434043000, 2], [1798434044000, 2], [1798434045000, 2], [1798434046000, 3], [1798434047000, 2], [1798434048000, 2], [1798434049000, 2], [1798434050000, 2], [1798434051000, 3], [1798434052000, 3], [1798434053000, 3], [1798434054000, 1], [1798434055000, 2], [1798434056000, 2], [1798434057000, 3], [1798434058000, 3], [1798434059000, 2], [1798434060000, 3], [1798434061000, 2], [1798434062000, 3], [1798434063000, 3], [1798434064000, 3], [1798434065000, 2], [1798434066000, 2], [1798434067000, 2], [1798434068000, 3], [1798434069000, 2], [1798434070000, 1], [1798434071000, 3], [1798434072000, 3], [1798434073000, 3], [1798434074000, 2], [1798434075000, 2], [1798434076000, 3], [1798434077000, 3], [1798434078000, 2], [1798434079000, 2], [1798434080000, 2], [1798434081000, 3], [1798434082000, 3], [1798434083000, 2], [1798434084000, 2], [1798434085000, 2], [1798434086000, 1], [1798434087000, 3], [1798434088000, 2], [1798434089000, 2], [1798434090000, 3], [1798434091000, 2], [1798434092000, 3], [1798434093000, 2], [1798434094000, 2], [1798434095000, 2], [1798434096000, 3], [1798434097000, 3], [1798434098000, 3], [1798434099000, 3], [1798434100000, 2], [1798434101000, 3], [1798434102000, 3], [1798434103000, 3], [1798434104000, 3], [1798434105000, 2], [1798434106000, 2], [1798434107000, 3], [1798434108000, 3], [1798434109000, 3], [1798434110000, 3], [1798434111000, 3], [1798434112000, 3], [1798434113000, 3], [1798434114000, 1], [1798434115000, 2], [1798434116000, 2], [1798434117000, 3], [1798434118000, 3], [1798434119000, 3], [1798434120000, 3], [1798434121000, 3], [1798434122000, 2], [1798434123000, 2], [1798434124000, 3], [1798434125000, 2], [1798434126000, 3], [1798434127000, 3], [1798434128000, 3], [1798434129000, 2], [1798434130000, 2], [1798434131000, 2], [1798434132000, 2], [1798434133000, 3], [1798434134000, 3], [1798434135000, 2], [1798434136000, 2], [1798434137000, 2], [1798434138000, 3], [1798434139000, 2], [1798434140000, 2]],
+type : 'area',
+yAxis: 0,
+zIndex: 9
+},
+         {
+name: '50%',
+data: [[1798433811000, 7], [1798433812000, 12], [1798433813000, 8], [1798433814000, 4], [1798433815000, 8], [1798433816000, 7], [1798433817000, 5], [1798433818000, 6], [1798433819000, 4], [1798433820000, 5], [1798433821000, 5], [1798433822000, 6], [1798433823000, 5], [1798433824000, 6], [1798433825000, 5], [1798433826000, 5], [1798433827000, 5], [1798433828000, 5], [1798433829000, 4], [1798433830000, 4], [1798433831000, 4], [1798433832000, 4], [1798433833000, 4], [1798433834000, 4], [1798433835000, 4], [1798433836000, 4], [1798433837000, 4], [1798433838000, 4], [1798433839000, 4], [1798433840000, 4], [1798433841000, 4], [1798433842000, 3], [1798433843000, 4], [1798433844000, 4], [1798433845000, 3], [1798433846000, 2], [1798433847000, 3], [1798433848000, 4], [1798433849000, 4], [1798433850000, 4], [1798433851000, 2], [1798433852000, 4], [1798433853000, 3], [1798433854000, 4], [1798433855000, 3], [1798433856000, 4], [1798433857000, 4], [1798433858000, 2], [1798433859000, 3], [1798433860000, 3], [1798433861000, 3], [1798433862000, 3], [1798433863000, 3], [1798433864000, 3], [1798433865000, 4], [1798433866000, 3], [1798433867000, 3], [1798433868000, 3], [1798433869000, 4], [1798433870000, 4], [1798433871000, 4], [1798433872000, 4], [1798433873000, 3], [1798433874000, 2], [1798433875000, 3], [1798433876000, 3], [1798433877000, 3], [1798433878000, 3], [1798433879000, 3], [1798433880000, 3], [1798433881000, 3], [1798433882000, 3], [1798433883000, 3], [1798433884000, 4], [1798433885000, 3], [1798433886000, 3], [1798433887000, 3], [1798433888000, 4], [1798433889000, 3], [1798433890000, 4], [1798433891000, 3], [1798433892000, 3], [1798433893000, 3], [1798433894000, 4], [1798433895000, 3], [1798433896000, 3], [1798433897000, 3], [1798433898000, 3], [1798433899000, 4], [1798433900000, 4], [1798433901000, 4], [1798433902000, 4], [1798433903000, 3], [1798433904000, 5], [1798433905000, 4], [1798433906000, 2], [1798433907000, 3], [1798433908000, 3], [1798433909000, 3], [1798433910000, 4], [1798433911000, 3], [1798433912000, 3], [1798433913000, 4], [1798433914000, 5], [1798433915000, 3], [1798433916000, 3], [1798433917000, 4], [1798433918000, 3], [1798433919000, 4], [1798433920000, 4], [1798433921000, 3], [1798433922000, 3], [1798433923000, 4], [1798433924000, 4], [1798433925000, 3], [1798433926000, 3], [1798433927000, 4], [1798433928000, 3], [1798433929000, 3], [1798433930000, 3], [1798433931000, 4], [1798433932000, 3], [1798433933000, 3], [1798433934000, 2], [1798433935000, 4], [1798433936000, 4], [1798433937000, 3], [1798433938000, 3], [1798433939000, 3], [1798433940000, 3], [1798433941000, 4], [1798433942000, 4], [1798433943000, 4], [1798433944000, 4], [1798433945000, 3], [1798433946000, 3], [1798433947000, 3], [1798433948000, 3], [1798433949000, 3], [1798433950000, 3], [1798433951000, 4], [1798433952000, 4], [1798433953000, 4], [1798433954000, 3], [1798433955000, 4], [1798433956000, 4], [1798433957000, 4], [1798433958000, 5], [1798433959000, 3], [1798433960000, 3], [1798433961000, 4], [1798433962000, 3], [1798433963000, 3], [1798433964000, 3], [1798433965000, 3], [1798433966000, 2], [1798433967000, 3], [1798433968000, 3], [1798433969000, 3], [1798433970000, 3], [1798433971000, 2], [1798433972000, 3], [1798433973000, 3], [1798433974000, 3], [1798433975000, 3], [1798433976000, 4], [1798433977000, 3], [1798433978000, 3], [1798433979000, 3], [1798433980000, 4], [1798433981000, 4], [1798433982000, 4], [1798433983000, 3], [1798433984000, 3], [1798433985000, 3], [1798433986000, 4], [1798433987000, 4], [1798433988000, 3], [1798433989000, 3], [1798433990000, 4], [1798433991000, 3], [1798433992000, 4], [1798433993000, 3], [1798433994000, 1], [1798433995000, 4], [1798433996000, 3], [1798433997000, 4], [1798433998000, 3], [1798433999000, 4], [1798434000000, 5], [1798434001000, 4], [1798434002000, 5], [1798434003000, 3], [1798434004000, 3], [1798434005000, 3], [1798434006000, 3], [1798434007000, 4], [1798434008000, 3], [1798434009000, 3], [1798434010000, 3], [1798434011000, 3], [1798434012000, 3], [1798434013000, 3], [1798434014000, 3], [1798434015000, 3], [1798434016000, 3], [1798434017000, 4], [1798434018000, 4], [1798434019000, 3], [1798434020000, 3], [1798434021000, 3], [1798434022000, 3], [1798434023000, 3], [1798434024000, 3], [1798434025000, 3], [1798434026000, 2], [1798434027000, 3], [1798434028000, 3], [1798434029000, 3], [1798434030000, 3], [1798434031000, 3], [1798434032000, 4], [1798434033000, 3], [1798434034000, 3], [1798434035000, 3], [1798434036000, 3], [1798434037000, 3], [1798434038000, 3], [1798434039000, 3], [1798434040000, 3], [1798434041000, 3], [1798434042000, 4], [1798434043000, 3], [1798434044000, 3], [1798434045000, 3], [1798434046000, 5], [1798434047000, 3], [1798434048000, 3], [1798434049000, 3], [1798434050000, 3], [1798434051000, 3], [1798434052000, 3], [1798434053000, 4], [1798434054000, 2], [1798434055000, 3], [1798434056000, 3], [1798434057000, 4], [1798434058000, 3], [1798434059000, 3], [1798434060000, 3], [1798434061000, 3], [1798434062000, 3], [1798434063000, 3], [1798434064000, 4], [1798434065000, 3], [1798434066000, 3], [1798434067000, 3], [1798434068000, 3], [1798434069000, 3], [1798434070000, 2], [1798434071000, 3], [1798434072000, 3], [1798434073000, 3], [1798434074000, 3], [1798434075000, 3], [1798434076000, 3], [1798434077000, 3], [1798434078000, 3], [1798434079000, 3], [1798434080000, 3], [1798434081000, 3], [1798434082000, 3], [1798434083000, 3], [1798434084000, 3], [1798434085000, 3], [1798434086000, 2], [1798434087000, 3], [1798434088000, 3], [1798434089000, 3], [1798434090000, 4], [1798434091000, 3], [1798434092000, 4], [1798434093000, 3], [1798434094000, 3], [1798434095000, 3], [1798434096000, 3], [1798434097000, 4], [1798434098000, 3], [1798434099000, 3], [1798434100000, 3], [1798434101000, 4], [1798434102000, 4], [1798434103000, 3], [1798434104000, 3], [1798434105000, 3], [1798434106000, 3], [1798434107000, 3], [1798434108000, 3], [1798434109000, 4], [1798434110000, 4], [1798434111000, 3], [1798434112000, 4], [1798434113000, 4], [1798434114000, 1], [1798434115000, 3], [1798434116000, 3], [1798434117000, 3], [1798434118000, 4], [1798434119000, 4], [1798434120000, 3], [1798434121000, 3], [1798434122000, 3], [1798434123000, 3], [1798434124000, 3], [1798434125000, 3], [1798434126000, 4], [1798434127000, 4], [1798434128000, 4], [1798434129000, 3], [1798434130000, 3], [1798434131000, 3], [1798434132000, 3], [1798434133000, 3], [1798434134000, 4], [1798434135000, 3], [1798434136000, 3], [1798434137000, 3], [1798434138000, 3], [1798434139000, 3], [1798434140000, 3]],
+type : 'area',
+yAxis: 0,
+zIndex: 8
+},
+         {
+name: '75%',
+data: [[1798433811000, 7], [1798433812000, 13], [1798433813000, 14], [1798433814000, 6], [1798433815000, 10], [1798433816000, 9], [1798433817000, 6], [1798433818000, 9], [1798433819000, 6], [1798433820000, 8], [1798433821000, 6], [1798433822000, 7], [1798433823000, 7], [1798433824000, 7], [1798433825000, 9], [1798433826000, 7], [1798433827000, 7], [1798433828000, 6], [1798433829000, 8], [1798433830000, 5], [1798433831000, 6], [1798433832000, 6], [1798433833000, 6], [1798433834000, 6], [1798433835000, 5], [1798433836000, 6], [1798433837000, 6], [1798433838000, 6], [1798433839000, 6], [1798433840000, 5], [1798433841000, 5], [1798433842000, 5], [1798433843000, 5], [1798433844000, 5], [1798433845000, 4], [1798433846000, 3], [1798433847000, 4], [1798433848000, 4], [1798433849000, 5], [1798433850000, 6], [1798433851000, 4], [1798433852000, 6], [1798433853000, 4], [1798433854000, 5], [1798433855000, 6], [1798433856000, 5], [1798433857000, 5], [1798433858000, 3], [1798433859000, 4], [1798433860000, 5], [1798433861000, 5], [1798433862000, 5], [1798433863000, 4], [1798433864000, 4], [1798433865000, 6], [1798433866000, 6], [1798433867000, 5], [1798433868000, 5], [1798433869000, 5], [1798433870000, 6], [1798433871000, 5], [1798433872000, 5], [1798433873000, 5], [1798433874000, 3], [1798433875000, 5], [1798433876000, 5], [1798433877000, 4], [1798433878000, 5], [1798433879000, 5], [1798433880000, 4], [1798433881000, 5], [1798433882000, 4], [1798433883000, 5], [1798433884000, 6], [1798433885000, 5], [1798433886000, 5], [1798433887000, 6], [1798433888000, 5], [1798433889000, 5], [1798433890000, 6], [1798433891000, 6], [1798433892000, 4], [1798433893000, 4], [1798433894000, 5], [1798433895000, 3], [1798433896000, 5], [1798433897000, 4], [1798433898000, 5], [1798433899000, 5], [1798433900000, 5], [1798433901000, 4], [1798433902000, 5], [1798433903000, 5], [1798433904000, 8], [1798433905000, 5], [1798433906000, 3], [1798433907000, 5], [1798433908000, 5], [1798433909000, 4], [1798433910000, 4], [1798433911000, 4], [1798433912000, 5], [1798433913000, 5], [1798433914000, 6], [1798433915000, 4], [1798433916000, 5], [1798433917000, 5], [1798433918000, 5], [1798433919000, 5], [1798433920000, 6], [1798433921000, 4], [1798433922000, 4], [1798433923000, 5], [1798433924000, 5], [1798433925000, 4], [1798433926000, 5], [1798433927000, 5], [1798433928000, 4], [1798433929000, 4], [1798433930000, 4], [1798433931000, 5], [1798433932000, 4], [1798433933000, 5], [1798433934000, 3], [1798433935000, 5], [1798433936000, 5], [1798433937000, 4], [1798433938000, 5], [1798433939000, 5], [1798433940000, 4], [1798433941000, 4], [1798433942000, 5], [1798433943000, 5], [1798433944000, 4], [1798433945000, 4], [1798433946000, 6], [1798433947000, 4], [1798433948000, 4], [1798433949000, 4], [1798433950000, 4], [1798433951000, 5], [1798433952000, 5], [1798433953000, 5], [1798433954000, 4], [1798433955000, 5], [1798433956000, 5], [1798433957000, 6], [1798433958000, 7], [1798433959000, 4], [1798433960000, 4], [1798433961000, 6], [1798433962000, 4], [1798433963000, 4], [1798433964000, 4], [1798433965000, 5], [1798433966000, 3], [1798433967000, 4], [1798433968000, 4], [1798433969000, 4], [1798433970000, 4], [1798433971000, 3], [1798433972000, 5], [1798433973000, 4], [1798433974000, 4], [1798433975000, 4], [1798433976000, 5], [1798433977000, 5], [1798433978000, 4], [1798433979000, 5], [1798433980000, 6], [1798433981000, 5], [1798433982000, 6], [1798433983000, 4], [1798433984000, 4], [1798433985000, 5], [1798433986000, 5], [1798433987000, 7], [1798433988000, 4], [1798433989000, 5], [1798433990000, 5], [1798433991000, 4], [1798433992000, 4], [1798433993000, 3], [1798433994000, 3], [1798433995000, 5], [1798433996000, 5], [1798433997000, 5], [1798433998000, 5], [1798433999000, 5], [1798434000000, 7], [1798434001000, 5], [1798434002000, 7], [1798434003000, 5], [1798434004000, 5], [1798434005000, 5], [1798434006000, 5], [1798434007000, 5], [1798434008000, 5], [1798434009000, 5], [1798434010000, 5], [1798434011000, 4], [1798434012000, 5], [1798434013000, 5], [1798434014000, 6], [1798434015000, 4], [1798434016000, 4], [1798434017000, 4], [1798434018000, 5], [1798434019000, 4], [1798434020000, 4], [1798434021000, 5], [1798434022000, 4], [1798434023000, 4], [1798434024000, 4], [1798434025000, 5], [1798434026000, 3], [1798434027000, 5], [1798434028000, 4], [1798434029000, 4], [1798434030000, 3], [1798434031000, 4], [1798434032000, 5], [1798434033000, 4], [1798434034000, 4], [1798434035000, 4], [1798434036000, 5], [1798434037000, 4], [1798434038000, 4], [1798434039000, 4], [1798434040000, 4], [1798434041000, 4], [1798434042000, 6], [1798434043000, 4], [1798434044000, 4], [1798434045000, 4], [1798434046000, 6], [1798434047000, 6], [1798434048000, 4], [1798434049000, 4], [1798434050000, 4], [1798434051000, 5], [1798434052000, 4], [1798434053000, 4], [1798434054000, 3], [1798434055000, 4], [1798434056000, 4], [1798434057000, 5], [1798434058000, 4], [1798434059000, 4], [1798434060000, 3], [1798434061000, 4], [1798434062000, 6], [1798434063000, 4], [1798434064000, 5], [1798434065000, 4], [1798434066000, 4], [1798434067000, 3], [1798434068000, 5], [1798434069000, 7], [1798434070000, 3], [1798434071000, 4], [1798434072000, 5], [1798434073000, 5], [1798434074000, 4], [1798434075000, 4], [1798434076000, 5], [1798434077000, 4], [1798434078000, 5], [1798434079000, 4], [1798434080000, 5], [1798434081000, 5], [1798434082000, 5], [1798434083000, 6], [1798434084000, 4], [1798434085000, 4], [1798434086000, 3], [1798434087000, 4], [1798434088000, 4], [1798434089000, 4], [1798434090000, 6], [1798434091000, 5], [1798434092000, 7], [1798434093000, 5], [1798434094000, 4], [1798434095000, 4], [1798434096000, 5], [1798434097000, 5], [1798434098000, 4], [1798434099000, 5], [1798434100000, 5], [1798434101000, 5], [1798434102000, 5], [1798434103000, 5], [1798434104000, 5], [1798434105000, 4], [1798434106000, 4], [1798434107000, 5], [1798434108000, 4], [1798434109000, 4], [1798434110000, 6], [1798434111000, 6], [1798434112000, 5], [1798434113000, 6], [1798434114000, 2], [1798434115000, 5], [1798434116000, 4], [1798434117000, 4], [1798434118000, 6], [1798434119000, 4], [1798434120000, 4], [1798434121000, 4], [1798434122000, 5], [1798434123000, 4], [1798434124000, 5], [1798434125000, 5], [1798434126000, 6], [1798434127000, 5], [1798434128000, 5], [1798434129000, 4], [1798434130000, 4], [1798434131000, 3], [1798434132000, 3], [1798434133000, 5], [1798434134000, 7], [1798434135000, 5], [1798434136000, 4], [1798434137000, 4], [1798434138000, 4], [1798434139000, 4], [1798434140000, 4]],
+type : 'area',
+yAxis: 0,
+zIndex: 7
+},
+         {
+name: '80%',
+data: [[1798433811000, 7], [1798433812000, 13], [1798433813000, 16], [1798433814000, 9], [1798433815000, 10], [1798433816000, 10], [1798433817000, 7], [1798433818000, 12], [1798433819000, 6], [1798433820000, 8], [1798433821000, 6], [1798433822000, 8], [1798433823000, 7], [1798433824000, 7], [1798433825000, 9], [1798433826000, 7], [1798433827000, 8], [1798433828000, 8], [1798433829000, 8], [1798433830000, 6], [1798433831000, 6], [1798433832000, 6], [1798433833000, 6], [1798433834000, 6], [1798433835000, 5], [1798433836000, 8], [1798433837000, 6], [1798433838000, 9], [1798433839000, 8], [1798433840000, 5], [1798433841000, 6], [1798433842000, 6], [1798433843000, 5], [1798433844000, 5], [1798433845000, 5], [1798433846000, 3], [1798433847000, 5], [1798433848000, 5], [1798433849000, 5], [1798433850000, 6], [1798433851000, 4], [1798433852000, 7], [1798433853000, 4], [1798433854000, 6], [1798433855000, 6], [1798433856000, 5], [1798433857000, 5], [1798433858000, 3], [1798433859000, 5], [1798433860000, 6], [1798433861000, 5], [1798433862000, 5], [1798433863000, 4], [1798433864000, 4], [1798433865000, 7], [1798433866000, 6], [1798433867000, 5], [1798433868000, 5], [1798433869000, 5], [1798433870000, 7], [1798433871000, 6], [1798433872000, 5], [1798433873000, 5], [1798433874000, 3], [1798433875000, 6], [1798433876000, 5], [1798433877000, 4], [1798433878000, 6], [1798433879000, 5], [1798433880000, 5], [1798433881000, 5], [1798433882000, 4], [1798433883000, 5], [1798433884000, 7], [1798433885000, 5], [1798433886000, 5], [1798433887000, 6], [1798433888000, 5], [1798433889000, 6], [1798433890000, 6], [1798433891000, 7], [1798433892000, 5], [1798433893000, 5], [1798433894000, 5], [1798433895000, 4], [1798433896000, 5], [1798433897000, 4], [1798433898000, 5], [1798433899000, 6], [1798433900000, 5], [1798433901000, 4], [1798433902000, 5], [1798433903000, 5], [1798433904000, 8], [1798433905000, 6], [1798433906000, 3], [1798433907000, 5], [1798433908000, 5], [1798433909000, 5], [1798433910000, 4], [1798433911000, 5], [1798433912000, 5], [1798433913000, 5], [1798433914000, 6], [1798433915000, 6], [1798433916000, 5], [1798433917000, 6], [1798433918000, 6], [1798433919000, 5], [1798433920000, 7], [1798433921000, 4], [1798433922000, 4], [1798433923000, 5], [1798433924000, 5], [1798433925000, 4], [1798433926000, 5], [1798433927000, 5], [1798433928000, 4], [1798433929000, 4], [1798433930000, 5], [1798433931000, 5], [1798433932000, 4], [1798433933000, 5], [1798433934000, 3], [1798433935000, 6], [1798433936000, 5], [1798433937000, 5], [1798433938000, 7], [1798433939000, 5], [1798433940000, 5], [1798433941000, 5], [1798433942000, 5], [1798433943000, 5], [1798433944000, 5], [1798433945000, 5], [1798433946000, 8], [1798433947000, 5], [1798433948000, 4], [1798433949000, 4], [1798433950000, 4], [1798433951000, 5], [1798433952000, 6], [1798433953000, 6], [1798433954000, 4], [1798433955000, 5], [1798433956000, 6], [1798433957000, 7], [1798433958000, 8], [1798433959000, 5], [1798433960000, 4], [1798433961000, 6], [1798433962000, 6], [1798433963000, 4], [1798433964000, 4], [1798433965000, 5], [1798433966000, 3], [1798433967000, 5], [1798433968000, 4], [1798433969000, 4], [1798433970000, 4], [1798433971000, 4], [1798433972000, 6], [1798433973000, 4], [1798433974000, 5], [1798433975000, 5], [1798433976000, 5], [1798433977000, 5], [1798433978000, 4], [1798433979000, 6], [1798433980000, 6], [1798433981000, 6], [1798433982000, 6], [1798433983000, 5], [1798433984000, 4], [1798433985000, 6], [1798433986000, 5], [1798433987000, 7], [1798433988000, 4], [1798433989000, 5], [1798433990000, 6], [1798433991000, 5], [1798433992000, 5], [1798433993000, 4], [1798433994000, 3], [1798433995000, 6], [1798433996000, 5], [1798433997000, 7], [1798433998000, 5], [1798433999000, 5], [1798434000000, 7], [1798434001000, 7], [1798434002000, 7], [1798434003000, 5], [1798434004000, 5], [1798434005000, 5], [1798434006000, 5], [1798434007000, 6], [1798434008000, 5], [1798434009000, 5], [1798434010000, 5], [1798434011000, 4], [1798434012000, 7], [1798434013000, 5], [1798434014000, 7], [1798434015000, 5], [1798434016000, 4], [1798434017000, 5], [1798434018000, 6], [1798434019000, 4], [1798434020000, 4], [1798434021000, 6], [1798434022000, 4], [1798434023000, 4], [1798434024000, 5], [1798434025000, 6], [1798434026000, 3], [1798434027000, 6], [1798434028000, 5], [1798434029000, 4], [1798434030000, 4], [1798434031000, 5], [1798434032000, 6], [1798434033000, 5], [1798434034000, 4], [1798434035000, 4], [1798434036000, 5], [1798434037000, 4], [1798434038000, 4], [1798434039000, 4], [1798434040000, 4], [1798434041000, 5], [1798434042000, 6], [1798434043000, 4], [1798434044000, 4], [1798434045000, 6], [1798434046000, 6], [1798434047000, 6], [1798434048000, 4], [1798434049000, 4], [1798434050000, 4], [1798434051000, 5], [1798434052000, 4], [1798434053000, 5], [1798434054000, 3], [1798434055000, 5], [1798434056000, 4], [1798434057000, 5], [1798434058000, 5], [1798434059000, 5], [1798434060000, 4], [1798434061000, 4], [1798434062000, 6], [1798434063000, 4], [1798434064000, 6], [1798434065000, 4], [1798434066000, 5], [1798434067000, 4], [1798434068000, 5], [1798434069000, 7], [1798434070000, 4], [1798434071000, 5], [1798434072000, 5], [1798434073000, 6], [1798434074000, 4], [1798434075000, 5], [1798434076000, 5], [1798434077000, 5], [1798434078000, 6], [1798434079000, 5], [1798434080000, 6], [1798434081000, 5], [1798434082000, 5], [1798434083000, 7], [1798434084000, 5], [1798434085000, 4], [1798434086000, 3], [1798434087000, 4], [1798434088000, 6], [1798434089000, 4], [1798434090000, 6], [1798434091000, 5], [1798434092000, 7], [1798434093000, 7], [1798434094000, 4], [1798434095000, 6], [1798434096000, 7], [1798434097000, 7], [1798434098000, 4], [1798434099000, 5], [1798434100000, 5], [1798434101000, 5], [1798434102000, 7], [1798434103000, 7], [1798434104000, 5], [1798434105000, 5], [1798434106000, 6], [1798434107000, 5], [1798434108000, 5], [1798434109000, 5], [1798434110000, 7], [1798434111000, 6], [1798434112000, 6], [1798434113000, 7], [1798434114000, 2], [1798434115000, 5], [1798434116000, 5], [1798434117000, 5], [1798434118000, 6], [1798434119000, 5], [1798434120000, 5], [1798434121000, 4], [1798434122000, 5], [1798434123000, 5], [1798434124000, 5], [1798434125000, 5], [1798434126000, 6], [1798434127000, 5], [1798434128000, 5], [1798434129000, 4], [1798434130000, 4], [1798434131000, 4], [1798434132000, 4], [1798434133000, 6], [1798434134000, 7], [1798434135000, 5], [1798434136000, 4], [1798434137000, 4], [1798434138000, 4], [1798434139000, 4], [1798434140000, 4]],
+type : 'area',
+yAxis: 0,
+zIndex: 6
+},
+         {
+name: '85%',
+data: [[1798433811000, 7], [1798433812000, 14], [1798433813000, 18], [1798433814000, 13], [1798433815000, 11], [1798433816000, 11], [1798433817000, 8], [1798433818000, 12], [1798433819000, 6], [1798433820000, 8], [1798433821000, 7], [1798433822000, 8], [1798433823000, 7], [1798433824000, 8], [1798433825000, 10], [1798433826000, 7], [1798433827000, 10], [1798433828000, 10], [1798433829000, 8], [1798433830000, 6], [1798433831000, 8], [1798433832000, 7], [1798433833000, 8], [1798433834000, 7], [1798433835000, 6], [1798433836000, 9], [1798433837000, 7], [1798433838000, 9], [1798433839000, 8], [1798433840000, 6], [1798433841000, 8], [1798433842000, 6], [1798433843000, 7], [1798433844000, 6], [1798433845000, 5], [1798433846000, 3], [1798433847000, 5], [1798433848000, 6], [1798433849000, 6], [1798433850000, 8], [1798433851000, 5], [1798433852000, 8], [1798433853000, 5], [1798433854000, 7], [1798433855000, 6], [1798433856000, 6], [1798433857000, 5], [1798433858000, 5], [1798433859000, 6], [1798433860000, 7], [1798433861000, 6], [1798433862000, 5], [1798433863000, 4], [1798433864000, 8], [1798433865000, 8], [1798433866000, 7], [1798433867000, 6], [1798433868000, 6], [1798433869000, 7], [1798433870000, 8], [1798433871000, 7], [1798433872000, 6], [1798433873000, 6], [1798433874000, 4], [1798433875000, 6], [1798433876000, 7], [1798433877000, 5], [1798433878000, 7], [1798433879000, 7], [1798433880000, 5], [1798433881000, 6], [1798433882000, 6], [1798433883000, 6], [1798433884000, 8], [1798433885000, 6], [1798433886000, 7], [1798433887000, 7], [1798433888000, 5], [1798433889000, 7], [1798433890000, 6], [1798433891000, 8], [1798433892000, 5], [1798433893000, 6], [1798433894000, 6], [1798433895000, 5], [1798433896000, 5], [1798433897000, 5], [1798433898000, 7], [1798433899000, 7], [1798433900000, 5], [1798433901000, 5], [1798433902000, 6], [1798433903000, 6], [1798433904000, 12], [1798433905000, 7], [1798433906000, 4], [1798433907000, 6], [1798433908000, 6], [1798433909000, 6], [1798433910000, 5], [1798433911000, 5], [1798433912000, 6], [1798433913000, 5], [1798433914000, 7], [1798433915000, 6], [1798433916000, 6], [1798433917000, 7], [1798433918000, 7], [1798433919000, 9], [1798433920000, 8], [1798433921000, 5], [1798433922000, 5], [1798433923000, 7], [1798433924000, 5], [1798433925000, 5], [1798433926000, 6], [1798433927000, 7], [1798433928000, 7], [1798433929000, 5], [1798433930000, 6], [1798433931000, 6], [1798433932000, 6], [1798433933000, 5], [1798433934000, 3], [1798433935000, 7], [1798433936000, 6], [1798433937000, 6], [1798433938000, 8], [1798433939000, 5], [1798433940000, 7], [1798433941000, 7], [1798433942000, 7], [1798433943000, 7], [1798433944000, 5], [1798433945000, 7], [1798433946000, 8], [1798433947000, 7], [1798433948000, 5], [1798433949000, 4], [1798433950000, 5], [1798433951000, 7], [1798433952000, 8], [1798433953000, 7], [1798433954000, 5], [1798433955000, 7], [1798433956000, 7], [1798433957000, 8], [1798433958000, 8], [1798433959000, 5], [1798433960000, 5], [1798433961000, 8], [1798433962000, 7], [1798433963000, 6], [1798433964000, 5], [1798433965000, 6], [1798433966000, 4], [1798433967000, 6], [1798433968000, 4], [1798433969000, 5], [1798433970000, 5], [1798433971000, 4], [1798433972000, 8], [1798433973000, 4], [1798433974000, 5], [1798433975000, 5], [1798433976000, 6], [1798433977000, 6], [1798433978000, 5], [1798433979000, 7], [1798433980000, 7], [1798433981000, 7], [1798433982000, 7], [1798433983000, 6], [1798433984000, 5], [1798433985000, 7], [1798433986000, 7], [1798433987000, 9], [1798433988000, 5], [1798433989000, 6], [1798433990000, 6], [1798433991000, 6], [1798433992000, 5], [1798433993000, 4], [1798433994000, 3], [1798433995000, 6], [1798433996000, 6], [1798433997000, 8], [1798433998000, 6], [1798433999000, 6], [1798434000000, 8], [1798434001000, 8], [1798434002000, 8], [1798434003000, 5], [1798434004000, 5], [1798434005000, 7], [1798434006000, 6], [1798434007000, 7], [1798434008000, 6], [1798434009000, 7], [1798434010000, 5], [1798434011000, 4], [1798434012000, 7], [1798434013000, 7], [1798434014000, 7], [1798434015000, 5], [1798434016000, 4], [1798434017000, 6], [1798434018000, 7], [1798434019000, 5], [1798434020000, 6], [1798434021000, 7], [1798434022000, 6], [1798434023000, 5], [1798434024000, 5], [1798434025000, 8], [1798434026000, 4], [1798434027000, 8], [1798434028000, 7], [1798434029000, 6], [1798434030000, 4], [1798434031000, 6], [1798434032000, 9], [1798434033000, 6], [1798434034000, 5], [1798434035000, 5], [1798434036000, 7], [1798434037000, 5], [1798434038000, 4], [1798434039000, 4], [1798434040000, 5], [1798434041000, 7], [1798434042000, 8], [1798434043000, 6], [1798434044000, 5], [1798434045000, 7], [1798434046000, 8], [1798434047000, 8], [1798434048000, 4], [1798434049000, 8], [1798434050000, 6], [1798434051000, 7], [1798434052000, 5], [1798434053000, 7], [1798434054000, 3], [1798434055000, 7], [1798434056000, 6], [1798434057000, 6], [1798434058000, 6], [1798434059000, 7], [1798434060000, 4], [1798434061000, 4], [1798434062000, 7], [1798434063000, 6], [1798434064000, 7], [1798434065000, 5], [1798434066000, 7], [1798434067000, 4], [1798434068000, 8], [1798434069000, 8], [1798434070000, 5], [1798434071000, 5], [1798434072000, 7], [1798434073000, 8], [1798434074000, 6], [1798434075000, 5], [1798434076000, 6], [1798434077000, 8], [1798434078000, 8], [1798434079000, 7], [1798434080000, 7], [1798434081000, 7], [1798434082000, 6], [1798434083000, 8], [1798434084000, 6], [1798434085000, 5], [1798434086000, 3], [1798434087000, 7], [1798434088000, 8], [1798434089000, 5], [1798434090000, 6], [1798434091000, 6], [1798434092000, 7], [1798434093000, 7], [1798434094000, 4], [1798434095000, 7], [1798434096000, 8], [1798434097000, 9], [1798434098000, 5], [1798434099000, 7], [1798434100000, 6], [1798434101000, 7], [1798434102000, 8], [1798434103000, 7], [1798434104000, 5], [1798434105000, 6], [1798434106000, 6], [1798434107000, 6], [1798434108000, 5], [1798434109000, 5], [1798434110000, 7], [1798434111000, 7], [1798434112000, 7], [1798434113000, 8], [1798434114000, 3], [1798434115000, 5], [1798434116000, 5], [1798434117000, 6], [1798434118000, 7], [1798434119000, 6], [1798434120000, 6], [1798434121000, 4], [1798434122000, 6], [1798434123000, 6], [1798434124000, 6], [1798434125000, 7], [1798434126000, 7], [1798434127000, 5], [1798434128000, 6], [1798434129000, 5], [1798434130000, 4], [1798434131000, 4], [1798434132000, 5], [1798434133000, 7], [1798434134000, 8], [1798434135000, 5], [1798434136000, 4], [1798434137000, 4], [1798434138000, 6], [1798434139000, 5], [1798434140000, 5]],
+type : 'area',
+yAxis: 0,
+zIndex: 5
+},
+         {
+name: '90%',
+data: [[1798433811000, 7], [1798433812000, 14], [1798433813000, 19], [1798433814000, 16], [1798433815000, 11], [1798433816000, 11], [1798433817000, 10], [1798433818000, 12], [1798433819000, 6], [1798433820000, 8], [1798433821000, 9], [1798433822000, 9], [1798433823000, 8], [1798433824000, 8], [1798433825000, 10], [1798433826000, 8], [1798433827000, 10], [1798433828000, 11], [1798433829000, 9], [1798433830000, 6], [1798433831000, 8], [1798433832000, 8], [1798433833000, 9], [1798433834000, 9], [1798433835000, 7], [1798433836000, 9], [1798433837000, 8], [1798433838000, 10], [1798433839000, 9], [1798433840000, 6], [1798433841000, 8], [1798433842000, 8], [1798433843000, 8], [1798433844000, 7], [1798433845000, 6], [1798433846000, 4], [1798433847000, 7], [1798433848000, 9], [1798433849000, 6], [1798433850000, 8], [1798433851000, 5], [1798433852000, 9], [1798433853000, 5], [1798433854000, 7], [1798433855000, 7], [1798433856000, 7], [1798433857000, 6], [1798433858000, 6], [1798433859000, 6], [1798433860000, 7], [1798433861000, 7], [1798433862000, 7], [1798433863000, 6], [1798433864000, 9], [1798433865000, 9], [1798433866000, 8], [1798433867000, 8], [1798433868000, 7], [1798433869000, 8], [1798433870000, 8], [1798433871000, 8], [1798433872000, 8], [1798433873000, 7], [1798433874000, 4], [1798433875000, 7], [1798433876000, 7], [1798433877000, 6], [1798433878000, 7], [1798433879000, 8], [1798433880000, 7], [1798433881000, 7], [1798433882000, 6], [1798433883000, 7], [1798433884000, 9], [1798433885000, 6], [1798433886000, 8], [1798433887000, 11], [1798433888000, 7], [1798433889000, 9], [1798433890000, 7], [1798433891000, 8], [1798433892000, 6], [1798433893000, 9], [1798433894000, 7], [1798433895000, 6], [1798433896000, 6], [1798433897000, 6], [1798433898000, 7], [1798433899000, 8], [1798433900000, 7], [1798433901000, 6], [1798433902000, 6], [1798433903000, 6], [1798433904000, 20], [1798433905000, 7], [1798433906000, 4], [1798433907000, 7], [1798433908000, 8], [1798433909000, 7], [1798433910000, 6], [1798433911000, 7], [1798433912000, 7], [1798433913000, 7], [1798433914000, 7], [1798433915000, 7], [1798433916000, 7], [1798433917000, 8], [1798433918000, 8], [1798433919000, 9], [1798433920000, 8], [1798433921000, 6], [1798433922000, 7], [1798433923000, 8], [1798433924000, 7], [1798433925000, 8], [1798433926000, 7], [1798433927000, 8], [1798433928000, 7], [1798433929000, 7], [1798433930000, 6], [1798433931000, 8], [1798433932000, 7], [1798433933000, 6], [1798433934000, 4], [1798433935000, 10], [1798433936000, 8], [1798433937000, 8], [1798433938000, 10], [1798433939000, 6], [1798433940000, 7], [1798433941000, 8], [1798433942000, 8], [1798433943000, 8], [1798433944000, 6], [1798433945000, 7], [1798433946000, 8], [1798433947000, 7], [1798433948000, 7], [1798433949000, 5], [1798433950000, 5], [1798433951000, 7], [1798433952000, 8], [1798433953000, 9], [1798433954000, 7], [1798433955000, 9], [1798433956000, 8], [1798433957000, 8], [1798433958000, 9], [1798433959000, 6], [1798433960000, 6], [1798433961000, 8], [1798433962000, 8], [1798433963000, 8], [1798433964000, 6], [1798433965000, 7], [1798433966000, 4], [1798433967000, 8], [1798433968000, 5], [1798433969000, 8], [1798433970000, 6], [1798433971000, 4], [1798433972000, 9], [1798433973000, 5], [1798433974000, 7], [1798433975000, 6], [1798433976000, 7], [1798433977000, 7], [1798433978000, 5], [1798433979000, 9], [1798433980000, 7], [1798433981000, 9], [1798433982000, 7], [1798433983000, 7], [1798433984000, 8], [1798433985000, 8], [1798433986000, 8], [1798433987000, 9], [1798433988000, 6], [1798433989000, 7], [1798433990000, 7], [1798433991000, 7], [1798433992000, 8], [1798433993000, 6], [1798433994000, 4], [1798433995000, 7], [1798433996000, 7], [1798433997000, 8], [1798433998000, 9], [1798433999000, 7], [1798434000000, 9], [1798434001000, 9], [1798434002000, 10], [1798434003000, 6], [1798434004000, 5], [1798434005000, 8], [1798434006000, 7], [1798434007000, 8], [1798434008000, 8], [1798434009000, 9], [1798434010000, 7], [1798434011000, 5], [1798434012000, 8], [1798434013000, 8], [1798434014000, 9], [1798434015000, 6], [1798434016000, 6], [1798434017000, 9], [1798434018000, 8], [1798434019000, 8], [1798434020000, 7], [1798434021000, 7], [1798434022000, 6], [1798434023000, 6], [1798434024000, 6], [1798434025000, 8], [1798434026000, 4], [1798434027000, 9], [1798434028000, 8], [1798434029000, 7], [1798434030000, 4], [1798434031000, 6], [1798434032000, 9], [1798434033000, 7], [1798434034000, 7], [1798434035000, 7], [1798434036000, 8], [1798434037000, 6], [1798434038000, 6], [1798434039000, 5], [1798434040000, 8], [1798434041000, 7], [1798434042000, 8], [1798434043000, 7], [1798434044000, 7], [1798434045000, 7], [1798434046000, 9], [1798434047000, 9], [1798434048000, 5], [1798434049000, 8], [1798434050000, 7], [1798434051000, 8], [1798434052000, 6], [1798434053000, 8], [1798434054000, 4], [1798434055000, 9], [1798434056000, 8], [1798434057000, 8], [1798434058000, 7], [1798434059000, 8], [1798434060000, 4], [1798434061000, 5], [1798434062000, 8], [1798434063000, 7], [1798434064000, 8], [1798434065000, 5], [1798434066000, 8], [1798434067000, 7], [1798434068000, 9], [1798434069000, 8], [1798434070000, 5], [1798434071000, 6], [1798434072000, 8], [1798434073000, 8], [1798434074000, 7], [1798434075000, 6], [1798434076000, 8], [1798434077000, 8], [1798434078000, 8], [1798434079000, 8], [1798434080000, 7], [1798434081000, 8], [1798434082000, 8], [1798434083000, 8], [1798434084000, 8], [1798434085000, 5], [1798434086000, 4], [1798434087000, 8], [1798434088000, 8], [1798434089000, 5], [1798434090000, 7], [1798434091000, 7], [1798434092000, 8], [1798434093000, 8], [1798434094000, 5], [1798434095000, 8], [1798434096000, 8], [1798434097000, 9], [1798434098000, 8], [1798434099000, 8], [1798434100000, 6], [1798434101000, 8], [1798434102000, 8], [1798434103000, 8], [1798434104000, 7], [1798434105000, 6], [1798434106000, 7], [1798434107000, 7], [1798434108000, 6], [1798434109000, 6], [1798434110000, 7], [1798434111000, 7], [1798434112000, 7], [1798434113000, 8], [1798434114000, 3], [1798434115000, 6], [1798434116000, 6], [1798434117000, 6], [1798434118000, 7], [1798434119000, 7], [1798434120000, 6], [1798434121000, 5], [1798434122000, 7], [1798434123000, 6], [1798434124000, 7], [1798434125000, 7], [1798434126000, 7], [1798434127000, 7], [1798434128000, 6], [1798434129000, 6], [1798434130000, 6], [1798434131000, 6], [1798434132000, 6], [1798434133000, 7], [1798434134000, 10], [1798434135000, 6], [1798434136000, 5], [1798434137000, 5], [1798434138000, 7], [1798434139000, 6], [1798434140000, 6]],
+type : 'area',
+yAxis: 0,
+zIndex: 4
+},
+         {
+name: '95%',
+data: [[1798433811000, 7], [1798433812000, 14], [1798433813000, 19], [1798433814000, 18], [1798433815000, 12], [1798433816000, 11], [1798433817000, 12], [1798433818000, 13], [1798433819000, 8], [1798433820000, 10], [1798433821000, 11], [1798433822000, 11], [1798433823000, 11], [1798433824000, 10], [1798433825000, 11], [1798433826000, 10], [1798433827000, 11], [1798433828000, 12], [1798433829000, 10], [1798433830000, 6], [1798433831000, 9], [1798433832000, 9], [1798433833000, 10], [1798433834000, 9], [1798433835000, 9], [1798433836000, 10], [1798433837000, 11], [1798433838000, 11], [1798433839000, 10], [1798433840000, 8], [1798433841000, 9], [1798433842000, 10], [1798433843000, 9], [1798433844000, 9], [1798433845000, 7], [1798433846000, 5], [1798433847000, 9], [1798433848000, 9], [1798433849000, 9], [1798433850000, 10], [1798433851000, 5], [1798433852000, 11], [1798433853000, 6], [1798433854000, 9], [1798433855000, 8], [1798433856000, 9], [1798433857000, 8], [1798433858000, 8], [1798433859000, 7], [1798433860000, 8], [1798433861000, 8], [1798433862000, 10], [1798433863000, 10], [1798433864000, 9], [1798433865000, 10], [1798433866000, 9], [1798433867000, 9], [1798433868000, 9], [1798433869000, 9], [1798433870000, 10], [1798433871000, 9], [1798433872000, 16], [1798433873000, 9], [1798433874000, 6], [1798433875000, 10], [1798433876000, 8], [1798433877000, 8], [1798433878000, 8], [1798433879000, 9], [1798433880000, 8], [1798433881000, 9], [1798433882000, 7], [1798433883000, 8], [1798433884000, 10], [1798433885000, 8], [1798433886000, 8], [1798433887000, 32], [1798433888000, 9], [1798433889000, 10], [1798433890000, 9], [1798433891000, 9], [1798433892000, 7], [1798433893000, 9], [1798433894000, 9], [1798433895000, 9], [1798433896000, 7], [1798433897000, 8], [1798433898000, 8], [1798433899000, 9], [1798433900000, 8], [1798433901000, 7], [1798433902000, 7], [1798433903000, 8], [1798433904000, 29], [1798433905000, 9], [1798433906000, 5], [1798433907000, 8], [1798433908000, 10], [1798433909000, 8], [1798433910000, 8], [1798433911000, 10], [1798433912000, 8], [1798433913000, 7], [1798433914000, 12], [1798433915000, 8], [1798433916000, 8], [1798433917000, 10], [1798433918000, 9], [1798433919000, 11], [1798433920000, 9], [1798433921000, 9], [1798433922000, 8], [1798433923000, 9], [1798433924000, 8], [1798433925000, 8], [1798433926000, 9], [1798433927000, 11], [1798433928000, 8], [1798433929000, 9], [1798433930000, 7], [1798433931000, 10], [1798433932000, 9], [1798433933000, 8], [1798433934000, 5], [1798433935000, 11], [1798433936000, 9], [1798433937000, 13], [1798433938000, 10], [1798433939000, 9], [1798433940000, 9], [1798433941000, 10], [1798433942000, 10], [1798433943000, 8], [1798433944000, 9], [1798433945000, 8], [1798433946000, 9], [1798433947000, 9], [1798433948000, 9], [1798433949000, 6], [1798433950000, 7], [1798433951000, 10], [1798433952000, 10], [1798433953000, 10], [1798433954000, 10], [1798433955000, 9], [1798433956000, 9], [1798433957000, 10], [1798433958000, 11], [1798433959000, 6], [1798433960000, 9], [1798433961000, 9], [1798433962000, 10], [1798433963000, 8], [1798433964000, 9], [1798433965000, 9], [1798433966000, 5], [1798433967000, 10], [1798433968000, 9], [1798433969000, 9], [1798433970000, 7], [1798433971000, 8], [1798433972000, 10], [1798433973000, 7], [1798433974000, 8], [1798433975000, 9], [1798433976000, 9], [1798433977000, 8], [1798433978000, 7], [1798433979000, 9], [1798433980000, 8], [1798433981000, 9], [1798433982000, 8], [1798433983000, 8], [1798433984000, 9], [1798433985000, 12], [1798433986000, 10], [1798433987000, 10], [1798433988000, 7], [1798433989000, 10], [1798433990000, 9], [1798433991000, 8], [1798433992000, 8], [1798433993000, 7], [1798433994000, 5], [1798433995000, 9], [1798433996000, 8], [1798433997000, 9], [1798433998000, 10], [1798433999000, 10], [1798434000000, 9], [1798434001000, 10], [1798434002000, 17], [1798434003000, 8], [1798434004000, 7], [1798434005000, 9], [1798434006000, 9], [1798434007000, 9], [1798434008000, 9], [1798434009000, 9], [1798434010000, 8], [1798434011000, 8], [1798434012000, 9], [1798434013000, 10], [1798434014000, 9], [1798434015000, 7], [1798434016000, 9], [1798434017000, 9], [1798434018000, 9], [1798434019000, 9], [1798434020000, 8], [1798434021000, 9], [1798434022000, 9], [1798434023000, 7], [1798434024000, 9], [1798434025000, 10], [1798434026000, 7], [1798434027000, 9], [1798434028000, 9], [1798434029000, 9], [1798434030000, 6], [1798434031000, 8], [1798434032000, 9], [1798434033000, 10], [1798434034000, 9], [1798434035000, 9], [1798434036000, 9], [1798434037000, 12], [1798434038000, 8], [1798434039000, 6], [1798434040000, 8], [1798434041000, 8], [1798434042000, 11], [1798434043000, 9], [1798434044000, 9], [1798434045000, 9], [1798434046000, 11], [1798434047000, 10], [1798434048000, 8], [1798434049000, 9], [1798434050000, 8], [1798434051000, 9], [1798434052000, 9], [1798434053000, 8], [1798434054000, 6], [1798434055000, 26], [1798434056000, 9], [1798434057000, 9], [1798434058000, 9], [1798434059000, 10], [1798434060000, 6], [1798434061000, 9], [1798434062000, 9], [1798434063000, 9], [1798434064000, 9], [1798434065000, 8], [1798434066000, 9], [1798434067000, 9], [1798434068000, 9], [1798434069000, 8], [1798434070000, 7], [1798434071000, 8], [1798434072000, 9], [1798434073000, 10], [1798434074000, 9], [1798434075000, 9], [1798434076000, 9], [1798434077000, 9], [1798434078000, 9], [1798434079000, 9], [1798434080000, 9], [1798434081000, 8], [1798434082000, 9], [1798434083000, 10], [1798434084000, 9], [1798434085000, 8], [1798434086000, 9], [1798434087000, 9], [1798434088000, 9], [1798434089000, 8], [1798434090000, 9], [1798434091000, 8], [1798434092000, 10], [1798434093000, 9], [1798434094000, 9], [1798434095000, 8], [1798434096000, 9], [1798434097000, 10], [1798434098000, 8], [1798434099000, 8], [1798434100000, 9], [1798434101000, 9], [1798434102000, 9], [1798434103000, 9], [1798434104000, 9], [1798434105000, 8], [1798434106000, 8], [1798434107000, 8], [1798434108000, 9], [1798434109000, 8], [1798434110000, 9], [1798434111000, 8], [1798434112000, 8], [1798434113000, 9], [1798434114000, 4], [1798434115000, 7], [1798434116000, 8], [1798434117000, 8], [1798434118000, 10], [1798434119000, 7], [1798434120000, 7], [1798434121000, 7], [1798434122000, 8], [1798434123000, 9], [1798434124000, 8], [1798434125000, 9], [1798434126000, 8], [1798434127000, 8], [1798434128000, 8], [1798434129000, 9], [1798434130000, 7], [1798434131000, 6], [1798434132000, 7], [1798434133000, 8], [1798434134000, 10], [1798434135000, 6], [1798434136000, 6], [1798434137000, 6], [1798434138000, 8], [1798434139000, 7], [1798434140000, 7]],
+type : 'area',
+yAxis: 0,
+zIndex: 3
+},
+         {
+name: '99%',
+data: [[1798433811000, 7], [1798433812000, 14], [1798433813000, 19], [1798433814000, 18], [1798433815000, 12], [1798433816000, 11], [1798433817000, 13], [1798433818000, 14], [1798433819000, 9], [1798433820000, 11], [1798433821000, 13], [1798433822000, 12], [1798433823000, 12], [1798433824000, 10], [1798433825000, 11], [1798433826000, 10], [1798433827000, 12], [1798433828000, 13], [1798433829000, 10], [1798433830000, 11], [1798433831000, 10], [1798433832000, 10], [1798433833000, 11], [1798433834000, 13], [1798433835000, 11], [1798433836000, 10], [1798433837000, 15], [1798433838000, 14], [1798433839000, 10], [1798433840000, 15], [1798433841000, 10], [1798433842000, 14], [1798433843000, 13], [1798433844000, 13], [1798433845000, 9], [1798433846000, 10], [1798433847000, 10], [1798433848000, 10], [1798433849000, 9], [1798433850000, 11], [1798433851000, 9], [1798433852000, 15], [1798433853000, 13], [1798433854000, 9], [1798433855000, 10], [1798433856000, 10], [1798433857000, 9], [1798433858000, 15], [1798433859000, 11], [1798433860000, 11], [1798433861000, 9], [1798433862000, 11], [1798433863000, 18], [1798433864000, 9], [1798433865000, 10], [1798433866000, 11], [1798433867000, 10], [1798433868000, 11], [1798433869000, 13], [1798433870000, 13], [1798433871000, 10], [1798433872000, 56], [1798433873000, 9], [1798433874000, 9], [1798433875000, 11], [1798433876000, 9], [1798433877000, 9], [1798433878000, 16], [1798433879000, 10], [1798433880000, 10], [1798433881000, 10], [1798433882000, 8], [1798433883000, 9], [1798433884000, 11], [1798433885000, 9], [1798433886000, 16], [1798433887000, 47], [1798433888000, 10], [1798433889000, 13], [1798433890000, 11], [1798433891000, 11], [1798433892000, 8], [1798433893000, 13], [1798433894000, 10], [1798433895000, 11], [1798433896000, 13], [1798433897000, 11], [1798433898000, 8], [1798433899000, 10], [1798433900000, 10], [1798433901000, 9], [1798433902000, 11], [1798433903000, 10], [1798433904000, 50], [1798433905000, 20], [1798433906000, 6], [1798433907000, 11], [1798433908000, 13], [1798433909000, 10], [1798433910000, 10], [1798433911000, 11], [1798433912000, 16], [1798433913000, 9], [1798433914000, 12], [1798433915000, 16], [1798433916000, 12], [1798433917000, 19], [1798433918000, 12], [1798433919000, 15], [1798433920000, 12], [1798433921000, 16], [1798433922000, 11], [1798433923000, 17], [1798433924000, 12], [1798433925000, 14], [1798433926000, 10], [1798433927000, 13], [1798433928000, 21], [1798433929000, 11], [1798433930000, 10], [1798433931000, 13], [1798433932000, 16], [1798433933000, 10], [1798433934000, 9], [1798433935000, 13], [1798433936000, 16], [1798433937000, 40], [1798433938000, 10], [1798433939000, 9], [1798433940000, 10], [1798433941000, 10], [1798433942000, 16], [1798433943000, 10], [1798433944000, 12], [1798433945000, 11], [1798433946000, 11], [1798433947000, 9], [1798433948000, 11], [1798433949000, 9], [1798433950000, 10], [1798433951000, 17], [1798433952000, 14], [1798433953000, 12], [1798433954000, 17], [1798433955000, 11], [1798433956000, 19], [1798433957000, 14], [1798433958000, 12], [1798433959000, 7], [1798433960000, 10], [1798433961000, 14], [1798433962000, 16], [1798433963000, 11], [1798433964000, 13], [1798433965000, 15], [1798433966000, 8], [1798433967000, 15], [1798433968000, 14], [1798433969000, 12], [1798433970000, 15], [1798433971000, 13], [1798433972000, 11], [1798433973000, 9], [1798433974000, 9], [1798433975000, 10], [1798433976000, 10], [1798433977000, 13], [1798433978000, 9], [1798433979000, 12], [1798433980000, 10], [1798433981000, 13], [1798433982000, 10], [1798433983000, 9], [1798433984000, 12], [1798433985000, 16], [1798433986000, 15], [1798433987000, 14], [1798433988000, 9], [1798433989000, 14], [1798433990000, 9], [1798433991000, 15], [1798433992000, 10], [1798433993000, 9], [1798433994000, 5], [1798433995000, 11], [1798433996000, 11], [1798433997000, 10], [1798433998000, 12], [1798433999000, 11], [1798434000000, 13], [1798434001000, 13], [1798434002000, 37], [1798434003000, 9], [1798434004000, 11], [1798434005000, 12], [1798434006000, 9], [1798434007000, 12], [1798434008000, 11], [1798434009000, 10], [1798434010000, 9], [1798434011000, 15], [1798434012000, 14], [1798434013000, 10], [1798434014000, 16], [1798434015000, 14], [1798434016000, 11], [1798434017000, 14], [1798434018000, 9], [1798434019000, 18], [1798434020000, 11], [1798434021000, 17], [1798434022000, 15], [1798434023000, 9], [1798434024000, 13], [1798434025000, 14], [1798434026000, 12], [1798434027000, 11], [1798434028000, 11], [1798434029000, 15], [1798434030000, 11], [1798434031000, 9], [1798434032000, 15], [1798434033000, 14], [1798434034000, 10], [1798434035000, 16], [1798434036000, 11], [1798434037000, 16], [1798434038000, 14], [1798434039000, 9], [1798434040000, 9], [1798434041000, 13], [1798434042000, 13], [1798434043000, 11], [1798434044000, 10], [1798434045000, 10], [1798434046000, 14], [1798434047000, 16], [1798434048000, 15], [1798434049000, 15], [1798434050000, 17], [1798434051000, 15], [1798434052000, 14], [1798434053000, 9], [1798434054000, 9], [1798434055000, 33], [1798434056000, 10], [1798434057000, 19], [1798434058000, 10], [1798434059000, 11], [1798434060000, 8], [1798434061000, 13], [1798434062000, 12], [1798434063000, 13], [1798434064000, 11], [1798434065000, 10], [1798434066000, 29], [1798434067000, 15], [1798434068000, 12], [1798434069000, 11], [1798434070000, 14], [1798434071000, 9], [1798434072000, 15], [1798434073000, 15], [1798434074000, 12], [1798434075000, 10], [1798434076000, 12], [1798434077000, 12], [1798434078000, 12], [1798434079000, 14], [1798434080000, 9], [1798434081000, 12], [1798434082000, 11], [1798434083000, 15], [1798434084000, 9], [1798434085000, 9], [1798434086000, 16], [1798434087000, 14], [1798434088000, 13], [1798434089000, 14], [1798434090000, 12], [1798434091000, 16], [1798434092000, 13], [1798434093000, 16], [1798434094000, 14], [1798434095000, 8], [1798434096000, 15], [1798434097000, 10], [1798434098000, 14], [1798434099000, 9], [1798434100000, 16], [1798434101000, 14], [1798434102000, 16], [1798434103000, 16], [1798434104000, 15], [1798434105000, 11], [1798434106000, 12], [1798434107000, 10], [1798434108000, 18], [1798434109000, 11], [1798434110000, 12], [1798434111000, 11], [1798434112000, 11], [1798434113000, 11], [1798434114000, 7], [1798434115000, 9], [1798434116000, 9], [1798434117000, 10], [1798434118000, 23], [1798434119000, 9], [1798434120000, 9], [1798434121000, 8], [1798434122000, 9], [1798434123000, 13], [1798434124000, 9], [1798434125000, 14], [1798434126000, 9], [1798434127000, 12], [1798434128000, 9], [1798434129000, 10], [1798434130000, 28], [1798434131000, 7], [1798434132000, 7], [1798434133000, 9], [1798434134000, 11], [1798434135000, 7], [1798434136000, 7], [1798434137000, 7], [1798434138000, 9], [1798434139000, 9], [1798434140000, 9]],
+type : 'area',
+yAxis: 0,
+zIndex: 2
+},
+         {
+name: 'max',
+data: [[1798433811000, 7], [1798433812000, 14], [1798433813000, 19], [1798433814000, 18], [1798433815000, 12], [1798433816000, 11], [1798433817000, 13], [1798433818000, 14], [1798433819000, 9], [1798433820000, 11], [1798433821000, 13], [1798433822000, 12], [1798433823000, 12], [1798433824000, 10], [1798433825000, 11], [1798433826000, 10], [1798433827000, 12], [1798433828000, 13], [1798433829000, 10], [1798433830000, 11], [1798433831000, 10], [1798433832000, 10], [1798433833000, 11], [1798433834000, 13], [1798433835000, 11], [1798433836000, 10], [1798433837000, 15], [1798433838000, 14], [1798433839000, 10], [1798433840000, 15], [1798433841000, 10], [1798433842000, 14], [1798433843000, 13], [1798433844000, 13], [1798433845000, 9], [1798433846000, 10], [1798433847000, 10], [1798433848000, 10], [1798433849000, 9], [1798433850000, 11], [1798433851000, 9], [1798433852000, 15], [1798433853000, 13], [1798433854000, 9], [1798433855000, 10], [1798433856000, 10], [1798433857000, 9], [1798433858000, 15], [1798433859000, 11], [1798433860000, 11], [1798433861000, 9], [1798433862000, 11], [1798433863000, 18], [1798433864000, 9], [1798433865000, 10], [1798433866000, 11], [1798433867000, 10], [1798433868000, 11], [1798433869000, 13], [1798433870000, 13], [1798433871000, 10], [1798433872000, 56], [1798433873000, 9], [1798433874000, 9], [1798433875000, 11], [1798433876000, 9], [1798433877000, 9], [1798433878000, 16], [1798433879000, 10], [1798433880000, 10], [1798433881000, 10], [1798433882000, 8], [1798433883000, 9], [1798433884000, 11], [1798433885000, 9], [1798433886000, 16], [1798433887000, 47], [1798433888000, 10], [1798433889000, 13], [1798433890000, 11], [1798433891000, 11], [1798433892000, 8], [1798433893000, 13], [1798433894000, 10], [1798433895000, 11], [1798433896000, 13], [1798433897000, 11], [1798433898000, 8], [1798433899000, 10], [1798433900000, 10], [1798433901000, 9], [1798433902000, 11], [1798433903000, 10], [1798433904000, 50], [1798433905000, 20], [1798433906000, 6], [1798433907000, 11], [1798433908000, 13], [1798433909000, 10], [1798433910000, 10], [1798433911000, 11], [1798433912000, 16], [1798433913000, 9], [1798433914000, 12], [1798433915000, 16], [1798433916000, 12], [1798433917000, 19], [1798433918000, 12], [1798433919000, 15], [1798433920000, 12], [1798433921000, 16], [1798433922000, 11], [1798433923000, 17], [1798433924000, 12], [1798433925000, 14], [1798433926000, 10], [1798433927000, 13], [1798433928000, 21], [1798433929000, 11], [1798433930000, 10], [1798433931000, 13], [1798433932000, 16], [1798433933000, 10], [1798433934000, 9], [1798433935000, 13], [1798433936000, 16], [1798433937000, 40], [1798433938000, 10], [1798433939000, 9], [1798433940000, 10], [1798433941000, 10], [1798433942000, 16], [1798433943000, 10], [1798433944000, 12], [1798433945000, 11], [1798433946000, 11], [1798433947000, 9], [1798433948000, 11], [1798433949000, 9], [1798433950000, 10], [1798433951000, 17], [1798433952000, 14], [1798433953000, 12], [1798433954000, 17], [1798433955000, 11], [1798433956000, 19], [1798433957000, 14], [1798433958000, 12], [1798433959000, 7], [1798433960000, 10], [1798433961000, 14], [1798433962000, 16], [1798433963000, 11], [1798433964000, 13], [1798433965000, 15], [1798433966000, 8], [1798433967000, 15], [1798433968000, 14], [1798433969000, 12], [1798433970000, 15], [1798433971000, 13], [1798433972000, 11], [1798433973000, 9], [1798433974000, 9], [1798433975000, 10], [1798433976000, 10], [1798433977000, 13], [1798433978000, 9], [1798433979000, 12], [1798433980000, 10], [1798433981000, 13], [1798433982000, 10], [1798433983000, 9], [1798433984000, 12], [1798433985000, 16], [1798433986000, 15], [1798433987000, 14], [1798433988000, 9], [1798433989000, 14], [1798433990000, 9], [1798433991000, 15], [1798433992000, 10], [1798433993000, 9], [1798433994000, 5], [1798433995000, 11], [1798433996000, 11], [1798433997000, 10], [1798433998000, 12], [1798433999000, 11], [1798434000000, 13], [1798434001000, 13], [1798434002000, 37], [1798434003000, 9], [1798434004000, 11], [1798434005000, 12], [1798434006000, 9], [1798434007000, 12], [1798434008000, 11], [1798434009000, 10], [1798434010000, 9], [1798434011000, 15], [1798434012000, 14], [1798434013000, 10], [1798434014000, 16], [1798434015000, 14], [1798434016000, 11], [1798434017000, 14], [1798434018000, 9], [1798434019000, 18], [1798434020000, 11], [1798434021000, 17], [1798434022000, 15], [1798434023000, 9], [1798434024000, 13], [1798434025000, 14], [1798434026000, 12], [1798434027000, 11], [1798434028000, 11], [1798434029000, 15], [1798434030000, 11], [1798434031000, 9], [1798434032000, 15], [1798434033000, 14], [1798434034000, 10], [1798434035000, 16], [1798434036000, 11], [1798434037000, 16], [1798434038000, 14], [1798434039000, 9], [1798434040000, 9], [1798434041000, 13], [1798434042000, 13], [1798434043000, 11], [1798434044000, 10], [1798434045000, 10], [1798434046000, 14], [1798434047000, 16], [1798434048000, 15], [1798434049000, 15], [1798434050000, 17], [1798434051000, 15], [1798434052000, 14], [1798434053000, 9], [1798434054000, 9], [1798434055000, 33], [1798434056000, 10], [1798434057000, 19], [1798434058000, 10], [1798434059000, 11], [1798434060000, 8], [1798434061000, 13], [1798434062000, 12], [1798434063000, 13], [1798434064000, 11], [1798434065000, 10], [1798434066000, 29], [1798434067000, 15], [1798434068000, 12], [1798434069000, 11], [1798434070000, 14], [1798434071000, 9], [1798434072000, 15], [1798434073000, 15], [1798434074000, 12], [1798434075000, 10], [1798434076000, 12], [1798434077000, 12], [1798434078000, 12], [1798434079000, 14], [1798434080000, 9], [1798434081000, 12], [1798434082000, 11], [1798434083000, 15], [1798434084000, 9], [1798434085000, 9], [1798434086000, 16], [1798434087000, 14], [1798434088000, 13], [1798434089000, 14], [1798434090000, 12], [1798434091000, 16], [1798434092000, 13], [1798434093000, 16], [1798434094000, 14], [1798434095000, 8], [1798434096000, 15], [1798434097000, 10], [1798434098000, 14], [1798434099000, 9], [1798434100000, 16], [1798434101000, 14], [1798434102000, 16], [1798434103000, 16], [1798434104000, 15], [1798434105000, 11], [1798434106000, 12], [1798434107000, 10], [1798434108000, 18], [1798434109000, 11], [1798434110000, 12], [1798434111000, 11], [1798434112000, 11], [1798434113000, 11], [1798434114000, 7], [1798434115000, 9], [1798434116000, 9], [1798434117000, 10], [1798434118000, 23], [1798434119000, 9], [1798434120000, 9], [1798434121000, 8], [1798434122000, 9], [1798434123000, 13], [1798434124000, 9], [1798434125000, 14], [1798434126000, 9], [1798434127000, 12], [1798434128000, 9], [1798434129000, 10], [1798434130000, 28], [1798434131000, 7], [1798434132000, 7], [1798434133000, 9], [1798434134000, 11], [1798434135000, 7], [1798434136000, 7], [1798434137000, 7], [1798434138000, 9], [1798434139000, 9], [1798434140000, 10]],
+type : 'area',
+yAxis: 0,
+zIndex: 1
+}
+  ]
+});
+
+new Highcharts.StockChart({
+  chart: {
+    renderTo: 'RequestsContainerId',
+    zoomType: 'x',
+    marginBottom: 60
+  },
+  legend: {
+    enabled: true,
+    floating: true,
+    y: -65
+  },
+  title: {
+    text: '\x3cspan class=\"chart_title\"\x3eNumber of requests per second\x3c/span\x3e',
+    useHTML: true
+  },
+  rangeSelector: {
+    buttonSpacing: 0,
+    buttonTheme: {
+      fill: '#CFC9C6',
+      padding: 1,
+      stroke: '#000000',
+      'stroke-width': 0.25,
+      style: {
+        color: '#000000',
+        fontWeight: 'bold'
+      },
+      states: {
+        hover: {
+          fill: '#92918C',
+          style: { color: 'black', fontWeight: 'bold' }
+        },
+        select: {
+          fill: '#FFA900',
+          style: { color: 'white' }
+        }
+      }
+    },
+    labelStyle: { color: '#8b897d' },
+    buttons: [
+      { type: 'minute', count: 1, text: '1m' },
+      { type: 'minute', count: 10, text: '10m' },
+      { type: 'hour', count: 1, text: '1h' },
+      { type: 'all', count: 1, text: 'All' }
+    ],
+    selected: 3,
+    inputEnabled: false
+  },
+  plotOptions: {
+    series: {
+      dataGrouping: { enabled: false }
+    },
+    area: {
+      stacking: 'normal'
+    }
+  },
+  xAxis: {
+    type: 'datetime',
+    ordinal: false,
+    minRange: 10000 // can't zoom in below 10 seconds
+  },
+  yAxis:[
+    {
+      min: 0,
+      title: { text: 'Number of requests' },
+      opposite: false,
+      reversedStacks: false
+    }
+  ],
+  series: [
+    {
+color: '#5E7BE2',
+name: 'All',
+data: [[1798433811000, 1], [1798433812000, 3], [1798433813000, 4], [1798433814000, 6], [1798433815000, 8], [1798433816000, 9], [1798433817000, 11], [1798433818000, 12], [1798433819000, 14], [1798433820000, 16], [1798433821000, 17], [1798433822000, 19], [1798433823000, 21], [1798433824000, 22], [1798433825000, 24], [1798433826000, 25], [1798433827000, 28], [1798433828000, 28], [1798433829000, 30], [1798433830000, 32], [1798433831000, 34], [1798433832000, 36], [1798433833000, 37], [1798433834000, 38], [1798433835000, 40], [1798433836000, 42], [1798433837000, 44], [1798433838000, 45], [1798433839000, 46], [1798433840000, 49], [1798433841000, 50], [1798433842000, 50], [1798433843000, 50], [1798433844000, 50], [1798433845000, 50], [1798433846000, 50], [1798433847000, 50], [1798433848000, 50], [1798433849000, 50], [1798433850000, 50], [1798433851000, 50], [1798433852000, 50], [1798433853000, 50], [1798433854000, 50], [1798433855000, 50], [1798433856000, 50], [1798433857000, 50], [1798433858000, 50], [1798433859000, 50], [1798433860000, 50], [1798433861000, 50], [1798433862000, 50], [1798433863000, 50], [1798433864000, 50], [1798433865000, 50], [1798433866000, 50], [1798433867000, 50], [1798433868000, 50], [1798433869000, 50], [1798433870000, 50], [1798433871000, 50], [1798433872000, 50], [1798433873000, 50], [1798433874000, 50], [1798433875000, 50], [1798433876000, 50], [1798433877000, 50], [1798433878000, 50], [1798433879000, 50], [1798433880000, 50], [1798433881000, 50], [1798433882000, 50], [1798433883000, 50], [1798433884000, 50], [1798433885000, 50], [1798433886000, 50], [1798433887000, 50], [1798433888000, 50], [1798433889000, 50], [1798433890000, 50], [1798433891000, 50], [1798433892000, 50], [1798433893000, 50], [1798433894000, 50], [1798433895000, 50], [1798433896000, 50], [1798433897000, 50], [1798433898000, 50], [1798433899000, 50], [1798433900000, 50], [1798433901000, 50], [1798433902000, 50], [1798433903000, 50], [1798433904000, 50], [1798433905000, 50], [1798433906000, 50], [1798433907000, 50], [1798433908000, 50], [1798433909000, 50], [1798433910000, 50], [1798433911000, 50], [1798433912000, 50], [1798433913000, 50], [1798433914000, 50], [1798433915000, 50], [1798433916000, 50], [1798433917000, 50], [1798433918000, 50], [1798433919000, 50], [1798433920000, 50], [1798433921000, 50], [1798433922000, 50], [1798433923000, 50], [1798433924000, 50], [1798433925000, 50], [1798433926000, 50], [1798433927000, 50], [1798433928000, 50], [1798433929000, 50], [1798433930000, 50], [1798433931000, 50], [1798433932000, 50], [1798433933000, 50], [1798433934000, 50], [1798433935000, 50], [1798433936000, 50], [1798433937000, 50], [1798433938000, 50], [1798433939000, 50], [1798433940000, 50], [1798433941000, 50], [1798433942000, 50], [1798433943000, 50], [1798433944000, 50], [1798433945000, 50], [1798433946000, 50], [1798433947000, 50], [1798433948000, 50], [1798433949000, 50], [1798433950000, 50], [1798433951000, 50], [1798433952000, 50], [1798433953000, 50], [1798433954000, 50], [1798433955000, 50], [1798433956000, 50], [1798433957000, 50], [1798433958000, 50], [1798433959000, 50], [1798433960000, 50], [1798433961000, 50], [1798433962000, 50], [1798433963000, 50], [1798433964000, 50], [1798433965000, 50], [1798433966000, 50], [1798433967000, 50], [1798433968000, 50], [1798433969000, 50], [1798433970000, 50], [1798433971000, 50], [1798433972000, 50], [1798433973000, 50], [1798433974000, 50], [1798433975000, 50], [1798433976000, 50], [1798433977000, 50], [1798433978000, 50], [1798433979000, 50], [1798433980000, 50], [1798433981000, 50], [1798433982000, 50], [1798433983000, 50], [1798433984000, 50], [1798433985000, 50], [1798433986000, 50], [1798433987000, 50], [1798433988000, 50], [1798433989000, 50], [1798433990000, 50], [1798433991000, 50], [1798433992000, 50], [1798433993000, 50], [1798433994000, 50], [1798433995000, 50], [1798433996000, 50], [1798433997000, 50], [1798433998000, 50], [1798433999000, 50], [1798434000000, 50], [1798434001000, 50], [1798434002000, 50], [1798434003000, 50], [1798434004000, 50], [1798434005000, 50], [1798434006000, 50], [1798434007000, 50], [1798434008000, 50], [1798434009000, 50], [1798434010000, 50], [1798434011000, 50], [1798434012000, 50], [1798434013000, 50], [1798434014000, 50], [1798434015000, 50], [1798434016000, 50], [1798434017000, 50], [1798434018000, 50], [1798434019000, 50], [1798434020000, 50], [1798434021000, 50], [1798434022000, 50], [1798434023000, 50], [1798434024000, 50], [1798434025000, 50], [1798434026000, 50], [1798434027000, 50], [1798434028000, 50], [1798434029000, 50], [1798434030000, 50], [1798434031000, 50], [1798434032000, 50], [1798434033000, 50], [1798434034000, 50], [1798434035000, 50], [1798434036000, 50], [1798434037000, 50], [1798434038000, 50], [1798434039000, 50], [1798434040000, 50], [1798434041000, 50], [1798434042000, 50], [1798434043000, 50], [1798434044000, 50], [1798434045000, 50], [1798434046000, 50], [1798434047000, 50], [1798434048000, 50], [1798434049000, 50], [1798434050000, 50], [1798434051000, 50], [1798434052000, 50], [1798434053000, 50], [1798434054000, 50], [1798434055000, 50], [1798434056000, 50], [1798434057000, 50], [1798434058000, 50], [1798434059000, 50], [1798434060000, 50], [1798434061000, 50], [1798434062000, 50], [1798434063000, 50], [1798434064000, 50], [1798434065000, 50], [1798434066000, 50], [1798434067000, 50], [1798434068000, 50], [1798434069000, 50], [1798434070000, 50], [1798434071000, 50], [1798434072000, 50], [1798434073000, 50], [1798434074000, 50], [1798434075000, 50], [1798434076000, 50], [1798434077000, 50], [1798434078000, 50], [1798434079000, 50], [1798434080000, 50], [1798434081000, 50], [1798434082000, 50], [1798434083000, 50], [1798434084000, 50], [1798434085000, 50], [1798434086000, 50], [1798434087000, 50], [1798434088000, 50], [1798434089000, 50], [1798434090000, 50], [1798434091000, 50], [1798434092000, 50], [1798434093000, 50], [1798434094000, 50], [1798434095000, 50], [1798434096000, 50], [1798434097000, 50], [1798434098000, 50], [1798434099000, 50], [1798434100000, 50], [1798434101000, 50], [1798434102000, 50], [1798434103000, 50], [1798434104000, 50], [1798434105000, 50], [1798434106000, 50], [1798434107000, 50], [1798434108000, 50], [1798434109000, 50], [1798434110000, 50], [1798434111000, 50], [1798434112000, 50], [1798434113000, 50], [1798434114000, 50], [1798434115000, 50], [1798434116000, 50], [1798434117000, 50], [1798434118000, 50], [1798434119000, 50], [1798434120000, 50], [1798434121000, 50], [1798434122000, 50], [1798434123000, 50], [1798434124000, 50], [1798434125000, 50], [1798434126000, 50], [1798434127000, 50], [1798434128000, 50], [1798434129000, 50], [1798434130000, 50], [1798434131000, 50], [1798434132000, 50], [1798434133000, 50], [1798434134000, 50], [1798434135000, 50], [1798434136000, 50], [1798434137000, 50], [1798434138000, 50], [1798434139000, 50], [1798434140000, 74]],
+tooltip: { valueDecimals: 0 }
+,type: 'area'
+}
+  ]
+});
+
+new Highcharts.StockChart({
+  chart: {
+    renderTo: 'ResponsesContainerId',
+    zoomType: 'x',
+    marginBottom: 60
+  },
+  legend: {
+    enabled: true,
+    floating: true,
+    y: -65
+  },
+  title: {
+    text: '\x3cspan class=\"chart_title\"\x3eNumber of responses per second\x3c/span\x3e',
+    useHTML: true
+  },
+  rangeSelector: {
+    buttonSpacing: 0,
+    buttonTheme: {
+      fill: '#CFC9C6',
+      padding: 1,
+      stroke: '#000000',
+      'stroke-width': 0.25,
+      style: {
+        color: '#000000',
+        fontWeight: 'bold'
+      },
+      states: {
+        hover: {
+          fill: '#92918C',
+          style: { color: 'black', fontWeight: 'bold' }
+        },
+        select: {
+          fill: '#FFA900',
+          style: { color: 'white' }
+        }
+      }
+    },
+    labelStyle: { color: '#8b897d' },
+    buttons: [
+      { type: 'minute', count: 1, text: '1m' },
+      { type: 'minute', count: 10, text: '10m' },
+      { type: 'hour', count: 1, text: '1h' },
+      { type: 'all', count: 1, text: 'All' }
+    ],
+    selected: 3,
+    inputEnabled: false
+  },
+  plotOptions: {
+    series: {
+      dataGrouping: { enabled: false }
+    },
+    area: {
+      stacking: 'normal'
+    }
+  },
+  xAxis: {
+    type: 'datetime',
+    ordinal: false,
+    minRange: 10000 // can't zoom in below 10 seconds
+  },
+  yAxis:[
+    {
+      min: 0,
+      title: { text: 'Number of responses' },
+      opposite: false,
+      reversedStacks: false
+    }
+  ],
+  series: [
+    {
+color: '#5E7BE2',
+name: 'All',
+data: [[1798433811000, 1], [1798433812000, 2], [1798433813000, 5], [1798433814000, 6], [1798433815000, 7], [1798433816000, 9], [1798433817000, 11], [1798433818000, 13], [1798433819000, 14], [1798433820000, 15], [1798433821000, 17], [1798433822000, 19], [1798433823000, 21], [1798433824000, 23], [1798433825000, 23], [1798433826000, 26], [1798433827000, 27], [1798433828000, 29], [1798433829000, 30], [1798433830000, 32], [1798433831000, 34], [1798433832000, 35], [1798433833000, 38], [1798433834000, 38], [1798433835000, 40], [1798433836000, 42], [1798433837000, 44], [1798433838000, 45], [1798433839000, 46], [1798433840000, 48], [1798433841000, 51], [1798433842000, 50], [1798433843000, 50], [1798433844000, 50], [1798433845000, 50], [1798433846000, 50], [1798433847000, 50], [1798433848000, 49], [1798433849000, 51], [1798433850000, 49], [1798433851000, 51], [1798433852000, 50], [1798433853000, 50], [1798433854000, 50], [1798433855000, 49], [1798433856000, 51], [1798433857000, 49], [1798433858000, 51], [1798433859000, 49], [1798433860000, 50], [1798433861000, 51], [1798433862000, 50], [1798433863000, 50], [1798433864000, 49], [1798433865000, 50], [1798433866000, 51], [1798433867000, 50], [1798433868000, 50], [1798433869000, 50], [1798433870000, 50], [1798433871000, 50], [1798433872000, 50], [1798433873000, 49], [1798433874000, 50], [1798433875000, 50], [1798433876000, 50], [1798433877000, 50], [1798433878000, 51], [1798433879000, 50], [1798433880000, 50], [1798433881000, 50], [1798433882000, 50], [1798433883000, 50], [1798433884000, 50], [1798433885000, 50], [1798433886000, 50], [1798433887000, 50], [1798433888000, 49], [1798433889000, 50], [1798433890000, 51], [1798433891000, 50], [1798433892000, 50], [1798433893000, 49], [1798433894000, 50], [1798433895000, 51], [1798433896000, 49], [1798433897000, 50], [1798433898000, 50], [1798433899000, 51], [1798433900000, 50], [1798433901000, 50], [1798433902000, 50], [1798433903000, 49], [1798433904000, 50], [1798433905000, 50], [1798433906000, 51], [1798433907000, 49], [1798433908000, 51], [1798433909000, 50], [1798433910000, 50], [1798433911000, 49], [1798433912000, 51], [1798433913000, 49], [1798433914000, 51], [1798433915000, 50], [1798433916000, 49], [1798433917000, 50], [1798433918000, 51], [1798433919000, 49], [1798433920000, 51], [1798433921000, 50], [1798433922000, 50], [1798433923000, 50], [1798433924000, 49], [1798433925000, 50], [1798433926000, 50], [1798433927000, 50], [1798433928000, 51], [1798433929000, 50], [1798433930000, 49], [1798433931000, 50], [1798433932000, 51], [1798433933000, 49], [1798433934000, 51], [1798433935000, 50], [1798433936000, 49], [1798433937000, 51], [1798433938000, 50], [1798433939000, 50], [1798433940000, 50], [1798433941000, 50], [1798433942000, 50], [1798433943000, 50], [1798433944000, 50], [1798433945000, 50], [1798433946000, 50], [1798433947000, 50], [1798433948000, 50], [1798433949000, 50], [1798433950000, 50], [1798433951000, 50], [1798433952000, 50], [1798433953000, 49], [1798433954000, 51], [1798433955000, 50], [1798433956000, 49], [1798433957000, 51], [1798433958000, 49], [1798433959000, 51], [1798433960000, 49], [1798433961000, 51], [1798433962000, 50], [1798433963000, 49], [1798433964000, 51], [1798433965000, 49], [1798433966000, 51], [1798433967000, 50], [1798433968000, 50], [1798433969000, 50], [1798433970000, 49], [1798433971000, 51], [1798433972000, 50], [1798433973000, 50], [1798433974000, 49], [1798433975000, 50], [1798433976000, 51], [1798433977000, 50], [1798433978000, 50], [1798433979000, 50], [1798433980000, 49], [1798433981000, 51], [1798433982000, 50], [1798433983000, 49], [1798433984000, 51], [1798433985000, 50], [1798433986000, 50], [1798433987000, 49], [1798433988000, 50], [1798433989000, 51], [1798433990000, 50], [1798433991000, 50], [1798433992000, 50], [1798433993000, 50], [1798433994000, 50], [1798433995000, 49], [1798433996000, 51], [1798433997000, 50], [1798433998000, 49], [1798433999000, 50], [1798434000000, 51], [1798434001000, 50], [1798434002000, 50], [1798434003000, 50], [1798434004000, 49], [1798434005000, 51], [1798434006000, 50], [1798434007000, 50], [1798434008000, 49], [1798434009000, 50], [1798434010000, 51], [1798434011000, 50], [1798434012000, 50], [1798434013000, 50], [1798434014000, 50], [1798434015000, 50], [1798434016000, 50], [1798434017000, 50], [1798434018000, 49], [1798434019000, 50], [1798434020000, 51], [1798434021000, 50], [1798434022000, 50], [1798434023000, 50], [1798434024000, 49], [1798434025000, 51], [1798434026000, 50], [1798434027000, 50], [1798434028000, 49], [1798434029000, 51], [1798434030000, 50], [1798434031000, 50], [1798434032000, 50], [1798434033000, 50], [1798434034000, 50], [1798434035000, 50], [1798434036000, 50], [1798434037000, 49], [1798434038000, 50], [1798434039000, 51], [1798434040000, 49], [1798434041000, 51], [1798434042000, 49], [1798434043000, 51], [1798434044000, 50], [1798434045000, 50], [1798434046000, 50], [1798434047000, 49], [1798434048000, 51], [1798434049000, 50], [1798434050000, 50], [1798434051000, 50], [1798434052000, 50], [1798434053000, 50], [1798434054000, 50], [1798434055000, 50], [1798434056000, 49], [1798434057000, 51], [1798434058000, 49], [1798434059000, 51], [1798434060000, 49], [1798434061000, 51], [1798434062000, 49], [1798434063000, 51], [1798434064000, 50], [1798434065000, 50], [1798434066000, 49], [1798434067000, 51], [1798434068000, 49], [1798434069000, 51], [1798434070000, 49], [1798434071000, 51], [1798434072000, 50], [1798434073000, 50], [1798434074000, 50], [1798434075000, 49], [1798434076000, 51], [1798434077000, 50], [1798434078000, 50], [1798434079000, 50], [1798434080000, 50], [1798434081000, 50], [1798434082000, 49], [1798434083000, 51], [1798434084000, 50], [1798434085000, 50], [1798434086000, 50], [1798434087000, 50], [1798434088000, 49], [1798434089000, 51], [1798434090000, 49], [1798434091000, 51], [1798434092000, 50], [1798434093000, 50], [1798434094000, 50], [1798434095000, 50], [1798434096000, 50], [1798434097000, 49], [1798434098000, 51], [1798434099000, 50], [1798434100000, 50], [1798434101000, 49], [1798434102000, 51], [1798434103000, 49], [1798434104000, 51], [1798434105000, 50], [1798434106000, 50], [1798434107000, 50], [1798434108000, 49], [1798434109000, 51], [1798434110000, 50], [1798434111000, 50], [1798434112000, 50], [1798434113000, 50], [1798434114000, 50], [1798434115000, 50], [1798434116000, 50], [1798434117000, 50], [1798434118000, 50], [1798434119000, 50], [1798434120000, 50], [1798434121000, 50], [1798434122000, 49], [1798434123000, 50], [1798434124000, 51], [1798434125000, 50], [1798434126000, 50], [1798434127000, 49], [1798434128000, 51], [1798434129000, 49], [1798434130000, 51], [1798434131000, 50], [1798434132000, 50], [1798434133000, 50], [1798434134000, 50], [1798434135000, 50], [1798434136000, 50], [1798434137000, 50], [1798434138000, 50], [1798434139000, 50], [1798434140000, 74]],
+tooltip: { valueDecimals: 0 }
+
+},
+{
+color: '#68b65c',
+name: 'OK',
+data: [[1798433811000, 1], [1798433812000, 2], [1798433813000, 5], [1798433814000, 6], [1798433815000, 7], [1798433816000, 9], [1798433817000, 11], [1798433818000, 13], [1798433819000, 14], [1798433820000, 15], [1798433821000, 17], [1798433822000, 19], [1798433823000, 21], [1798433824000, 23], [1798433825000, 23], [1798433826000, 26], [1798433827000, 27], [1798433828000, 29], [1798433829000, 30], [1798433830000, 32], [1798433831000, 34], [1798433832000, 35], [1798433833000, 38], [1798433834000, 38], [1798433835000, 40], [1798433836000, 42], [1798433837000, 44], [1798433838000, 45], [1798433839000, 46], [1798433840000, 48], [1798433841000, 51], [1798433842000, 50], [1798433843000, 50], [1798433844000, 50], [1798433845000, 50], [1798433846000, 50], [1798433847000, 50], [1798433848000, 49], [1798433849000, 51], [1798433850000, 49], [1798433851000, 51], [1798433852000, 50], [1798433853000, 50], [1798433854000, 50], [1798433855000, 49], [1798433856000, 51], [1798433857000, 49], [1798433858000, 51], [1798433859000, 49], [1798433860000, 50], [1798433861000, 51], [1798433862000, 50], [1798433863000, 50], [1798433864000, 49], [1798433865000, 50], [1798433866000, 51], [1798433867000, 50], [1798433868000, 50], [1798433869000, 50], [1798433870000, 50], [1798433871000, 50], [1798433872000, 50], [1798433873000, 49], [1798433874000, 50], [1798433875000, 50], [1798433876000, 50], [1798433877000, 50], [1798433878000, 51], [1798433879000, 50], [1798433880000, 50], [1798433881000, 50], [1798433882000, 50], [1798433883000, 50], [1798433884000, 50], [1798433885000, 50], [1798433886000, 50], [1798433887000, 50], [1798433888000, 49], [1798433889000, 50], [1798433890000, 51], [1798433891000, 50], [1798433892000, 50], [1798433893000, 49], [1798433894000, 50], [1798433895000, 51], [1798433896000, 49], [1798433897000, 50], [1798433898000, 50], [1798433899000, 51], [1798433900000, 50], [1798433901000, 50], [1798433902000, 50], [1798433903000, 49], [1798433904000, 50], [1798433905000, 50], [1798433906000, 51], [1798433907000, 49], [1798433908000, 51], [1798433909000, 50], [1798433910000, 50], [1798433911000, 49], [1798433912000, 51], [1798433913000, 49], [1798433914000, 51], [1798433915000, 50], [1798433916000, 49], [1798433917000, 50], [1798433918000, 51], [1798433919000, 49], [1798433920000, 51], [1798433921000, 50], [1798433922000, 50], [1798433923000, 50], [1798433924000, 49], [1798433925000, 50], [1798433926000, 50], [1798433927000, 50], [1798433928000, 51], [1798433929000, 50], [1798433930000, 49], [1798433931000, 50], [1798433932000, 51], [1798433933000, 49], [1798433934000, 51], [1798433935000, 50], [1798433936000, 49], [1798433937000, 51], [1798433938000, 50], [1798433939000, 50], [1798433940000, 50], [1798433941000, 50], [1798433942000, 50], [1798433943000, 50], [1798433944000, 50], [1798433945000, 50], [1798433946000, 50], [1798433947000, 50], [1798433948000, 50], [1798433949000, 50], [1798433950000, 50], [1798433951000, 50], [1798433952000, 50], [1798433953000, 49], [1798433954000, 51], [1798433955000, 50], [1798433956000, 49], [1798433957000, 51], [1798433958000, 49], [1798433959000, 51], [1798433960000, 49], [1798433961000, 51], [1798433962000, 50], [1798433963000, 49], [1798433964000, 51], [1798433965000, 49], [1798433966000, 51], [1798433967000, 50], [1798433968000, 50], [1798433969000, 50], [1798433970000, 49], [1798433971000, 51], [1798433972000, 50], [1798433973000, 50], [1798433974000, 49], [1798433975000, 50], [1798433976000, 51], [1798433977000, 50], [1798433978000, 50], [1798433979000, 50], [1798433980000, 49], [1798433981000, 51], [1798433982000, 50], [1798433983000, 49], [1798433984000, 51], [1798433985000, 50], [1798433986000, 50], [1798433987000, 49], [1798433988000, 50], [1798433989000, 51], [1798433990000, 50], [1798433991000, 50], [1798433992000, 50], [1798433993000, 50], [1798433994000, 50], [1798433995000, 49], [1798433996000, 51], [1798433997000, 50], [1798433998000, 49], [1798433999000, 50], [1798434000000, 51], [1798434001000, 50], [1798434002000, 50], [1798434003000, 50], [1798434004000, 49], [1798434005000, 51], [1798434006000, 50], [1798434007000, 50], [1798434008000, 49], [1798434009000, 50], [1798434010000, 51], [1798434011000, 50], [1798434012000, 50], [1798434013000, 50], [1798434014000, 50], [1798434015000, 50], [1798434016000, 50], [1798434017000, 50], [1798434018000, 49], [1798434019000, 50], [1798434020000, 51], [1798434021000, 50], [1798434022000, 50], [1798434023000, 50], [1798434024000, 49], [1798434025000, 51], [1798434026000, 50], [1798434027000, 50], [1798434028000, 49], [1798434029000, 51], [1798434030000, 50], [1798434031000, 50], [1798434032000, 50], [1798434033000, 50], [1798434034000, 50], [1798434035000, 50], [1798434036000, 50], [1798434037000, 49], [1798434038000, 50], [1798434039000, 51], [1798434040000, 49], [1798434041000, 51], [1798434042000, 49], [1798434043000, 51], [1798434044000, 50], [1798434045000, 50], [1798434046000, 50], [1798434047000, 49], [1798434048000, 51], [1798434049000, 50], [1798434050000, 50], [1798434051000, 50], [1798434052000, 50], [1798434053000, 50], [1798434054000, 50], [1798434055000, 50], [1798434056000, 49], [1798434057000, 51], [1798434058000, 49], [1798434059000, 51], [1798434060000, 49], [1798434061000, 51], [1798434062000, 49], [1798434063000, 51], [1798434064000, 50], [1798434065000, 50], [1798434066000, 49], [1798434067000, 51], [1798434068000, 49], [1798434069000, 51], [1798434070000, 49], [1798434071000, 51], [1798434072000, 50], [1798434073000, 50], [1798434074000, 50], [1798434075000, 49], [1798434076000, 51], [1798434077000, 50], [1798434078000, 50], [1798434079000, 50], [1798434080000, 50], [1798434081000, 50], [1798434082000, 49], [1798434083000, 51], [1798434084000, 50], [1798434085000, 50], [1798434086000, 50], [1798434087000, 50], [1798434088000, 49], [1798434089000, 51], [1798434090000, 49], [1798434091000, 51], [1798434092000, 50], [1798434093000, 50], [1798434094000, 50], [1798434095000, 50], [1798434096000, 50], [1798434097000, 49], [1798434098000, 51], [1798434099000, 50], [1798434100000, 50], [1798434101000, 49], [1798434102000, 51], [1798434103000, 49], [1798434104000, 51], [1798434105000, 50], [1798434106000, 50], [1798434107000, 50], [1798434108000, 49], [1798434109000, 51], [1798434110000, 50], [1798434111000, 50], [1798434112000, 50], [1798434113000, 50], [1798434114000, 50], [1798434115000, 50], [1798434116000, 50], [1798434117000, 50], [1798434118000, 50], [1798434119000, 50], [1798434120000, 50], [1798434121000, 50], [1798434122000, 49], [1798434123000, 50], [1798434124000, 51], [1798434125000, 50], [1798434126000, 50], [1798434127000, 49], [1798434128000, 51], [1798434129000, 49], [1798434130000, 51], [1798434131000, 50], [1798434132000, 50], [1798434133000, 50], [1798434134000, 50], [1798434135000, 50], [1798434136000, 50], [1798434137000, 50], [1798434138000, 50], [1798434139000, 50], [1798434140000, 74]],
+tooltip: { valueDecimals: 0 }
+,type: 'area'
+},
+{
+color: '#f15b4f',
+name: 'KO',
+data: [[1798433811000, 0], [1798433812000, 0], [1798433813000, 0], [1798433814000, 0], [1798433815000, 0], [1798433816000, 0], [1798433817000, 0], [1798433818000, 0], [1798433819000, 0], [1798433820000, 0], [1798433821000, 0], [1798433822000, 0], [1798433823000, 0], [1798433824000, 0], [1798433825000, 0], [1798433826000, 0], [1798433827000, 0], [1798433828000, 0], [1798433829000, 0], [1798433830000, 0], [1798433831000, 0], [1798433832000, 0], [1798433833000, 0], [1798433834000, 0], [1798433835000, 0], [1798433836000, 0], [1798433837000, 0], [1798433838000, 0], [1798433839000, 0], [1798433840000, 0], [1798433841000, 0], [1798433842000, 0], [1798433843000, 0], [1798433844000, 0], [1798433845000, 0], [1798433846000, 0], [1798433847000, 0], [1798433848000, 0], [1798433849000, 0], [1798433850000, 0], [1798433851000, 0], [1798433852000, 0], [1798433853000, 0], [1798433854000, 0], [1798433855000, 0], [1798433856000, 0], [1798433857000, 0], [1798433858000, 0], [1798433859000, 0], [1798433860000, 0], [1798433861000, 0], [1798433862000, 0], [1798433863000, 0], [1798433864000, 0], [1798433865000, 0], [1798433866000, 0], [1798433867000, 0], [1798433868000, 0], [1798433869000, 0], [1798433870000, 0], [1798433871000, 0], [1798433872000, 0], [1798433873000, 0], [1798433874000, 0], [1798433875000, 0], [1798433876000, 0], [1798433877000, 0], [1798433878000, 0], [1798433879000, 0], [1798433880000, 0], [1798433881000, 0], [1798433882000, 0], [1798433883000, 0], [1798433884000, 0], [1798433885000, 0], [1798433886000, 0], [1798433887000, 0], [1798433888000, 0], [1798433889000, 0], [1798433890000, 0], [1798433891000, 0], [1798433892000, 0], [1798433893000, 0], [1798433894000, 0], [1798433895000, 0], [1798433896000, 0], [1798433897000, 0], [1798433898000, 0], [1798433899000, 0], [1798433900000, 0], [1798433901000, 0], [1798433902000, 0], [1798433903000, 0], [1798433904000, 0], [1798433905000, 0], [1798433906000, 0], [1798433907000, 0], [1798433908000, 0], [1798433909000, 0], [1798433910000, 0], [1798433911000, 0], [1798433912000, 0], [1798433913000, 0], [1798433914000, 0], [1798433915000, 0], [1798433916000, 0], [1798433917000, 0], [1798433918000, 0], [1798433919000, 0], [1798433920000, 0], [1798433921000, 0], [1798433922000, 0], [1798433923000, 0], [1798433924000, 0], [1798433925000, 0], [1798433926000, 0], [1798433927000, 0], [1798433928000, 0], [1798433929000, 0], [1798433930000, 0], [1798433931000, 0], [1798433932000, 0], [1798433933000, 0], [1798433934000, 0], [1798433935000, 0], [1798433936000, 0], [1798433937000, 0], [1798433938000, 0], [1798433939000, 0], [1798433940000, 0], [1798433941000, 0], [1798433942000, 0], [1798433943000, 0], [1798433944000, 0], [1798433945000, 0], [1798433946000, 0], [1798433947000, 0], [1798433948000, 0], [1798433949000, 0], [1798433950000, 0], [1798433951000, 0], [1798433952000, 0], [1798433953000, 0], [1798433954000, 0], [1798433955000, 0], [1798433956000, 0], [1798433957000, 0], [1798433958000, 0], [1798433959000, 0], [1798433960000, 0], [1798433961000, 0], [1798433962000, 0], [1798433963000, 0], [1798433964000, 0], [1798433965000, 0], [1798433966000, 0], [1798433967000, 0], [1798433968000, 0], [1798433969000, 0], [1798433970000, 0], [1798433971000, 0], [1798433972000, 0], [1798433973000, 0], [1798433974000, 0], [1798433975000, 0], [1798433976000, 0], [1798433977000, 0], [1798433978000, 0], [1798433979000, 0], [1798433980000, 0], [1798433981000, 0], [1798433982000, 0], [1798433983000, 0], [1798433984000, 0], [1798433985000, 0], [1798433986000, 0], [1798433987000, 0], [1798433988000, 0], [1798433989000, 0], [1798433990000, 0], [1798433991000, 0], [1798433992000, 0], [1798433993000, 0], [1798433994000, 0], [1798433995000, 0], [1798433996000, 0], [1798433997000, 0], [1798433998000, 0], [1798433999000, 0], [1798434000000, 0], [1798434001000, 0], [1798434002000, 0], [1798434003000, 0], [1798434004000, 0], [1798434005000, 0], [1798434006000, 0], [1798434007000, 0], [1798434008000, 0], [1798434009000, 0], [1798434010000, 0], [1798434011000, 0], [1798434012000, 0], [1798434013000, 0], [1798434014000, 0], [1798434015000, 0], [1798434016000, 0], [1798434017000, 0], [1798434018000, 0], [1798434019000, 0], [1798434020000, 0], [1798434021000, 0], [1798434022000, 0], [1798434023000, 0], [1798434024000, 0], [1798434025000, 0], [1798434026000, 0], [1798434027000, 0], [1798434028000, 0], [1798434029000, 0], [1798434030000, 0], [1798434031000, 0], [1798434032000, 0], [1798434033000, 0], [1798434034000, 0], [1798434035000, 0], [1798434036000, 0], [1798434037000, 0], [1798434038000, 0], [1798434039000, 0], [1798434040000, 0], [1798434041000, 0], [1798434042000, 0], [1798434043000, 0], [1798434044000, 0], [1798434045000, 0], [1798434046000, 0], [1798434047000, 0], [1798434048000, 0], [1798434049000, 0], [1798434050000, 0], [1798434051000, 0], [1798434052000, 0], [1798434053000, 0], [1798434054000, 0], [1798434055000, 0], [1798434056000, 0], [1798434057000, 0], [1798434058000, 0], [1798434059000, 0], [1798434060000, 0], [1798434061000, 0], [1798434062000, 0], [1798434063000, 0], [1798434064000, 0], [1798434065000, 0], [1798434066000, 0], [1798434067000, 0], [1798434068000, 0], [1798434069000, 0], [1798434070000, 0], [1798434071000, 0], [1798434072000, 0], [1798434073000, 0], [1798434074000, 0], [1798434075000, 0], [1798434076000, 0], [1798434077000, 0], [1798434078000, 0], [1798434079000, 0], [1798434080000, 0], [1798434081000, 0], [1798434082000, 0], [1798434083000, 0], [1798434084000, 0], [1798434085000, 0], [1798434086000, 0], [1798434087000, 0], [1798434088000, 0], [1798434089000, 0], [1798434090000, 0], [1798434091000, 0], [1798434092000, 0], [1798434093000, 0], [1798434094000, 0], [1798434095000, 0], [1798434096000, 0], [1798434097000, 0], [1798434098000, 0], [1798434099000, 0], [1798434100000, 0], [1798434101000, 0], [1798434102000, 0], [1798434103000, 0], [1798434104000, 0], [1798434105000, 0], [1798434106000, 0], [1798434107000, 0], [1798434108000, 0], [1798434109000, 0], [1798434110000, 0], [1798434111000, 0], [1798434112000, 0], [1798434113000, 0], [1798434114000, 0], [1798434115000, 0], [1798434116000, 0], [1798434117000, 0], [1798434118000, 0], [1798434119000, 0], [1798434120000, 0], [1798434121000, 0], [1798434122000, 0], [1798434123000, 0], [1798434124000, 0], [1798434125000, 0], [1798434126000, 0], [1798434127000, 0], [1798434128000, 0], [1798434129000, 0], [1798434130000, 0], [1798434131000, 0], [1798434132000, 0], [1798434133000, 0], [1798434134000, 0], [1798434135000, 0], [1798434136000, 0], [1798434137000, 0], [1798434138000, 0], [1798434139000, 0], [1798434140000, 0]],
+tooltip: { valueDecimals: 0 }
+,type: 'area'
+},
+{
+type: 'pie',
+name: 'Distribution',
+data: [
+  {name: 'OK', y: 15765, color: '#68b65c'},
+  {name: 'KO', y: 0, color: '#f15b4f'}
+],
+center: ['87.37%', -40], // relative to the plot width, so it follows the chart width
+size: 70,
+showInLegend: false,
+dataLabels: { enabled: false },
+dataGrouping: { enabled: false }
+}
+  ]
+});
+
+    });
+</script>
+</div>
+</body>
+</html>
