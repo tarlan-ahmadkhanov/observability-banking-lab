@@ -36,7 +36,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:?задайте в .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте в .env}
       # Фиксированный heap и явный сборщик: при памяти меньше 1,8 ГиБ JVM иначе выберет SerialGC
-      JAVA_TOOL_OPTIONS: "-Xms512m -Xmx512m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
+      JAVA_TOOL_OPTIONS: "-javaagent:/app/opentelemetry-javaagent.jar -Xms512m -Xmx512m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError"
       # Доля запросов с искусственной ошибкой (0.025 = 2,5%); 0 — выключено
       APP_FAULTS_RATE: ${FAULT_RATE:-0}
       # Размер пула соединений с БД, переменная экспериментов
@@ -44,6 +44,16 @@ services:
       # Логи по одной JSON-записи на строку; баннер убран, он не JSON
       LOGGING_STRUCTURED_FORMAT_CONSOLE: ecs
       SPRING_MAIN_BANNER_MODE: "off"
+      # Трассировка: без TRACING=true агент подключён, но ничего не делает
+      OTEL_JAVAAGENT_ENABLED: ${TRACING:-false}
+      OTEL_SERVICE_NAME: observability-banking-lab
+      # Пока трассы пишутся в лог приложения; Collector появится на следующем шаге
+      OTEL_TRACES_EXPORTER: console
+      # Метрики собирает Prometheus, логи — Alloy
+      OTEL_METRICS_EXPORTER: none
+      OTEL_LOGS_EXPORTER: none
+      # Отдельный span на получение соединения из пула
+      OTEL_INSTRUMENTATION_JDBC_DATASOURCE_ENABLED: "true"
     ports:
       - "127.0.0.1:${APP_PORT:-8080}:8080"
     depends_on:

@@ -15,6 +15,8 @@ COPY --from=build /extracted/dependencies/ ./
 COPY --from=build /extracted/spring-boot-loader/ ./
 COPY --from=build /extracted/snapshot-dependencies/ ./
 COPY --from=build /extracted/application/ ./
+# Агент OpenTelemetry; подключается и включается в docker-compose.yml
+COPY --from=build /build/target/agent/opentelemetry-javaagent.jar ./
 # Непривилегированный пользователь
 USER 10001
 EXPOSE 8080

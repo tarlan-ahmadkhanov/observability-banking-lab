@@ -149,6 +149,18 @@ Healthcheck у Loki нет (в образе нет shell и `curl`), поэто�
 
 Метки — `service` и `level` (Loki сам добавляет `service_name`); `requestId` и остальные поля достаются через `| json`. Дашборд [Логи](http://localhost:3000/d/logs); разбор запросов — в [logql-ru.md](docs/logql-ru.md).
 
+## Трассировка
+
+В образе есть OpenTelemetry Java Agent; по умолчанию он выключен.
+
+```bash
+TRACING=true docker compose up -d --build --wait app
+docker compose logs app | grep LoggingSpanExporter
+docker compose up -d --wait app    # снова без трассировки
+```
+
+Постоянно включить — `TRACING=true` в `.env`. Пока spans пишутся в лог приложения; Collector и Tempo — следующий шаг [этапа 4](docs/plan-etap-4-ru.md). При включённой трассировке в JSON-логах появляются `trace_id` и `span_id`.
+
 ## Искусственные ошибки
 
 Чтобы на дашбордах были ошибки, задайте в `.env` долю запросов и пересоздайте приложение:
