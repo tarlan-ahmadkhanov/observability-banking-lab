@@ -1,0 +1,2 @@
+12:40  up 9 days,  7:45, 1 user, load averages: 3.34 2.75 2.58
+12:45  up 9 days,  7:50, 1 user, load averages: 5.88 3.92 3.09
