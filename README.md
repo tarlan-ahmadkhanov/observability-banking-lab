@@ -147,7 +147,7 @@ Healthcheck у Loki нет (в образе нет shell и `curl`), поэто�
 {service="postgres"}
 ```
 
-Метки — `service` и `level` (Loki сам добавляет `service_name`); `requestId` и остальные поля достаются через `| json`.
+Метки — `service` и `level` (Loki сам добавляет `service_name`); `requestId` и остальные поля достаются через `| json`. Дашборд [Логи](http://localhost:3000/d/logs); разбор запросов — в [logql-ru.md](docs/logql-ru.md).
 
 ## Искусственные ошибки
 
