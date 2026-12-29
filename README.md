@@ -8,6 +8,7 @@
 
 - **[Описание проекта](docs/overview-ru.md)** — задачи, стек, принятые решения
 - **[Мануал: как учиться разбирать систему](docs/manual-ru.md)** — затем как на нём учиться
+- **[Задачи для закрепления](docs/tasks-ru.md)** — от простого к сложному, с самопроверкой
 - [Требования и архитектура](docs/observability-banking-lab-trebovaniya-i-arhitektura-ru.md)
 - [План реализации и принятые решения](docs/plan-realizacii-ru.md)
 
