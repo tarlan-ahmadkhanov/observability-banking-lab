@@ -53,6 +53,8 @@ services:
       APP_FAULTS_APPDELAYMS: ${FAULT_APP_DELAY_MS:-0}
       APP_FAULTS_APPCPUMS: ${FAULT_APP_CPU_MS:-0}
       APP_FAULTS_APPMEMORYMB: ${FAULT_APP_MEMORY_MB:-0}
+      # error скрывает объявления о неисправностях при старте (слепой разбор)
+      LOGGING_LEVEL_LAB_FAULTS_STARTUP: ${FAULT_ANNOUNCE:-warn}
       # Размер пула соединений с БД, переменная экспериментов
       DB_POOL_SIZE: ${DB_POOL_SIZE:-10}
       # Логи по одной JSON-записи на строку; баннер убран, он не JSON

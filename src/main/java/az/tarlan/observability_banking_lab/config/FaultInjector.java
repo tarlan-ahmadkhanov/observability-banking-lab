@@ -22,6 +22,12 @@ public class FaultInjector {
 
 	private static final Logger log = LoggerFactory.getLogger(FaultInjector.class);
 
+	/**
+	 * Объявления о включённых неисправностях при старте. Отдельный logger, чтобы слепой разбор
+	 * мог их скрыть ({@code logging.level.lab.faults.startup=error}) и не подсказывать ответ.
+	 */
+	static final Logger startup = LoggerFactory.getLogger("lab.faults.startup");
+
 	private static final List<HttpStatus> STATUSES = List.of(
 			HttpStatus.BAD_REQUEST, HttpStatus.CONFLICT, HttpStatus.TOO_MANY_REQUESTS,
 			HttpStatus.INTERNAL_SERVER_ERROR, HttpStatus.BAD_GATEWAY,
@@ -47,7 +53,7 @@ public class FaultInjector {
 		}
 		this.rate = rate;
 		if (rate > 0) {
-			log.warn("Включены искусственные ошибки, доля запросов: {}", rate);
+			startup.warn("Включены искусственные ошибки, доля запросов: {}", rate);
 		}
 	}
 
@@ -72,7 +78,7 @@ public class FaultInjector {
 			throw new IllegalArgumentException(property + " должен быть от 0 до 10000: " + ms);
 		}
 		if (ms > 0) {
-			log.warn("Включена искусственная задержка {}: {} мс", property, ms);
+			startup.warn("Включена искусственная задержка {}: {} мс", property, ms);
 		}
 		return ms;
 	}

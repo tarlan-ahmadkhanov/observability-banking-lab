@@ -8,8 +8,6 @@ import java.util.List;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -27,8 +25,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
  */
 @Configuration
 class AppFaultsConfig implements WebMvcConfigurer {
-
-	private static final Logger log = LoggerFactory.getLogger(AppFaultsConfig.class);
 
 	static final int MAX_CPU_MS = 1_000;
 
@@ -57,7 +53,7 @@ class AppFaultsConfig implements WebMvcConfigurer {
 		}
 		this.cpuMs = cpuMs;
 		if (cpuMs > 0) {
-			log.warn("Включены искусственные вычисления: {} мс CPU на запрос", cpuMs);
+			FaultInjector.startup.warn("Включены искусственные вычисления: {} мс CPU на запрос", cpuMs);
 		}
 		retain(checkMemory(memoryMb, Runtime.getRuntime().maxMemory()));
 	}
@@ -76,7 +72,7 @@ class AppFaultsConfig implements WebMvcConfigurer {
 			retained.add(new byte[CHUNK]);
 		}
 		if (memoryMb > 0) {
-			log.warn("Искусственно занято памяти: {} МиБ", memoryMb);
+			FaultInjector.startup.warn("Искусственно занято памяти: {} МиБ", memoryMb);
 		}
 	}
 
