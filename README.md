@@ -6,6 +6,7 @@
 
 ## Документы
 
+- **[Мануал: как учиться разбирать систему](docs/manual-ru.md)** — начните с него
 - [Требования и архитектура](docs/observability-banking-lab-trebovaniya-i-arhitektura-ru.md)
 - [План реализации и принятые решения](docs/plan-realizacii-ru.md)
 
